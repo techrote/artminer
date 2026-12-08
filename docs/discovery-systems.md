@@ -63,6 +63,8 @@ Still evaluation uses the complete recipe, including each new temporal node's st
 
 The new systems compose with existing noise, fields, palette, quantization and image stages. Interactions include recurrence → lattice, recurrence → colonization and colonization → curl transport. Ordinary graph cycles remain invalid.
 
+Each temporal node reconstructs its own internal history from tick zero using the scalar input for the requested observation. A temporal-to-temporal chain therefore composes snapshots: the upstream field observed at tick T remains fixed during the downstream node's T-step reconstruction. It does not feed the upstream field's earlier tick history into each downstream update. The two fields inside coupled_lattice do evolve synchronously at every internal tick. Cross-node history coupling would require its own explicit versioned execution contract.
+
 Particle, palette-clock, analytic-loop and delay-boundary branches cannot currently be mixed into the new fixed-tick path. These mixtures fail explicitly. Unsupported or excessive ticks are never silently retried as stills; material/export fallbacks propagate discovery errors. Static material conversion retains the recipe's stored observation tick, while explicit-tick conversion passes through its requested tick.
 
 No perfect-loop claim is made for accumulated new systems. Existing loop validation rejects unsupported state-closure claims.
