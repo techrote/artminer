@@ -108,7 +108,31 @@ def main():
     (output / "manifest.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     (output / "study-specification.json").write_bytes(manifest_path.read_bytes())
     if good:
-        data = layout.contact_sheet(good, output / (name + ".png"))
+        # Contact images are bounded presentation copies. Full PNG/PPM and their
+        # canonical receipts above remain untouched, including during replay.
+        contact = good
+        contact_dimension = min(dimension, 192)
+        if dimension > contact_dimension:
+            contact_directory = output / "contact"
+            contact_directory.mkdir()
+            contact = []
+            for record in good:
+                width, height, pixels = layout.ppm(pathlib.Path(record["ppm"]))
+                reduced = bytearray(contact_dimension * contact_dimension * 3)
+                for y in range(contact_dimension):
+                    sy = min(height-1, int((y+0.5)*height/contact_dimension))
+                    for x in range(contact_dimension):
+                        sx = min(width-1, int((x+0.5)*width/contact_dimension))
+                        source_offset = (sy*width+sx)*3
+                        target_offset = (y*contact_dimension+x)*3
+                        reduced[target_offset:target_offset+3] = pixels[source_offset:source_offset+3]
+                destination = contact_directory / (record["id"] + ".ppm")
+                header = f"P6\n{contact_dimension} {contact_dimension}\n255\n".encode("ascii")
+                destination.write_bytes(header + reduced)
+                preview = dict(record)
+                preview.update(ppm=str(destination), width=contact_dimension, height=contact_dimension)
+                contact.append(preview)
+        data = layout.contact_sheet(contact, output / (name + ".png"))
         print("ARTMINER_IMAGE_BEGIN", name)
         print("ARTMINER_IMAGE_DATA " + base64.b64encode(data).decode("ascii"))
         print("ARTMINER_IMAGE_END", name)
