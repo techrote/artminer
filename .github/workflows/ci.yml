@@ -10,6 +10,43 @@ permissions:
   contents: read
 
 jobs:
+  canonical-core-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure actual canonical libraries
+        run: cmake -S . -B build-research -DARTMINER_CORE_RESEARCH=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build research executable and contract tests
+        id: researchbuild
+        run: cmake --build build-research --parallel 2
+      - name: Run applicable core and new discovery tests
+        run: ctest --test-dir build-research --output-on-failure
+      - name: Render actual canonical seed studies
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: python3 scripts/discovery_studies.py --exe build-research/ArtMinerResearch --output build-research/studies
+      - name: Publish seed studies and exact recipes
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-seed-studies
+          path: build-research/studies
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Publish source-matched research executable
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-canonical-core-research
+          path: |
+            build-research/ArtMinerResearch
+            build-research/artminer-build-source.txt
+          if-no-files-found: error
+          retention-days: 7
+
   windows-build-test:
     runs-on: windows-latest
     timeout-minutes: 40
@@ -29,6 +66,14 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
+      - name: Publish native studio interaction screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-native-studio
+          path: build/discovery-studio-native.bmp
+          if-no-files-found: warn
+          retention-days: 7
       - name: Representative release benchmark
         shell: powershell
         run: |
@@ -50,8 +95,8 @@ jobs:
       - name: Publish portable Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ArtMiner-1.0.0-win-x64
-          path: dist/ArtMiner-1.0.0-win-x64.zip
+          name: ArtMiner-Discovery-001-win-x64
+          path: dist/ArtMiner-Discovery-001-win-x64.zip
           if-no-files-found: error
           retention-days: 7
 

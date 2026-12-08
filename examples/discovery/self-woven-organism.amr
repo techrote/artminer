@@ -1,0 +1,66 @@
+# Self-woven organism
+# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.
+amr 1
+evaluator 1
+seed 1111
+render 512 512 "reference"
+node "source" "core.noise.fbm" 1
+param "source" "basis" enum "gradient"
+param "source" "frequency" f64 4.0
+param "source" "octaves" i64 5
+param "source" "lacunarity" f64 2.0
+param "source" "gain" f64 0.5
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "tick" i64 112
+param "membrane" "lattice_size" i64 128
+param "membrane" "dt" f64 0.12
+param "membrane" "diffusion" f64 1.2
+param "membrane" "inhibitor_spread" f64 0.35
+param "membrane" "recovery" f64 0.12
+param "membrane" "bias" f64 0.7
+param "membrane" "damping" f64 0.8
+param "membrane" "drive" f64 0.35
+param "membrane" "source_gain" f64 1.3
+param "membrane" "anisotropy" f64 0.0
+param "membrane" "seed_noise" f64 0.08
+param "membrane" "contrast" f64 1.5
+param "membrane" "boundary" enum "repeat"
+param "membrane" "observe" enum "difference"
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "iterations" i64 6
+param "recurrence" "zoom" f64 3.6
+param "recurrence" "scale" f64 1.8
+param "recurrence" "rotation" f64 0.36
+param "recurrence" "offset_x" f64 0.85
+param "recurrence" "offset_y" f64 0.55
+param "recurrence" "source_coupling" f64 0.28
+param "recurrence" "trap_radius" f64 0.42
+param "recurrence" "sharpness" f64 12.0
+param "recurrence" "texture" f64 0.0
+param "recurrence" "fold" enum "kaleidoscope"
+param "recurrence" "trap" enum "ring"
+node "transport" "core.discovery.curl_transport" 1
+param "transport" "steps" i64 16
+param "transport" "step_size" f64 0.005
+param "transport" "curl" f64 1.2
+param "transport" "attraction" f64 0.0
+param "transport" "decay" f64 0.97
+param "transport" "mix" f64 1.0
+param "transport" "boundary" enum "repeat"
+param "transport" "accumulation" enum "average"
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "cool"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "membrane" "source"
+edge "source" "value" "recurrence" "source"
+edge "membrane" "value" "transport" "source"
+edge "recurrence" "value" "transport" "potential"
+edge "transport" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Self-woven organism"
+meta "discovery.mechanism" "Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry."
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"

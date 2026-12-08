@@ -132,3 +132,20 @@ Key subsystem documents include:
 - [`docs/am013-material-workflows.md`](docs/am013-material-workflows.md) — material outputs, seams and loops;
 - [`docs/am014-topology-mutation.md`](docs/am014-topology-mutation.md) — deterministic structural mutation;
 - [`docs/release-readiness.md`](docs/release-readiness.md) — AM-015 v1 audit, hard limits, recovery, packaging and benchmark method.
+
+## Experimental Autonomous Artistic Discovery 001
+
+This branch adds four composable generative systems, a bounded descriptor archive
+with deterministic parent selection and resume, and a native Discovery Studio
+reachable from the ordinary browser (button, Explore menu, or D). It remains
+**Experimental / Draft / HOLD**; numeric admission is not artistic acceptance.
+
+Read [the owner workflow](docs/artistic-discovery-001/OWNER-WORKFLOW.md),
+[systems](docs/discovery-systems.md), [search](docs/discovery-search.md) and
+[studio](docs/discovery-studio.md). New examples live in examples/discovery.
+The portable evaluator package is ArtMiner-Discovery-001-win-x64.zip.
+
+The optional ARTMINER_CORE_RESEARCH CMake switch builds the same canonical C++
+libraries for developer experiments without the Windows GUI. It adds no product
+runtime dependency or non-Windows application support claim. Python evidence
+scripts only assemble and measure actual C++ outputs during CI/research.

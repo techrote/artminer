@@ -10,10 +10,15 @@
 #include <string>
 #include <string_view>
 
+#include "app/discovery_command.hpp"
+#include "quarry/discovery.hpp"
 #include "core/local_text.hpp"
+#include <set>
+#include <vector>
 #include "core/recipe.hpp"
 #include "core/topology_mutation.hpp"
 #include "nodes/motion_evaluator.hpp"
+#include "nodes/material_evaluator.hpp"
 #include "nodes/static_evaluator.hpp"
 #include "quarry/quarry.hpp"
 
@@ -57,13 +62,51 @@ void write_image(const std::filesystem::path& path, const nodes::Image& image) {
 
 int main(const int argc, char* argv[]) {
     try {
+        if (argc >= 2 && std::string_view(argv[1]) == "discovery") {
+            std::vector<std::string> arguments;
+            for (int i = 2; i < argc; ++i) { arguments.emplace_back(argv[i]); }
+            return artminer::app::run_discovery_command(arguments);
+        }
+        if (argc >= 4 && std::string_view(argv[1]) == "discovery-dump") {
+            auto manifest = artminer::quarry::read_discovery_manifest(argv[2]);
+            if (manifest.is_error()) { throw std::runtime_error(manifest.error().message); }
+            auto snapshot = artminer::quarry::read_discovery_snapshot(argv[2]);
+            if (snapshot.is_error()) { throw std::runtime_error(snapshot.error().message); }
+            const auto destination = std::filesystem::path(argv[3]);
+            if (std::filesystem::exists(destination)) { throw std::runtime_error("dump destination exists"); }
+            std::filesystem::create_directories(destination);
+            std::set<artminer::core::u32> selected;
+            if (argc >= 5 && std::string_view(argv[4]) == "all") {
+                for (const auto& c : snapshot.value().candidates) { if (c.rendered) { selected.insert(c.index); } }
+            } else {
+                for (const auto& cell : snapshot.value().cells) {
+                    selected.insert(cell.elite_indices.begin(), cell.elite_indices.end());
+                }
+            }
+            for (const auto index : selected) {
+                const auto& candidate = snapshot.value().candidates.at(index);
+                auto rendered = artminer::quarry::render_discovery_thumbnail(manifest.value(), candidate);
+                if (rendered.is_error()) { throw std::runtime_error(rendered.error().message); }
+                auto recipe = artminer::quarry::replay_discovery_candidate(manifest.value(), snapshot.value(), index);
+                if (recipe.is_error()) { throw std::runtime_error(recipe.error().message); }
+                const auto stem = std::to_string(index);
+                write_image(destination / (stem + ".ppm"), rendered.value());
+                std::ofstream output(destination / (stem + ".amr"), std::ios::binary);
+                output << artminer::core::serialize_recipe_canonical(recipe.value());
+                if (!output) { throw std::runtime_error("recipe dump failed"); }
+            }
+            std::cout << "dumped " << selected.size() << " editable canonical specimens\n";
+            return 0;
+        }
         if (argc < 3) {
             std::cout << "ArtMiner canonical-core research tool (no native UI)\n"
                          "render <recipe.amr> <output.ppm|output.rgba> [width height [tick]]\n"
                          "validate <recipe.amr>\n"
                          "topology-receipts <recipe.amr> [count]\n"
                          "quarry-create <recipe.amr> <job.amq> <count> <seed> [dimension]\n"
-                         "quarry-run <job.amq> [workers]\n";
+                         "quarry-run <job.amq> [workers]\n"
+                         "discovery <create|run|resume|inspect|replay|save> ...\n"
+                         "discovery-dump <job.amd> <new-directory> [all|elites]\n";
             return argc == 1 ? 0 : 2;
         }
         const std::string_view command(argv[1]);
@@ -117,11 +160,11 @@ int main(const int argc, char* argv[]) {
             const auto started = std::chrono::steady_clock::now();
             nodes::Image image;
             if (argc >= 7) {
-                auto result = nodes::render_animation_reference(recipe, number(argv[6]));
+                auto result = nodes::render_workflow_tick_reference(recipe, number(argv[6]));
                 if (result.is_error()) { throw std::runtime_error(result.error().message); }
                 image = std::move(result).value();
             } else {
-                auto result = nodes::render_reference(recipe);
+                auto result = nodes::render_workflow_reference(recipe);
                 if (result.is_error()) { throw std::runtime_error(result.error().message); }
                 image = std::move(result).value();
             }

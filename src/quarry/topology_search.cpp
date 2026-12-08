@@ -24,7 +24,7 @@ constexpr core::u64 kTopologyCandidateDomain = 0x51544f504f43414eULL;  // "QTOPO
 
 [[nodiscard]] core::Result<void, QuarryError> validate_config(const TopologySearchConfig& config) {
     if (config.version != kTopologySearchConfigVersion ||
-        config.operator_version != core::kTopologyMutationOperatorVersion) {
+        !core::is_supported_topology_operator_version(config.operator_version)) {
         return core::Result<void, QuarryError>::failure(make_error(
             QuarryErrorCode::unsupported_version, "unsupported Quarry topology-search config/operator version"));
     }

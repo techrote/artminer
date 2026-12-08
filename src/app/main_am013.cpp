@@ -8,6 +8,9 @@
 
 #include <iostream>
 #include <string_view>
+#include <vector>
+#include "app/discovery_command.hpp"
+#include "quarry/discovery.hpp"
 
 #include "app/material_command.hpp"
 #include "core/specimen_browser.hpp"
@@ -16,6 +19,14 @@
 #include "quarry/quarry.hpp"
 
 int wmain(const int argc, wchar_t* argv[]) {
+    if (argc >= 2 && std::wstring_view(argv[1]) == L"discovery") {
+        std::vector<std::string> arguments;
+        for (int index = 2; index < argc; ++index) {
+            const auto utf8 = std::filesystem::path(argv[index]).u8string();
+            arguments.emplace_back(utf8.begin(), utf8.end());
+        }
+        return artminer::app::run_discovery_command(arguments);
+    }
     if (argc >= 2 && std::wstring_view(argv[1]) == L"material") {
         return artminer::app::run_material_command(argc, argv);
     }
@@ -30,6 +41,10 @@ int wmain(const int argc, wchar_t* argv[]) {
             << "exporter " << artminer::exporting::kExporterSemanticVersion << '\n'
             << "parameter-mutation " << artminer::core::kParameterMutationOperatorVersion << '\n'
             << "topology-mutation " << artminer::core::kTopologyMutationOperatorVersion << '\n'
+            << "discovery-topology-mutation " << artminer::core::kDiscoveryTopologyMutationOperatorVersion << '\n'
+            << "discovery " << artminer::quarry::kDiscoveryVersion << '\n'
+            << "discovery-descriptors " << artminer::quarry::kDiscoveryDescriptorVersion << '\n'
+            << "algorithm-source " << artminer::quarry::discovery_source_identity() << '\n'
             << "quarry-manifest " << artminer::quarry::kQuarryManifestVersion << '\n'
             << "quarry-checkpoint " << artminer::quarry::kQuarryCheckpointVersion << '\n'
             << "quarry-enumeration " << artminer::quarry::kCandidateEnumerationVersion << '\n'
@@ -40,6 +55,7 @@ int wmain(const int argc, wchar_t* argv[]) {
         (std::wstring_view(argv[1]) == L"--help" || std::wstring_view(argv[1]) == L"-h" ||
          std::wstring_view(argv[1]) == L"/?")) {
         print_help();
+        artminer::app::print_discovery_help();
         std::cout
             << "\nMaterial workflows:\n"
             << "  ArtMiner material seam <file.amr> [output-name] [threshold]\n"

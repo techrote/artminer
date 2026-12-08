@@ -13,6 +13,11 @@
 namespace artminer::core {
 
 inline constexpr u32 kTopologyMutationOperatorVersion = 1U;
+// Catalogue expansion is explicitly opted into; v1 replay stays unchanged.
+inline constexpr u32 kDiscoveryTopologyMutationOperatorVersion = 2U;
+[[nodiscard]] inline constexpr bool is_supported_topology_operator_version(const u32 version) noexcept {
+    return version == kTopologyMutationOperatorVersion || version == kDiscoveryTopologyMutationOperatorVersion;
+}
 inline constexpr u32 kMaximumTopologyMutationBudget = 16U;
 inline constexpr std::size_t kHardMaximumTopologyNodes = 512U;
 inline constexpr std::size_t kHardMaximumTopologyEdges = 1024U;

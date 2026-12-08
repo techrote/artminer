@@ -120,7 +120,7 @@ Result<TopologyLineageRecord, TopologyLineageError> parse_topology_lineage_recor
         return Result<TopologyLineageRecord, TopologyLineageError>::failure(
             make_error(TopologyLineageErrorCode::malformed, "topology lineage identity/numeric field is malformed"));
     }
-    if (record.operator_version != kTopologyMutationOperatorVersion || record.budget == 0U ||
+    if (!is_supported_topology_operator_version(record.operator_version) || record.budget == 0U ||
         record.budget > kMaximumTopologyMutationBudget) {
         return Result<TopologyLineageRecord, TopologyLineageError>::failure(
             make_error(TopologyLineageErrorCode::malformed, "topology lineage operator/budget is unsupported"));
