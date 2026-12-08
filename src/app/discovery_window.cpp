@@ -37,7 +37,7 @@ constexpr std::size_t kPageSize = 16U;
 constexpr std::size_t kSelectedSlot = 16U;
 constexpr std::size_t kParentASlot = 17U;
 constexpr std::size_t kParentBSlot = 18U;
-constexpr int kGridTop = 225;
+constexpr int kGridTop = 243;
 constexpr int kSideWidth = 414;
 
 enum ControlId : int {
@@ -776,6 +776,7 @@ void create_controls(State& state) {
     (void)make_control(state, lock_summary, L"STATIC", L"", SS_LEFTNOWORDWRAP, 920, 145, 255, 22);
     (void)make_control(state, status, L"STATIC", state.last_status.c_str(), SS_LEFTNOWORDWRAP, 8, 177, 1160, 22);
     (void)make_control(state, progress_bar, PROGRESS_CLASSW, L"", 0U, 8, 203, 1160, 10);
+    label(state, L"1 frame + tick 0 = stored recipe observation; otherwise explicit ticks.", 8, 214, 1160);
     for (std::size_t slot = 0U; slot < kPageSize; ++slot) {
         (void)make_control(state, tile_first + static_cast<int>(slot), L"BUTTON", L"", BS_OWNERDRAW | BS_NOTIFY | WS_TABSTOP, 8, kGridTop, 100, 100);
     }

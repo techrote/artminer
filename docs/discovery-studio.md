@@ -49,13 +49,23 @@ sample at tick zero uses the ordinary static/workflow evaluator; requesting
 multiple frames or a nonzero first tick uses the fixed-tick workflow evaluator.
 The first sampled frame is shown in the archive. Sequence export and playback
 remain available through the existing animation/export workflows after saving
-or promoting the recipe.
+or promoting the recipe. The visible sampling note makes this convention explicit;
+to observe the initial state at tick zero, request at least two frames starting at
+zero. Temporal discovery nodes compose observation snapshots: an upstream field
+sampled at tick T remains fixed during a downstream node's internal reconstruction.
+This is not a whole-graph evolving field history.
 
 Archive tiles are rendered canonically at the exact sampled dimensions. The
 large selected view and parent views are canonical CPU previews at 320- and
 128-pixel maximum side lengths respectively. These display samples are not
 claimed to have the same pixel fingerprint as the search sample or full-size
 export. No GPU approximation is used as discovery evidence.
+
+After promotion, the ordinary browser caps unsupported-GPU CPU displays at a
+384-pixel maximum side length. Its title and status explicitly identify the CPU
+display sample and recorded full-output dimensions. This temporary display copy
+does not alter the editable recipe, its fingerprint, saved files or export size.
+A failed preview still leaves the parameter inspector available for editing.
 
 ## Bounded work, cancellation and recovery
 
@@ -95,6 +105,8 @@ produce an error; the UI does not guess a replacement identity.
 The portable discovery-preview regression executable checks canonical pixel
 equality, one/four-worker equivalence, cache deletion and eviction, distinct
 still/tick cache keys, replaced-page rejection, cancellation and input limits.
+It also verifies that bounding a browser CPU display preserves the complete
+original serialized recipe and changes only temporary output dimensions.
 
 The Windows native studio regression executable opens the actual modeless
 window and operates its visible controls. It exercises search, Unicode workspace
