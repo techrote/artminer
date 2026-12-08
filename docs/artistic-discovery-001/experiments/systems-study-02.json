@@ -1,0 +1,286 @@
+{
+  "format": "artminer-system-studies-1",
+  "name": "systems-study-02",
+  "dimension": 192,
+  "canonical_observation": "stored recipe ticks",
+  "owner_artistic_admission": false,
+  "purpose": "Expose geometric hierarchy before chaotic spatial recurrence becomes stippled.",
+  "specimens": [
+    {
+      "id": "vault-depth-3",
+      "name": "vault-depth-3",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 3
+        }
+      },
+      "reason": "Expose successive levels of the same unmixed mirror hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 3\nparam \"recurrence\" \"zoom\" f64 2.2\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-depth-4",
+      "name": "vault-depth-4",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 4
+        }
+      },
+      "reason": "Expose successive levels of the same unmixed mirror hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 4\nparam \"recurrence\" \"zoom\" f64 2.2\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-depth-5",
+      "name": "vault-depth-5",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 5
+        }
+      },
+      "reason": "Expose successive levels of the same unmixed mirror hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 5\nparam \"recurrence\" \"zoom\" f64 2.2\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-depth-6",
+      "name": "vault-depth-6",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 6
+        }
+      },
+      "reason": "Expose successive levels of the same unmixed mirror hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 2.2\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-oblique-low",
+      "name": "vault-oblique-low",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0.16,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 4
+        }
+      },
+      "reason": "Shallow oblique architecture",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 4\nparam \"recurrence\" \"zoom\" f64 2.2\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.16\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-oblique-high",
+      "name": "vault-oblique-high",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0.32,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 5
+        }
+      },
+      "reason": "Intermediate oblique architecture",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 5\nparam \"recurrence\" \"zoom\" f64 2.2\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.32\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-cross",
+      "name": "vault-cross",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.5,
+          "rotation": 0,
+          "trap_radius": 0.18,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "cross",
+          "iterations": 5
+        }
+      },
+      "reason": "Orthogonal cross-trap hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 5\nparam \"recurrence\" \"zoom\" f64 2.5\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.18\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"cross\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-cross-turned",
+      "name": "vault-cross-turned",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.5,
+          "rotation": 0.21,
+          "trap_radius": 0.18,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "cross",
+          "iterations": 6
+        }
+      },
+      "reason": "Turned cross-trap hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 2.5\nparam \"recurrence\" \"scale\" f64 1.75\nparam \"recurrence\" \"rotation\" f64 0.21\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.18\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"cross\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-rings",
+      "name": "vault-rings",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0.05,
+          "texture": 0,
+          "scale": 1.8,
+          "zoom": 2.6,
+          "rotation": 0.28,
+          "trap_radius": 0.3,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "kaleidoscope",
+          "trap": "ring",
+          "iterations": 6
+        }
+      },
+      "reason": "Low-depth circular orbit-trap system",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 2.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.28\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.05\nparam \"recurrence\" \"trap_radius\" f64 0.3\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-diagonal",
+      "name": "vault-diagonal",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.7,
+          "zoom": 2.4,
+          "rotation": 0.31,
+          "trap_radius": 0.18,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "kaleidoscope",
+          "trap": "box",
+          "iterations": 5
+        }
+      },
+      "reason": "Diagonal architectural fold",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 5\nparam \"recurrence\" \"zoom\" f64 2.4\nparam \"recurrence\" \"scale\" f64 1.7\nparam \"recurrence\" \"rotation\" f64 0.31\nparam \"recurrence\" \"offset_x\" f64 0.86\nparam \"recurrence\" \"offset_y\" f64 0.61\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.18\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-large-cells",
+      "name": "vault-large-cells",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 2.5,
+          "zoom": 2.4,
+          "rotation": 0,
+          "trap_radius": 0.2,
+          "sharpness": 42,
+          "offset_x": 0.9,
+          "offset_y": 0.6,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 3
+        }
+      },
+      "reason": "Sparse wide-scale hierarchy",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 3\nparam \"recurrence\" \"zoom\" f64 2.4\nparam \"recurrence\" \"scale\" f64 2.5\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.9\nparam \"recurrence\" \"offset_y\" f64 0.6\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.2\nparam \"recurrence\" \"sharpness\" f64 42.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "vault-gentle-tiers",
+      "name": "vault-gentle-tiers",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.33,
+          "zoom": 4,
+          "rotation": 0,
+          "trap_radius": 0.4,
+          "sharpness": 48,
+          "offset_x": 0.6,
+          "offset_y": 0.45,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 7
+        }
+      },
+      "reason": "Gentle expansion with deeper organized tiers",
+      "recipe": "# Nested civic voids\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 7\nparam \"recurrence\" \"zoom\" f64 4.0\nparam \"recurrence\" \"scale\" f64 1.33\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.6\nparam \"recurrence\" \"offset_y\" f64 0.45\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.4\nparam \"recurrence\" \"sharpness\" f64 48.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    }
+  ]
+}

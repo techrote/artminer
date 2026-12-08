@@ -1,0 +1,422 @@
+{
+  "format": "artminer-system-studies-1",
+  "name": "systems-study-01",
+  "purpose": "Controlled changes to recurrence, transport, absolute observation ticks and branching. All selection is agent review, not owner artistic admission.",
+  "dimension": 192,
+  "canonical_observation": "stored recipe ticks",
+  "owner_artistic_admission": false,
+  "evidence": {
+    "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable_sha256": "304f1adce0e6994beeeeffcd8f6ded7ba049b9c4c89dab98807ac307453fd541",
+    "origin": "Hosted Linux Release artifact, executed on shared Linux host. Source, binary identity and 18 render receipts recovered from successful tool output after host disconnected. Contact sheet was inspected before disconnect. Timings are nonisolated host CPU measurements; not Windows UI/GPU performance.",
+    "render_count": 18,
+    "unique_canonical_pixel_identities": 18
+  },
+  "specimens": [
+    {
+      "name": "vault-narrow",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "rotation": 0,
+          "trap_radius": 0.1,
+          "sharpness": 40,
+          "scale": 1.72,
+          "zoom": 5.2,
+          "texture": 0,
+          "source_coupling": 0.04
+        }
+      },
+      "reason": "Thin repeated voids, controlled mirror symmetry",
+      "recipe": "# Study vault-narrow: Thin repeated voids, controlled mirror symmetry\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 10\nparam \"recurrence\" \"zoom\" f64 5.2\nparam \"recurrence\" \"scale\" f64 1.72\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.9\nparam \"recurrence\" \"offset_y\" f64 0.66\nparam \"recurrence\" \"source_coupling\" f64 0.04\nparam \"recurrence\" \"trap_radius\" f64 0.1\nparam \"recurrence\" \"sharpness\" f64 40.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "vault-narrow",
+      "expected_recipe_fingerprint": "8b26cc805b83fb3101eb1efb612a4c8e",
+      "expected_pixels": "056e14fab64b254d",
+      "observed_render_ms": 29.814431,
+      "review": {
+        "decision": "reject",
+        "reason": "Small noisy patch; insufficient architectural hierarchy."
+      }
+    },
+    {
+      "name": "vault-oblique",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "rotation": 0.34,
+          "trap_radius": 0.22,
+          "sharpness": 40,
+          "scale": 1.92,
+          "zoom": 4.2,
+          "texture": 0,
+          "source_coupling": 0.08
+        }
+      },
+      "reason": "Oblique branching hierarchy",
+      "recipe": "# Study vault-oblique: Oblique branching hierarchy\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 10\nparam \"recurrence\" \"zoom\" f64 4.2\nparam \"recurrence\" \"scale\" f64 1.92\nparam \"recurrence\" \"rotation\" f64 0.34\nparam \"recurrence\" \"offset_x\" f64 0.9\nparam \"recurrence\" \"offset_y\" f64 0.66\nparam \"recurrence\" \"source_coupling\" f64 0.08\nparam \"recurrence\" \"trap_radius\" f64 0.22\nparam \"recurrence\" \"sharpness\" f64 40.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "vault-oblique",
+      "expected_recipe_fingerprint": "3e18fa1c2668bb456d0cfe4336a057a0",
+      "expected_pixels": "9cb4f24492c7b76d",
+      "observed_render_ms": 35.663997,
+      "review": {
+        "decision": "reject",
+        "reason": "Oblique outline improved, but internal stippling remains visually redundant."
+      }
+    },
+    {
+      "name": "vault-tiered",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "rotation": 0,
+          "trap_radius": 0.48,
+          "sharpness": 52,
+          "scale": 1.46,
+          "zoom": 5.8,
+          "iterations": 14,
+          "offset_y": 0.24,
+          "source_coupling": 0
+        }
+      },
+      "reason": "Deep narrow tiers without source modulation",
+      "recipe": "# Study vault-tiered: Deep narrow tiers without source modulation\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 14\nparam \"recurrence\" \"zoom\" f64 5.8\nparam \"recurrence\" \"scale\" f64 1.46\nparam \"recurrence\" \"rotation\" f64 0.0\nparam \"recurrence\" \"offset_x\" f64 0.9\nparam \"recurrence\" \"offset_y\" f64 0.24\nparam \"recurrence\" \"source_coupling\" f64 0.0\nparam \"recurrence\" \"trap_radius\" f64 0.48\nparam \"recurrence\" \"sharpness\" f64 52.0\nparam \"recurrence\" \"texture\" f64 0.04\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "vault-tiered",
+      "expected_recipe_fingerprint": "46377129e09ee3c45af432da596f4a8b",
+      "expected_pixels": "530a7a15fbd6030d",
+      "observed_render_ms": 44.43032,
+      "review": {
+        "decision": "retain-as-failure",
+        "reason": "Pure symmetry collapses into a narrow vertical stripe barcode; useful degenerate mechanism evidence."
+      }
+    },
+    {
+      "name": "vault-broken",
+      "base": "architectural-recursion",
+      "changes": {
+        "recurrence": {
+          "rotation": 0.19,
+          "trap_radius": 0.24,
+          "sharpness": 48,
+          "scale": 2.12,
+          "zoom": 4.8,
+          "source_coupling": 0.8,
+          "texture": 0
+        }
+      },
+      "reason": "Source fractures the recurrent scaffold",
+      "recipe": "# Study vault-broken: Source fractures the recurrent scaffold\n# Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\namr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.5\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 10\nparam \"recurrence\" \"zoom\" f64 4.8\nparam \"recurrence\" \"scale\" f64 2.12\nparam \"recurrence\" \"rotation\" f64 0.19\nparam \"recurrence\" \"offset_x\" f64 0.9\nparam \"recurrence\" \"offset_y\" f64 0.66\nparam \"recurrence\" \"source_coupling\" f64 0.8\nparam \"recurrence\" \"trap_radius\" f64 0.24\nparam \"recurrence\" \"sharpness\" f64 48.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.012\nparam \"palette\" \"g0\" f64 0.025\nparam \"palette\" \"b0\" f64 0.055\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.84\nparam \"palette\" \"g1\" f64 0.92\nparam \"palette\" \"b1\" f64 0.91\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Nested civic voids\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "vault-broken",
+      "expected_recipe_fingerprint": "395f498bbd9e80f2dfcb5472871c02c5",
+      "expected_pixels": "329bf21cd04c542d",
+      "observed_render_ms": 43.258851,
+      "review": {
+        "decision": "reject",
+        "reason": "Fragmented noisy patch; composition too small and texture weak."
+      }
+    },
+    {
+      "name": "flow-integrated",
+      "base": "woven-currents",
+      "changes": {
+        "transport": {
+          "steps": 48,
+          "step_size": 0.009,
+          "accumulation": "average",
+          "decay": 0.995
+        }
+      },
+      "reason": "Continuous integrated woven flow",
+      "recipe": "# Study flow-integrated: Continuous integrated woven flow\n# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\namr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.12\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 36.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"frequency\" f64 4.0\nparam \"potential\" \"distance_scale\" f64 1.25\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 48\nparam \"transport\" \"step_size\" f64 0.009\nparam \"transport\" \"curl\" f64 1.1\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.995\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.025\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.04\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.94\nparam \"palette\" \"g1\" f64 0.5\nparam \"palette\" \"b1\" f64 0.28\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Woven currents\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "flow-integrated",
+      "expected_recipe_fingerprint": "a1292df50aef7dbdc4cb78501711c0ca",
+      "expected_pixels": "5ec7e4e0d9a0d732",
+      "observed_render_ms": 566.582463,
+      "review": {
+        "decision": "develop",
+        "reason": "Broad concentric lamellar sheets and cavities form a coherent sculptural organism; strongest new branch."
+      }
+    },
+    {
+      "name": "flow-carved",
+      "base": "woven-currents",
+      "changes": {
+        "transport": {
+          "steps": 32,
+          "step_size": 0.012,
+          "accumulation": "minimum",
+          "decay": 0.995
+        }
+      },
+      "reason": "Dark carved trajectories preserve bright source openings",
+      "recipe": "# Study flow-carved: Dark carved trajectories preserve bright source openings\n# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\namr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.12\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 36.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"frequency\" f64 4.0\nparam \"potential\" \"distance_scale\" f64 1.25\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 32\nparam \"transport\" \"step_size\" f64 0.012\nparam \"transport\" \"curl\" f64 1.1\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.995\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"minimum\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.025\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.04\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.94\nparam \"palette\" \"g1\" f64 0.5\nparam \"palette\" \"b1\" f64 0.28\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Woven currents\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "flow-carved",
+      "expected_recipe_fingerprint": "beee04d9ef121eaebd7e3906cd872e31",
+      "expected_pixels": "6e8bfdc0f1985d67",
+      "observed_render_ms": 590.829485,
+      "review": {
+        "decision": "reject",
+        "reason": "Carving removes most structure and leaves a dim fragment."
+      }
+    },
+    {
+      "name": "flow-fine",
+      "base": "woven-currents",
+      "changes": {
+        "transport": {
+          "steps": 16,
+          "step_size": 0.004,
+          "accumulation": "maximum",
+          "decay": 0.99
+        }
+      },
+      "reason": "Short deposition keeps recursive detail",
+      "recipe": "# Study flow-fine: Short deposition keeps recursive detail\n# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\namr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.12\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 36.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"frequency\" f64 4.0\nparam \"potential\" \"distance_scale\" f64 1.25\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 16\nparam \"transport\" \"step_size\" f64 0.004\nparam \"transport\" \"curl\" f64 1.1\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.99\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"maximum\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.025\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.04\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.94\nparam \"palette\" \"g1\" f64 0.5\nparam \"palette\" \"b1\" f64 0.28\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Woven currents\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "flow-fine",
+      "expected_recipe_fingerprint": "f49f6b3c7a010a41aa0613228898bc06",
+      "expected_pixels": "e31caa672462b333",
+      "observed_render_ms": 445.347094,
+      "review": {
+        "decision": "reserve",
+        "reason": "Clearly structured amber fragment, but visually too close to original woven-currents."
+      }
+    },
+    {
+      "name": "flow-attracted",
+      "base": "woven-currents",
+      "changes": {
+        "transport": {
+          "steps": 40,
+          "step_size": 0.014,
+          "accumulation": "average",
+          "attraction": 0.8,
+          "curl": 0.4,
+          "decay": 1
+        }
+      },
+      "reason": "Converging source transport with weak circulation",
+      "recipe": "# Study flow-attracted: Converging source transport with weak circulation\n# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\namr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.12\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 36.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"frequency\" f64 4.0\nparam \"potential\" \"distance_scale\" f64 1.25\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 40\nparam \"transport\" \"step_size\" f64 0.014\nparam \"transport\" \"curl\" f64 0.4\nparam \"transport\" \"attraction\" f64 0.8\nparam \"transport\" \"decay\" f64 1.0\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.025\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.04\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.94\nparam \"palette\" \"g1\" f64 0.5\nparam \"palette\" \"b1\" f64 0.28\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Woven currents\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "flow-attracted",
+      "expected_recipe_fingerprint": "aea22d8ca1708ecb430ded53d3f0b39e",
+      "expected_pixels": "5ffed19b3ca46abf",
+      "observed_render_ms": 261.672268,
+      "review": {
+        "decision": "reserve",
+        "reason": "Convergent folded shell and broad sheets are distinct; composition needs development."
+      }
+    },
+    {
+      "name": "membrane-t000",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 0
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t000: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 0\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t000",
+      "expected_recipe_fingerprint": "41fcf8281aa835910c9989b1bc03108a",
+      "expected_pixels": "802c9eed86a952c1",
+      "observed_render_ms": 8.364723,
+      "review": {
+        "decision": "temporal-evidence",
+        "reason": "Initial source-conditioned field; noisy cellular controls remain visible."
+      }
+    },
+    {
+      "name": "membrane-t032",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 32
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t032: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 32\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t032",
+      "expected_recipe_fingerprint": "cff59920612c9894166669ffae51e2a1",
+      "expected_pixels": "e6f1896015728f8c",
+      "observed_render_ms": 15.538475,
+      "review": {
+        "decision": "temporal-evidence",
+        "reason": "Early threshold-like excitation; high saturation and less internal structure."
+      }
+    },
+    {
+      "name": "membrane-t064",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 64
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t064: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 64\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t064",
+      "expected_recipe_fingerprint": "ea9da0db0c079cb346f28b3cfa53318a",
+      "expected_pixels": "98b696285d010e7b",
+      "observed_render_ms": 22.456174,
+      "review": {
+        "decision": "develop",
+        "reason": "Distinct dark cellular cavities with bright edge responses; much stronger observation than original tick128."
+      }
+    },
+    {
+      "name": "membrane-t096",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 96
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t096: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 96\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t096",
+      "expected_recipe_fingerprint": "b7c31dd373d4ce7a6c0e76ccbab222e7",
+      "expected_pixels": "1351ff4284447a84",
+      "observed_render_ms": 61.218748,
+      "review": {
+        "decision": "temporal-evidence",
+        "reason": "Recovery darkens the field while cavity edges remain visible."
+      }
+    },
+    {
+      "name": "membrane-t128",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 128
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t128: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 128\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t128",
+      "expected_recipe_fingerprint": "6124d271b9ce0a4c40b3b2bf228e5897",
+      "expected_pixels": "a53cdfc81697d72a",
+      "observed_render_ms": 42.397903,
+      "review": {
+        "decision": "reject",
+        "reason": "Original observation is too dark."
+      }
+    },
+    {
+      "name": "membrane-t192",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 192
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t192: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 192\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t192",
+      "expected_recipe_fingerprint": "d1f2169d532a56054c70716645c71282",
+      "expected_pixels": "c799d86df3be8b1b",
+      "observed_render_ms": 47.881354,
+      "review": {
+        "decision": "reject",
+        "reason": "Late low-contrast decay."
+      }
+    },
+    {
+      "name": "membrane-t256",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 256
+        }
+      },
+      "reason": "Absolute-time observation of one excitable system",
+      "recipe": "# Study membrane-t256: Absolute-time observation of one excitable system\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 256\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.8\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "membrane-t256",
+      "expected_recipe_fingerprint": "7f98b8f66370ca382c3a9522fd98f8b3",
+      "expected_pixels": "6cbe6a81720776df",
+      "observed_render_ms": 79.362731,
+      "review": {
+        "decision": "reject",
+        "reason": "Late blurred low-contrast decay."
+      }
+    },
+    {
+      "name": "colony-fanned",
+      "base": "dendritic-estuary",
+      "changes": {
+        "network": {
+          "roots": 1,
+          "center_y": 0.08,
+          "step_size": 0.017,
+          "kill_radius": 0.02,
+          "influence": 0.9,
+          "inertia": 0.45,
+          "tropism": 0.08,
+          "tick": 96
+        }
+      },
+      "reason": "Single-root branching front",
+      "recipe": "# Study colony-fanned: Single-root branching front\n# Attraction-guided space colonization with persistent branch headings, source-biased attractors and descendant-weighted taper.\namr 1\nevaluator 1\nseed 1104\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 3.5\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"network\" \"core.discovery.colonization\" 1\nparam \"network\" \"tick\" i64 96\nparam \"network\" \"attractors\" i64 384\nparam \"network\" \"max_nodes\" i64 640\nparam \"network\" \"roots\" i64 1\nparam \"network\" \"center_x\" f64 0.5\nparam \"network\" \"center_y\" f64 0.08\nparam \"network\" \"root_radius\" f64 0.0\nparam \"network\" \"step_size\" f64 0.017\nparam \"network\" \"influence\" f64 0.9\nparam \"network\" \"kill_radius\" f64 0.02\nparam \"network\" \"source_bias\" f64 0.98\nparam \"network\" \"inertia\" f64 0.45\nparam \"network\" \"tropism\" f64 0.08\nparam \"network\" \"thickness\" f64 0.0025\nparam \"network\" \"taper\" f64 0.65\nparam \"network\" \"bed\" f64 0.0\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.035\nparam \"palette\" \"b0\" f64 0.065\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.65\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.94\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"network\" \"source\"\nedge \"network\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Dendritic estuary\"\nmeta \"discovery.mechanism\" \"Attraction-guided space colonization with persistent branch headings, source-biased attractors and descendant-weighted taper.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "colony-fanned",
+      "expected_recipe_fingerprint": "f1322b8a3d463d1c3967cb6370bcae5d",
+      "expected_pixels": "41bec64f60266511",
+      "observed_render_ms": 16.476258,
+      "review": {
+        "decision": "reserve",
+        "reason": "Clear single-root fan; visually close to original estuary but better canopy."
+      }
+    },
+    {
+      "name": "colony-fine",
+      "base": "dendritic-estuary",
+      "changes": {
+        "network": {
+          "roots": 3,
+          "center_y": 0.18,
+          "step_size": 0.009,
+          "kill_radius": 0.015,
+          "influence": 0.6,
+          "inertia": 0.1,
+          "tropism": 0,
+          "tick": 128,
+          "thickness": 0.0015
+        }
+      },
+      "reason": "Fine dense branching with weak memory",
+      "recipe": "# Study colony-fine: Fine dense branching with weak memory\n# Attraction-guided space colonization with persistent branch headings, source-biased attractors and descendant-weighted taper.\namr 1\nevaluator 1\nseed 1104\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 3.5\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"network\" \"core.discovery.colonization\" 1\nparam \"network\" \"tick\" i64 128\nparam \"network\" \"attractors\" i64 384\nparam \"network\" \"max_nodes\" i64 640\nparam \"network\" \"roots\" i64 3\nparam \"network\" \"center_x\" f64 0.5\nparam \"network\" \"center_y\" f64 0.18\nparam \"network\" \"root_radius\" f64 0.0\nparam \"network\" \"step_size\" f64 0.009\nparam \"network\" \"influence\" f64 0.6\nparam \"network\" \"kill_radius\" f64 0.015\nparam \"network\" \"source_bias\" f64 0.98\nparam \"network\" \"inertia\" f64 0.1\nparam \"network\" \"tropism\" f64 0.0\nparam \"network\" \"thickness\" f64 0.0015\nparam \"network\" \"taper\" f64 0.65\nparam \"network\" \"bed\" f64 0.0\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.035\nparam \"palette\" \"b0\" f64 0.065\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.65\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.94\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"network\" \"source\"\nedge \"network\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Dendritic estuary\"\nmeta \"discovery.mechanism\" \"Attraction-guided space colonization with persistent branch headings, source-biased attractors and descendant-weighted taper.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "colony-fine",
+      "expected_recipe_fingerprint": "ef6d9d1bf277fa8d2d254aafbdedeb1e",
+      "expected_pixels": "ef2d75833eff5b52",
+      "observed_render_ms": 24.867201,
+      "review": {
+        "decision": "reject",
+        "reason": "Sparse upper-canvas network with too much inactive area."
+      }
+    },
+    {
+      "name": "colony-spaced",
+      "base": "dendritic-estuary",
+      "changes": {
+        "network": {
+          "roots": 6,
+          "center_y": 0.5,
+          "root_radius": 0.25,
+          "step_size": 0.014,
+          "kill_radius": 0.035,
+          "influence": 0.3,
+          "inertia": 0.25,
+          "tropism": 0,
+          "tick": 96
+        }
+      },
+      "reason": "Separated outward and inward colonies",
+      "recipe": "# Study colony-spaced: Separated outward and inward colonies\n# Attraction-guided space colonization with persistent branch headings, source-biased attractors and descendant-weighted taper.\namr 1\nevaluator 1\nseed 1104\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 3.5\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"network\" \"core.discovery.colonization\" 1\nparam \"network\" \"tick\" i64 96\nparam \"network\" \"attractors\" i64 384\nparam \"network\" \"max_nodes\" i64 640\nparam \"network\" \"roots\" i64 6\nparam \"network\" \"center_x\" f64 0.5\nparam \"network\" \"center_y\" f64 0.5\nparam \"network\" \"root_radius\" f64 0.25\nparam \"network\" \"step_size\" f64 0.014\nparam \"network\" \"influence\" f64 0.3\nparam \"network\" \"kill_radius\" f64 0.035\nparam \"network\" \"source_bias\" f64 0.98\nparam \"network\" \"inertia\" f64 0.25\nparam \"network\" \"tropism\" f64 0.0\nparam \"network\" \"thickness\" f64 0.0025\nparam \"network\" \"taper\" f64 0.65\nparam \"network\" \"bed\" f64 0.0\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.035\nparam \"palette\" \"b0\" f64 0.065\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.65\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.94\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"network\" \"source\"\nedge \"network\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Dendritic estuary\"\nmeta \"discovery.mechanism\" \"Attraction-guided space colonization with persistent branch headings, source-biased attractors and descendant-weighted taper.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "id": "colony-spaced",
+      "expected_recipe_fingerprint": "b6c863f3becef7ea3952061b3e616c6d",
+      "expected_pixels": "3cc81c2e64b8da9c",
+      "observed_render_ms": 13.188217,
+      "review": {
+        "decision": "develop",
+        "reason": "Separated inward/outward colonies use the field coherently; distinct network organization."
+      }
+    }
+  ]
+}

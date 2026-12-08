@@ -1,0 +1,344 @@
+{
+  "format": "artminer-system-studies-1",
+  "name": "systems-study-03",
+  "dimension": 192,
+  "canonical_observation": "stored recipe ticks",
+  "owner_artistic_admission": false,
+  "purpose": "Develop earlier temporal observations, recovery-channel readings and unequal spatial coupling. These are experiments, not automatically admitted artworks.",
+  "specimens": [
+    {
+      "id": "islands-activator-48",
+      "name": "islands-activator-48",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 48,
+          "observe": "activator",
+          "contrast": 1.2
+        }
+      },
+      "reason": "Earlier activator observation",
+      "recipe": "# Excitable islands\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 48\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "islands-soft-recovery-80",
+      "name": "islands-soft-recovery-80",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 80,
+          "observe": "difference",
+          "contrast": 1
+        }
+      },
+      "reason": "Less clipped recovery contrast",
+      "recipe": "# Excitable islands\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 80\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.0\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "islands-inhibitor-160",
+      "name": "islands-inhibitor-160",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 160,
+          "observe": "inhibitor",
+          "contrast": 1.4
+        }
+      },
+      "reason": "Observe delayed recovery organization",
+      "recipe": "# Excitable islands\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 160\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.25\nparam \"membrane\" \"source_gain\" f64 1.2\nparam \"membrane\" \"anisotropy\" f64 0.3\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.4\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"inhibitor\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "islands-oscillator-a",
+      "name": "islands-oscillator-a",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 256,
+          "observe": "activator",
+          "drive": 0.42,
+          "source_gain": 0.04,
+          "seed_noise": 0.8,
+          "diffusion": 0.25,
+          "inhibitor_spread": 2.2,
+          "recovery": 0.06,
+          "anisotropy": 0,
+          "contrast": 1.2
+        }
+      },
+      "reason": "Nearly homogeneous forcing with strong recovery diffusion and seeded phase differences",
+      "recipe": "# Excitable islands\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 256\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 0.25\nparam \"membrane\" \"inhibitor_spread\" f64 2.2\nparam \"membrane\" \"recovery\" f64 0.06\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.42\nparam \"membrane\" \"source_gain\" f64 0.04\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.8\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "islands-oscillator-difference",
+      "name": "islands-oscillator-difference",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 256,
+          "observe": "difference",
+          "drive": 0.42,
+          "source_gain": 0.1,
+          "seed_noise": 0.5,
+          "diffusion": 0.8,
+          "inhibitor_spread": 2.5,
+          "recovery": 0.08,
+          "anisotropy": 0,
+          "contrast": 1.6
+        }
+      },
+      "reason": "Long-range recovery coupling with weak environmental heterogeneity",
+      "recipe": "# Excitable islands\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 256\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 0.8\nparam \"membrane\" \"inhibitor_spread\" f64 2.5\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.42\nparam \"membrane\" \"source_gain\" f64 0.1\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.5\nparam \"membrane\" \"contrast\" f64 1.6\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "islands-anisotropic",
+      "name": "islands-anisotropic",
+      "base": "excitable-islands",
+      "changes": {
+        "membrane": {
+          "tick": 128,
+          "observe": "activator",
+          "drive": 0,
+          "source_gain": 2,
+          "contrast": 1,
+          "anisotropy": 0.9,
+          "diffusion": 2.4,
+          "inhibitor_spread": 0.5
+        }
+      },
+      "reason": "Directional diffusion and stronger environmental contrast",
+      "recipe": "# Excitable islands\n# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\namr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 7.0\nparam \"source\" \"distance_scale\" f64 1.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 128\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 2.4\nparam \"membrane\" \"inhibitor_spread\" f64 0.5\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.0\nparam \"membrane\" \"source_gain\" f64 2.0\nparam \"membrane\" \"anisotropy\" f64 0.9\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.0\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Excitable islands\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "organism-early",
+      "name": "organism-early",
+      "base": "self-woven-organism",
+      "changes": {
+        "membrane": {
+          "tick": 48,
+          "observe": "activator",
+          "contrast": 1.3,
+          "source_gain": 1.5,
+          "seed_noise": 0.2
+        },
+        "transport": {}
+      },
+      "reason": "Early activated membrane transported through recursive flow",
+      "recipe": "# Self-woven organism\n# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\namr 1\nevaluator 1\nseed 1111\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 48\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 1.5\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.2\nparam \"membrane\" \"contrast\" f64 1.3\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.36\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 12.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 16\nparam \"transport\" \"step_size\" f64 0.005\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.97\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"membrane\" \"value\" \"transport\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Self-woven organism\"\nmeta \"discovery.mechanism\" \"Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "organism-recovery",
+      "name": "organism-recovery",
+      "base": "self-woven-organism",
+      "changes": {
+        "membrane": {
+          "tick": 64,
+          "observe": "inhibitor",
+          "contrast": 1.2
+        },
+        "transport": {}
+      },
+      "reason": "Recovery field carried by recursive flow",
+      "recipe": "# Self-woven organism\n# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\namr 1\nevaluator 1\nseed 1111\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 64\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 1.3\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"inhibitor\"\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.36\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 12.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 16\nparam \"transport\" \"step_size\" f64 0.005\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.97\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"membrane\" \"value\" \"transport\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Self-woven organism\"\nmeta \"discovery.mechanism\" \"Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "organism-gentle",
+      "name": "organism-gentle",
+      "base": "self-woven-organism",
+      "changes": {
+        "membrane": {
+          "tick": 96,
+          "observe": "difference",
+          "contrast": 0.6
+        },
+        "transport": {}
+      },
+      "reason": "Gentle phase contrast preserves dark field structure",
+      "recipe": "# Self-woven organism\n# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\namr 1\nevaluator 1\nseed 1111\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 96\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 1.3\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 0.6\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.36\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 12.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 16\nparam \"transport\" \"step_size\" f64 0.005\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.97\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"membrane\" \"value\" \"transport\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Self-woven organism\"\nmeta \"discovery.mechanism\" \"Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "organism-deposited",
+      "name": "organism-deposited",
+      "base": "self-woven-organism",
+      "changes": {
+        "membrane": {
+          "tick": 32,
+          "source_gain": 2,
+          "drive": 0.2,
+          "contrast": 1.2,
+          "observe": "difference"
+        },
+        "transport": {
+          "steps": 48,
+          "step_size": 0.009,
+          "accumulation": "maximum"
+        }
+      },
+      "reason": "Deposited early membrane filaments",
+      "recipe": "# Self-woven organism\n# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\namr 1\nevaluator 1\nseed 1111\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 32\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.2\nparam \"membrane\" \"inhibitor_spread\" f64 0.35\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.2\nparam \"membrane\" \"source_gain\" f64 2.0\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.36\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 12.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 48\nparam \"transport\" \"step_size\" f64 0.009\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.97\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"maximum\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"membrane\" \"value\" \"transport\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Self-woven organism\"\nmeta \"discovery.mechanism\" \"Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "organism-oscillator",
+      "name": "organism-oscillator",
+      "base": "self-woven-organism",
+      "changes": {
+        "membrane": {
+          "tick": 192,
+          "observe": "activator",
+          "drive": 0.42,
+          "source_gain": 0.1,
+          "diffusion": 0.5,
+          "inhibitor_spread": 2.5,
+          "recovery": 0.08,
+          "seed_noise": 0.8,
+          "contrast": 1.2
+        },
+        "transport": {
+          "steps": 24,
+          "step_size": 0.02,
+          "accumulation": "average"
+        }
+      },
+      "reason": "Phase-organized membrane integrated through recurrent velocity",
+      "recipe": "# Self-woven organism\n# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\namr 1\nevaluator 1\nseed 1111\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 192\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 0.5\nparam \"membrane\" \"inhibitor_spread\" f64 2.5\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.42\nparam \"membrane\" \"source_gain\" f64 0.1\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.8\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.36\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 12.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 24\nparam \"transport\" \"step_size\" f64 0.02\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.97\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"membrane\" \"value\" \"transport\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Self-woven organism\"\nmeta \"discovery.mechanism\" \"Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "organism-late-recovery",
+      "name": "organism-late-recovery",
+      "base": "self-woven-organism",
+      "changes": {
+        "membrane": {
+          "tick": 128,
+          "observe": "inhibitor",
+          "drive": 0.42,
+          "source_gain": 0.1,
+          "diffusion": 0.5,
+          "inhibitor_spread": 2.5,
+          "recovery": 0.08,
+          "seed_noise": 0.8,
+          "contrast": 1.2
+        },
+        "transport": {
+          "steps": 24,
+          "step_size": 0.012,
+          "accumulation": "minimum"
+        }
+      },
+      "reason": "Carved late recovery field",
+      "recipe": "# Self-woven organism\n# Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\namr 1\nevaluator 1\nseed 1111\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 128\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 0.5\nparam \"membrane\" \"inhibitor_spread\" f64 2.5\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.42\nparam \"membrane\" \"source_gain\" f64 0.1\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.8\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"inhibitor\"\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 6\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.36\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 12.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 24\nparam \"transport\" \"step_size\" f64 0.012\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.97\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"minimum\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"membrane\" \"value\" \"transport\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Self-woven organism\"\nmeta \"discovery.mechanism\" \"Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "terraces-early",
+      "name": "terraces-early",
+      "base": "membrane-terraces",
+      "changes": {
+        "membrane": {
+          "tick": 32,
+          "observe": "activator",
+          "contrast": 1.2,
+          "source_gain": 2
+        },
+        "strata": {
+          "levels": 8
+        }
+      },
+      "reason": "Early activated contour terraces",
+      "recipe": "# Membrane terraces\n# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\namr 1\nevaluator 1\nseed 1109\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 32\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.5\nparam \"membrane\" \"inhibitor_spread\" f64 0.5\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 2.0\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"strata\" \"core.scalar.quantize\" 1\nparam \"strata\" \"levels\" i64 8\nparam \"strata\" \"minimum\" f64 0.0\nparam \"strata\" \"maximum\" f64 1.0\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"warm\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"strata\" \"source\"\nedge \"strata\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Membrane terraces\"\nmeta \"discovery.mechanism\" \"Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "terraces-recovery",
+      "name": "terraces-recovery",
+      "base": "membrane-terraces",
+      "changes": {
+        "membrane": {
+          "tick": 64,
+          "observe": "inhibitor",
+          "contrast": 1.4
+        },
+        "strata": {
+          "levels": 10
+        }
+      },
+      "reason": "Terraced recovery field",
+      "recipe": "# Membrane terraces\n# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\namr 1\nevaluator 1\nseed 1109\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 64\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.5\nparam \"membrane\" \"inhibitor_spread\" f64 0.5\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 1.4\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.4\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"inhibitor\"\nnode \"strata\" \"core.scalar.quantize\" 1\nparam \"strata\" \"levels\" i64 10\nparam \"strata\" \"minimum\" f64 0.0\nparam \"strata\" \"maximum\" f64 1.0\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"warm\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"strata\" \"source\"\nedge \"strata\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Membrane terraces\"\nmeta \"discovery.mechanism\" \"Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "terraces-soft",
+      "name": "terraces-soft",
+      "base": "membrane-terraces",
+      "changes": {
+        "membrane": {
+          "tick": 96,
+          "observe": "difference",
+          "contrast": 0.65
+        },
+        "strata": {
+          "levels": 16
+        }
+      },
+      "reason": "Preserve subtle phase changes before quantization",
+      "recipe": "# Membrane terraces\n# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\namr 1\nevaluator 1\nseed 1109\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 96\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.5\nparam \"membrane\" \"inhibitor_spread\" f64 0.5\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 1.4\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 0.65\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"strata\" \"core.scalar.quantize\" 1\nparam \"strata\" \"levels\" i64 16\nparam \"strata\" \"minimum\" f64 0.0\nparam \"strata\" \"maximum\" f64 1.0\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"warm\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"strata\" \"source\"\nedge \"strata\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Membrane terraces\"\nmeta \"discovery.mechanism\" \"Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "terraces-oscillator",
+      "name": "terraces-oscillator",
+      "base": "membrane-terraces",
+      "changes": {
+        "membrane": {
+          "tick": 256,
+          "observe": "activator",
+          "drive": 0.42,
+          "source_gain": 0.06,
+          "diffusion": 0.6,
+          "inhibitor_spread": 2.4,
+          "recovery": 0.08,
+          "seed_noise": 0.6,
+          "contrast": 1.2
+        },
+        "strata": {
+          "levels": 12
+        }
+      },
+      "reason": "Recovery-coupled contour organization",
+      "recipe": "# Membrane terraces\n# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\namr 1\nevaluator 1\nseed 1109\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 256\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 0.6\nparam \"membrane\" \"inhibitor_spread\" f64 2.4\nparam \"membrane\" \"recovery\" f64 0.08\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.42\nparam \"membrane\" \"source_gain\" f64 0.06\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.6\nparam \"membrane\" \"contrast\" f64 1.2\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"strata\" \"core.scalar.quantize\" 1\nparam \"strata\" \"levels\" i64 12\nparam \"strata\" \"minimum\" f64 0.0\nparam \"strata\" \"maximum\" f64 1.0\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"warm\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"strata\" \"source\"\nedge \"strata\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Membrane terraces\"\nmeta \"discovery.mechanism\" \"Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "terraces-anisotropic",
+      "name": "terraces-anisotropic",
+      "base": "membrane-terraces",
+      "changes": {
+        "membrane": {
+          "tick": 64,
+          "observe": "activator",
+          "contrast": 1.7,
+          "source_gain": 2,
+          "anisotropy": 0.8,
+          "lattice_size": 64
+        },
+        "strata": {
+          "levels": 12
+        }
+      },
+      "reason": "Coarser directional phase contours",
+      "recipe": "# Membrane terraces\n# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\namr 1\nevaluator 1\nseed 1109\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 64\nparam \"membrane\" \"lattice_size\" i64 64\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.5\nparam \"membrane\" \"inhibitor_spread\" f64 0.5\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 2.0\nparam \"membrane\" \"anisotropy\" f64 0.8\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 1.7\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"activator\"\nnode \"strata\" \"core.scalar.quantize\" 1\nparam \"strata\" \"levels\" i64 12\nparam \"strata\" \"minimum\" f64 0.0\nparam \"strata\" \"maximum\" f64 1.0\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"warm\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"strata\" \"source\"\nedge \"strata\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Membrane terraces\"\nmeta \"discovery.mechanism\" \"Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    },
+    {
+      "id": "terraces-early-difference",
+      "name": "terraces-early-difference",
+      "base": "membrane-terraces",
+      "changes": {
+        "membrane": {
+          "tick": 32,
+          "observe": "difference",
+          "contrast": 0.7,
+          "source_gain": 1.4
+        },
+        "strata": {
+          "levels": 12
+        }
+      },
+      "reason": "Early low-contrast response contours",
+      "recipe": "# Membrane terraces\n# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\namr 1\nevaluator 1\nseed 1109\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"tick\" i64 32\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"dt\" f64 0.12\nparam \"membrane\" \"diffusion\" f64 1.5\nparam \"membrane\" \"inhibitor_spread\" f64 0.5\nparam \"membrane\" \"recovery\" f64 0.12\nparam \"membrane\" \"bias\" f64 0.7\nparam \"membrane\" \"damping\" f64 0.8\nparam \"membrane\" \"drive\" f64 0.35\nparam \"membrane\" \"source_gain\" f64 1.4\nparam \"membrane\" \"anisotropy\" f64 0.0\nparam \"membrane\" \"seed_noise\" f64 0.08\nparam \"membrane\" \"contrast\" f64 0.7\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"observe\" enum \"difference\"\nnode \"strata\" \"core.scalar.quantize\" 1\nparam \"strata\" \"levels\" i64 12\nparam \"strata\" \"minimum\" f64 0.0\nparam \"strata\" \"maximum\" f64 1.0\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"warm\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"membrane\" \"source\"\nedge \"membrane\" \"value\" \"strata\" \"source\"\nedge \"strata\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Membrane terraces\"\nmeta \"discovery.mechanism\" \"Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n"
+    }
+  ]
+}
