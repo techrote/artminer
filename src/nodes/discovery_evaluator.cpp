@@ -473,7 +473,8 @@ core::Result<DiscoveryField, DiscoveryError> evaluate_discovery_node(
     auto estimate = estimate_discovery_resources(node, width, height);
     if (estimate.is_error()) { return core::Result<DiscoveryField, DiscoveryError>::failure(estimate.error()); }
     const std::size_t count = static_cast<std::size_t>(width) * height;
-    if (source.size() != count || (node.type_id == "core.discovery.curl_transport" && potential.size() != count) ||
+    const std::size_t potential_count = node.type_id == "core.discovery.curl_transport" ? count : 0U;
+    if (source.size() != count || potential.size() != potential_count ||
         std::any_of(source.begin(), source.end(), [](const double value) { return !std::isfinite(value); }) ||
         std::any_of(potential.begin(), potential.end(), [](const double value) { return !std::isfinite(value); })) {
         return core::Result<DiscoveryField, DiscoveryError>::failure(error(

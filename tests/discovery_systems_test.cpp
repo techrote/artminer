@@ -113,6 +113,55 @@ void transport_identities() {
         }
     }
 }
+void structural_invariants() {
+    auto geometric = fixture(types[0], 16U, 16U);
+    set(geometric.nodes[1], "source_coupling", 0.0);
+    set(geometric.nodes[1], "texture", 0.0);
+    set(geometric.nodes[1], "rotation", 0.0);
+    const auto first = nodes::render_reference(geometric);
+    geometric.root_seed ^= 0x5eedeedULL;
+    expect(first.is_ok(), "pure recurrence renders");
+    const auto second = nodes::render_reference(geometric);
+    expect(first.is_ok() && second.is_ok() && first.value().rgba == second.value().rgba,
+        "zero coupling and texture make geometry independent of source randomness");
+    if (first.is_ok()) {
+        const auto& pixels = first.value().rgba;
+        for (std::size_t y = 0; y < 16U; ++y) {
+            for (std::size_t x = 0; x < 16U; ++x) {
+                expect(pixels[(y * 16U + x) * 4U] == pixels[(y * 16U + (15U - x)) * 4U],
+                    "zero-angle fold has horizontal reflection symmetry");
+                expect(pixels[(y * 16U + x) * 4U] == pixels[((15U - y) * 16U + x) * 4U],
+                    "zero-angle fold has vertical reflection symmetry");
+            }
+        }
+    }
+    auto uniform = fixture(types[3], 16U, 16U);
+    uniform.nodes[0] = default_node("source", "core.scalar.constant");
+    set(uniform.nodes[0], "value", 0.4);
+    set(uniform.nodes[1], "seed_noise", 0.0);
+    for (core::u64 tick : {0ULL, 8ULL, 24ULL}) {
+        auto rendered = nodes::render_animation_reference(uniform, tick);
+        expect(rendered.is_ok(), "uniform lattice fixture renders");
+        if (rendered.is_ok()) {
+            const auto& pixels = rendered.value().rgba;
+            for (std::size_t index = 4; index < pixels.size(); index += 4U) {
+                expect(pixels[index] == pixels[0], "synchronous coupling preserves uniform state under uniform forcing");
+            }
+        }
+    }
+    auto legacy_source = fixture(types[3]);
+    legacy_source.nodes[0] = default_node("source", "core.growth.reaction_diffusion");
+    set(legacy_source.nodes[0], "tick", core::i64{5});
+    const auto observed = nodes::discovery_recipe_at_tick(legacy_source, 24U, "main");
+    expect(observed.is_ok(), "new systems may consume explicit legacy growth observations");
+    if (observed.is_ok()) {
+        const auto found = std::find_if(observed.value().nodes[0].parameters.begin(),
+            observed.value().nodes[0].parameters.end(),
+            [](const core::ParameterAssignment& value) { return value.name == "tick"; });
+        expect(found != observed.value().nodes[0].parameters.end() &&
+            std::get<core::i64>(found->value) == 5, "new observation tick does not reinterpret old growth tick semantics");
+    }
+}
 void temporal_semantics() {
     for (const auto type : {types[2], types[3]}) {
         auto recipe = fixture(type);
@@ -240,6 +289,11 @@ void hostile_inputs_and_resources() {
         expect(nodes::evaluate_discovery_node(recipe, recipe.nodes[1], 8U, 8U, field, field).is_error(), "nonfinite input fails");
         field.assign(63U, 0.5);
         expect(nodes::evaluate_discovery_node(recipe, recipe.nodes[1], 8U, 8U, field, field).is_error(), "undersized span fails");
+        if (type != types[1]) {
+            field.assign(64U, 0.5);
+            expect(nodes::evaluate_discovery_node(recipe, recipe.nodes[1], 8U, 8U, field, field).is_error(),
+                "single-input operators reject unexpected potential spans instead of scanning unbounded extra input");
+        }
         recipe.render.width = 1U; recipe.render.height = 1U;
         expect(!hash(recipe).empty(), "one-cell raster avoids division by zero");
     }
@@ -247,6 +301,17 @@ void hostile_inputs_and_resources() {
     auto refused = nodes::render_reference(recipe);
     expect(refused.is_error() && refused.error().code == nodes::EvaluationErrorCode::resource_limit,
         "transport work limit is enforced before source evaluation");
+    recipe = fixture(types[0], 2048U, 2048U);
+    set(recipe.nodes[1], "iterations", core::i64{24});
+    for (const std::string id : {"second", "third"}) {
+        auto node = recipe.nodes[1]; node.id = id; recipe.nodes.push_back(std::move(node));
+    }
+    recipe.edges[1].from_node = "third";
+    recipe.edges.push_back({"system", "value", "second", "source"});
+    recipe.edges.push_back({"second", "value", "third", "source"});
+    refused = nodes::render_reference(recipe);
+    expect(refused.is_error() && refused.error().message.find("combined discovery graph") != std::string::npos,
+        "individually legal recurrences cannot evade the aggregate graph work limit");
     recipe = fixture(types[2]);
     set(recipe.nodes[1], "tick", core::i64{256}); set(recipe.nodes[1], "max_nodes", core::i64{1024});
     set(recipe.nodes[1], "attractors", core::i64{512});
@@ -257,7 +322,7 @@ void hostile_inputs_and_resources() {
 }  // namespace
 
 int main() {
-    metadata_and_replay(); transport_identities(); temporal_semantics(); material_ticks();
+    metadata_and_replay(); transport_identities(); structural_invariants(); temporal_semantics(); material_ticks();
     mutation_locks_and_edges(); hostile_inputs_and_resources();
     if (failures != 0) { std::cerr << failures << " discovery systems tests failed\n"; return 1; }
     std::cout << "ArtMiner discovery systems tests passed\n";
