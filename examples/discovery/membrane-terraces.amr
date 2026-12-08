@@ -1,0 +1,46 @@
+# Membrane terraces
+# Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.
+amr 1
+evaluator 1
+seed 1109
+render 512 512 "reference"
+node "source" "core.noise.fbm" 1
+param "source" "basis" enum "gradient"
+param "source" "frequency" f64 5.0
+param "source" "octaves" i64 5
+param "source" "lacunarity" f64 2.0
+param "source" "gain" f64 0.5
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "tick" i64 96
+param "membrane" "lattice_size" i64 128
+param "membrane" "dt" f64 0.12
+param "membrane" "diffusion" f64 1.5
+param "membrane" "inhibitor_spread" f64 0.5
+param "membrane" "recovery" f64 0.12
+param "membrane" "bias" f64 0.7
+param "membrane" "damping" f64 0.8
+param "membrane" "drive" f64 0.35
+param "membrane" "source_gain" f64 1.4
+param "membrane" "anisotropy" f64 0.0
+param "membrane" "seed_noise" f64 0.08
+param "membrane" "contrast" f64 1.4
+param "membrane" "boundary" enum "repeat"
+param "membrane" "observe" enum "difference"
+node "strata" "core.scalar.quantize" 1
+param "strata" "levels" i64 8
+param "strata" "minimum" f64 0.0
+param "strata" "maximum" f64 1.0
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "warm"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "membrane" "source"
+edge "membrane" "value" "strata" "source"
+edge "strata" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Membrane terraces"
+meta "discovery.mechanism" "Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries."
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"

@@ -1,0 +1,61 @@
+# Underground atlas
+# Recursive box-trap architecture changes the spatial probability of attractors in a bounded growing network.
+amr 1
+evaluator 1
+seed 1112
+render 512 512 "reference"
+node "source" "core.noise.value" 1
+param "source" "frequency" f64 3.0
+param "source" "offset_x" f64 0.0
+param "source" "offset_y" f64 0.0
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "iterations" i64 8
+param "recurrence" "zoom" f64 3.5
+param "recurrence" "scale" f64 1.8
+param "recurrence" "rotation" f64 0.0
+param "recurrence" "offset_x" f64 0.85
+param "recurrence" "offset_y" f64 0.55
+param "recurrence" "source_coupling" f64 0.02
+param "recurrence" "trap_radius" f64 0.42
+param "recurrence" "sharpness" f64 30.0
+param "recurrence" "texture" f64 0.0
+param "recurrence" "fold" enum "mirror"
+param "recurrence" "trap" enum "box"
+node "network" "core.discovery.colonization" 1
+param "network" "tick" i64 80
+param "network" "attractors" i64 384
+param "network" "max_nodes" i64 640
+param "network" "roots" i64 4
+param "network" "center_x" f64 0.5
+param "network" "center_y" f64 0.5
+param "network" "root_radius" f64 0.23
+param "network" "step_size" f64 0.014
+param "network" "influence" f64 0.55
+param "network" "kill_radius" f64 0.024
+param "network" "source_bias" f64 1.0
+param "network" "inertia" f64 0.25
+param "network" "tropism" f64 0.0
+param "network" "thickness" f64 0.002
+param "network" "taper" f64 0.65
+param "network" "bed" f64 0.0
+node "palette" "core.palette.gradient2" 1
+param "palette" "r0" f64 0.025
+param "palette" "g0" f64 0.022
+param "palette" "b0" f64 0.02
+param "palette" "a0" f64 1.0
+param "palette" "r1" f64 0.96
+param "palette" "g1" f64 0.7
+param "palette" "b1" f64 0.32
+param "palette" "a1" f64 1.0
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "recurrence" "source"
+edge "recurrence" "value" "network" "source"
+edge "network" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Underground atlas"
+meta "discovery.mechanism" "Recursive box-trap architecture changes the spatial probability of attractors in a bounded growing network."
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
