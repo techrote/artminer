@@ -1,4 +1,5 @@
 #include "nodes/motion_evaluator.hpp"
+#include "nodes/discovery_evaluator.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -797,17 +798,38 @@ core::Result<Image, MotionError> render_animation_reference(
     }
 
     try {
-        MotionEvaluationContext context(recipe, recipe.render.width, recipe.render.height);
-        auto evaluated = context.evaluate(output->node_id, tick);
-        if (evaluated.is_error()) {
-            return core::Result<Image, MotionError>::failure(evaluated.error());
+        Image image;
+        const bool has_discovery = std::any_of(recipe.nodes.begin(), recipe.nodes.end(),
+            [](const core::NodeInstance& instance) { return is_discovery_node(instance.type_id); });
+        if (has_discovery && output_uses_discovery_nodes(recipe, output_name)) {
+            auto observed = discovery_recipe_at_tick(recipe, tick, output_name);
+            if (observed.is_error()) {
+                return core::Result<Image, MotionError>::failure(make_error(
+                    observed.error().code == DiscoveryErrorCode::resource_limit
+                        ? MotionErrorCode::resource_limit : MotionErrorCode::unsupported_node,
+                    observed.error().message));
+            }
+            auto rendered = render_reference(observed.value(), output_name);
+            if (rendered.is_error()) {
+                return core::Result<Image, MotionError>::failure(make_error(
+                    rendered.error().code == EvaluationErrorCode::resource_limit
+                        ? MotionErrorCode::resource_limit : MotionErrorCode::unsupported_node,
+                    "discovery fixed-tick evaluation failed: " + rendered.error().message));
+            }
+            image = std::move(rendered).value();
+        } else {
+            MotionEvaluationContext context(recipe, recipe.render.width, recipe.render.height);
+            auto evaluated = context.evaluate(output->node_id, tick);
+            if (evaluated.is_error()) {
+                return core::Result<Image, MotionError>::failure(evaluated.error());
+            }
+            const Value* value = context.value(output->node_id, tick);
+            if (value == nullptr || !std::holds_alternative<Image>(*value)) {
+                return core::Result<Image, MotionError>::failure(make_error(
+                    MotionErrorCode::internal_graph_error, "animation output node did not produce an Image"));
+            }
+            image = std::get<Image>(*value);
         }
-        const Value* value = context.value(output->node_id, tick);
-        if (value == nullptr || !std::holds_alternative<Image>(*value)) {
-            return core::Result<Image, MotionError>::failure(make_error(
-                MotionErrorCode::internal_graph_error, "animation output node did not produce an Image"));
-        }
-        Image image = std::get<Image>(*value);
         if (cache != nullptr && cache->capacity_ != 0U) {
             if (cache->entries_.size() >= cache->capacity_) {
                 cache->entries_.erase(cache->entries_.begin());
