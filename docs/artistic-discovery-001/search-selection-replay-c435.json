@@ -1,0 +1,61 @@
+{
+  "source_ledger_commit": "21da5cd29e483a262d6bff84e8cca93ddbecba50",
+  "method": "Fetched published JSON anew, wrote its embedded recipes to a separate directory, rendered each in a fresh canonical process, checked recipe identity, pixel identity and full RGBA SHA256. Transient duplicate verification RGBA removed after comparison; original RGBA untouched.",
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "results": [
+    {
+      "number": 1,
+      "title": "Littoral Membranes",
+      "recipe": "c18d0390e4e68be1d83e931e54e7bb90",
+      "pixels": "da5535699c90aa49",
+      "rgba_sha256": "eb912309b8d5094633c95c71567c36248773d21d63eaaf617239dcd7a6922380",
+      "status": "PASS",
+      "stdout": "recipe=c18d0390e4e68be1d83e931e54e7bb90 pixels=da5535699c90aa49 width=512 height=512 render_ms=101.73285\n"
+    },
+    {
+      "number": 2,
+      "title": "Pelagic Walls",
+      "recipe": "ffc9f7631e06d8497e3096b89c10922a",
+      "pixels": "e19a3739b1f9161f",
+      "rgba_sha256": "87564319ea84ece1d679609107c6886e3db8109e8d9f6a3cc02188b47cff6029",
+      "status": "PASS",
+      "stdout": "recipe=ffc9f7631e06d8497e3096b89c10922a pixels=e19a3739b1f9161f width=512 height=512 render_ms=77.560624\n"
+    },
+    {
+      "number": 3,
+      "title": "Perforated Transit",
+      "recipe": "6c32e09f1553d0a241e667f88c3cbced",
+      "pixels": "8ada96ab205cf6a0",
+      "rgba_sha256": "2679dafb29d226bcfad6e297e9eca5eda2c6ca0e3ae594d27803b513c5fe1eda",
+      "status": "PASS",
+      "stdout": "recipe=6c32e09f1553d0a241e667f88c3cbced pixels=8ada96ab205cf6a0 width=512 height=512 render_ms=1450.114471\n"
+    },
+    {
+      "number": 4,
+      "title": "Diagonal Reliquary",
+      "recipe": "9047416363c3436a8fcff237493fc3fb",
+      "pixels": "6c9a304de3a46265",
+      "rgba_sha256": "f53ee01e0036b8f44f5ad0b813a9f5eec3ae9dc610b4655cb73b7546fc56b688",
+      "status": "PASS",
+      "stdout": "recipe=9047416363c3436a8fcff237493fc3fb pixels=6c9a304de3a46265 width=512 height=512 render_ms=574.949403\n"
+    },
+    {
+      "number": 5,
+      "title": "Branch Grammar",
+      "recipe": "f3bb33c42eb757683a2758304f5f68bb",
+      "pixels": "a589d8c808602082",
+      "rgba_sha256": "f1b2a1fd91f92da2a65cc1f21dcd1faa959e360cc4a71c39468efbe337a93162",
+      "status": "PASS",
+      "stdout": "recipe=f3bb33c42eb757683a2758304f5f68bb pixels=a589d8c808602082 width=512 height=512 render_ms=164.029174\n"
+    },
+    {
+      "number": 6,
+      "title": "Root Compass",
+      "recipe": "07ea1a2c4b748650a8e15213d1e6a2bd",
+      "pixels": "765eca9a894fe325",
+      "rgba_sha256": "9fbad5cce02c41563be84b7f66875efce7ac1c29ee58d692094bb41c0da84845",
+      "status": "PASS",
+      "stdout": "recipe=07ea1a2c4b748650a8e15213d1e6a2bd pixels=765eca9a894fe325 width=512 height=512 render_ms=170.301013\n"
+    }
+  ]
+}
