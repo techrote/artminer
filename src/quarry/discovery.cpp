@@ -445,10 +445,10 @@ std::string serialize_checkpoint(const DiscoverySnapshot& snapshot) {
 class Reader final {
 public:
     explicit Reader(const std::string_view text) : input_(std::string(text)) { input_.imbue(std::locale::classic()); }
-    bool label(const std::string_view expected) { std::string value; return static_cast<bool>(input_ >> value) && value == expected; }
-    template <typename T> bool value(T& value) {
-        if constexpr (std::is_same_v<T, std::string>) { return static_cast<bool>(input_ >> std::quoted(value)); }
-        else { return static_cast<bool>(input_ >> value); }
+    bool label(const std::string_view expected) { std::string token; return static_cast<bool>(input_ >> token) && token == expected; }
+    template <typename T> bool value(T& target) {
+        if constexpr (std::is_same_v<T, std::string>) { return static_cast<bool>(input_ >> std::quoted(target)); }
+        else { return static_cast<bool>(input_ >> target); }
     }
     template <typename... T> bool values(T&... items) { return (value(items) && ...); }
     bool done() { input_ >> std::ws; return input_.eof(); }
@@ -643,6 +643,11 @@ core::Result<core::Recipe, QuarryError> replay_discovery_candidate(const Discove
     const auto fail = [](std::string message) { return core::Result<core::Recipe, QuarryError>::failure({QuarryErrorCode::checkpoint_corrupt, std::move(message)}); };
     if (manifest.identity != snapshot.manifest_identity || index >= snapshot.candidates.size()) { return fail("candidate/manifest identity mismatch"); }
     const auto& candidate = snapshot.candidates[index];
+    if (candidate.index != index || candidate.parent_indices.size() != candidate.parent_fingerprints.size() ||
+        core::semantic_fingerprint(candidate.recipe) != candidate.recipe_fingerprint ||
+        candidate.candidate_id != candidate_identity(manifest, candidate)) {
+        return fail("candidate content does not match its semantic receipt");
+    }
     if (candidate.operation == "founder") {
         if (index >= manifest.founders.size() || core::semantic_fingerprint(manifest.founders[index]) != candidate.recipe_fingerprint) { return fail("founder identity mismatch"); }
         return core::Result<core::Recipe, QuarryError>::success(candidate.recipe);

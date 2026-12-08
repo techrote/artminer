@@ -196,6 +196,7 @@ void search_replay(const std::filesystem::path& root) {
     expect(quarry::run_discovery(one, 0U).is_error(), "zero workers rejected even for completed checkpoint");
     auto altered = a.value(); altered.candidates.front().recipe.root_seed ^= 1U;
     expect(quarry::replay_discovery_candidate(manifest, altered, 1U).is_error(), "altered parent identity rejected");
+    expect(quarry::replay_discovery_candidate(manifest, altered, 0U).is_error(), "altered founder content rejected");
     const auto original = read(checkpoint(one)); auto corrupt = original;
     corrupt[corrupt.size() / 2U] ^= 1;
     write(checkpoint(one), corrupt);
