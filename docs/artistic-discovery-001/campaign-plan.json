@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "Predeclared before matched campaigns; experimental, no owner artistic admission",
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+  "founders": [
+    "architectural-recursion",
+    "dendritic-estuary",
+    "woven-currents",
+    "excitable-islands",
+    "living-vaults",
+    "underground-atlas"
+  ],
+  "seeds": [
+    20261208,
+    1031,
+    7717
+  ],
+  "strategies": [
+    "archive",
+    "quarry_baseline"
+  ],
+  "candidate_count": 96,
+  "dimension": 96,
+  "workers": 2,
+  "generation_size": 16,
+  "mutation_radius": 0.18,
+  "exploration": 0.25,
+  "families": [
+    "parameters"
+  ],
+  "axes": "hierarchy:0:1:8,anisotropy:0:1:8",
+  "objectives": "contrast:max,coherence:max",
+  "elites_per_bin": 3,
+  "observation": "One frame at stored recipe observation; first_tick=0 convention.",
+  "comparison": "Same96 candidate observations including shared founder control, same dimension per pair. Baseline invokes actual AM010 Quarry derivation. Archive adaptive radius and parent selection are the intervention. Invalid attempts remain in evidence; actual render attempts and CPU time reported separately.",
+  "presentation": "Subsequent dump/review/replay renders are separately recorded and excluded from search-budget metrics. Numeric admission is not artistic selection.",
+  "review": "Preserve all36 runs, rawcandidate receipts and checkpoints. Review contact sheets, record selected indices and reasons, preserve failures. Candidate discovery times are epoch-availability bounds, not exact per-candidate measurements."
+}

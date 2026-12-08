@@ -1,0 +1,38 @@
+# Excitable islands
+# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.
+amr 1
+evaluator 1
+seed 1108
+render 512 512 "reference"
+node "source" "core.noise.worley" 1
+param "source" "frequency" f64 7.0
+param "source" "distance_scale" f64 1.5
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "tick" i64 128
+param "membrane" "lattice_size" i64 128
+param "membrane" "dt" f64 0.12
+param "membrane" "diffusion" f64 1.2
+param "membrane" "inhibitor_spread" f64 0.35
+param "membrane" "recovery" f64 0.08
+param "membrane" "bias" f64 0.7
+param "membrane" "damping" f64 0.8
+param "membrane" "drive" f64 0.25
+param "membrane" "source_gain" f64 1.2
+param "membrane" "anisotropy" f64 0.3
+param "membrane" "seed_noise" f64 0.08
+param "membrane" "contrast" f64 1.8
+param "membrane" "boundary" enum "repeat"
+param "membrane" "observe" enum "difference"
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "cool"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "membrane" "source"
+edge "membrane" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Excitable islands"
+meta "discovery.mechanism" "Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks."
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"

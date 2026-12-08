@@ -25,6 +25,7 @@
 #include "core/specimen_browser.hpp"
 #include "core/version.hpp"
 #include "app/discovery_window.hpp"
+#include "app/preview_recipe.hpp"
 #include "gpu/d3d11_preview.hpp"
 #include "nodes/static_evaluator.hpp"
 #include "platform/windows/browser_store.hpp"
@@ -482,7 +483,19 @@ void refresh_parameter_list(AppState& state) {
     }
     const core::Recipe& recipe = state.history->current();
     const std::string fingerprint_before = core::semantic_fingerprint(recipe);
-    auto preview_status = state.preview.set_recipe(recipe);
+    // Inspectors remain editable even when a preview cannot be rendered.
+    refresh_parameter_list(state);
+    update_history_buttons(state);
+    update_favourite_button(state);
+    const std::wstring fingerprint = widen_utf8(fingerprint_before);
+    const std::wstring fingerprint_text = L"Selected: " + fingerprint;
+    SetWindowTextW(state.fingerprint_label, fingerprint_text.c_str());
+
+    const bool cpu_display = !gpu::build_preview_plan(recipe).gpu_supported;
+    const core::Recipe display_recipe = cpu_display ? bounded_cpu_display_recipe(recipe) : recipe;
+    const bool sampled_dimensions = display_recipe.render.width != recipe.render.width ||
+        display_recipe.render.height != recipe.render.height;
+    auto preview_status = state.preview.set_recipe(display_recipe);
     if (preview_status.is_error()) {
         state.status_base = L"Preview error: " + widen_utf8(preview_status.error().message);
         update_status(state);
@@ -494,22 +507,22 @@ void refresh_parameter_list(AppState& state) {
         return false;
     }
 
-    refresh_parameter_list(state);
-    update_history_buttons(state);
-    update_favourite_button(state);
-    const std::wstring fingerprint = widen_utf8(fingerprint_before);
-    const std::wstring fingerprint_text = L"Selected: " + fingerprint;
-    SetWindowTextW(state.fingerprint_label, fingerprint_text.c_str());
-
     const auto& status = preview_status.value();
     state.status_base = std::wstring(reason) + L" | recipe " + fingerprint + L" | " + widen_utf8(status.message) +
         L" | history " + std::to_wstring(state.history->position() + 1U) + L"/" +
         std::to_wstring(state.history->size()) + L" | favourites " + std::to_wstring(state.favourites.size());
+    if (sampled_dimensions) {
+        state.status_base = L"CPU display sample " + std::to_wstring(display_recipe.render.width) + L"x" +
+            std::to_wstring(display_recipe.render.height) + L" (not full-output evidence); recorded output " +
+            std::to_wstring(recipe.render.width) + L"x" + std::to_wstring(recipe.render.height) + L" | " + state.status_base;
+    }
     update_status(state);
 
     std::wstring title = L"ArtMiner " + widen_utf8(core::kVersion) + L" — " +
         fingerprint.substr(0U, (std::min)(std::size_t{12U}, fingerprint.size()));
-    title += status.path == gpu::PreviewPath::gpu ? L" — GPU Preview" : L" — Canonical CPU Fallback";
+    title += status.path == gpu::PreviewPath::gpu ? L" — GPU Preview" :
+        (sampled_dimensions ? L" — CPU Display Sample " + std::to_wstring(display_recipe.render.width) + L"x" +
+            std::to_wstring(display_recipe.render.height) : L" — Canonical CPU Fallback");
     if (state.favourites.contains(fingerprint_before)) {
         title += L" — Favourite";
     }

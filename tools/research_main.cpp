@@ -1,5 +1,6 @@
 // Research execution surface: uses the same canonical C++ libraries as the
 // native product. PPM/raw output exists only for dependency-free host inspection.
+#include <algorithm>
 #include <charconv>
 #include <chrono>
 #include <filesystem>
@@ -121,6 +122,38 @@ int main(const int argc, char* argv[]) {
             return 0;
         }
         auto recipe = read_recipe(argv[2]);
+        if (command == "descriptor-benchmark") {
+            const auto dimension = argc > 3 ? number(argv[3]) : 96U;
+            const auto repeats = argc > 4 ? number(argv[4]) : 64U;
+            if (dimension == 0U || dimension > 512U || repeats == 0U || repeats > 1000U) {
+                throw std::runtime_error("descriptor benchmark bounds exceeded");
+            }
+            recipe.render.width = static_cast<core::u32>(dimension);
+            recipe.render.height = static_cast<core::u32>(dimension);
+            auto rendered = nodes::render_workflow_reference(recipe);
+            if (rendered.is_error()) { throw std::runtime_error(rendered.error().message); }
+            std::vector<nodes::Image> frames{std::move(rendered).value()};
+            std::vector<double> timings;
+            double checksum = 0.0;
+            for (core::u64 i = 0U; i < repeats; ++i) {
+                const auto started = std::chrono::steady_clock::now();
+                auto descriptors = quarry::compute_discovery_descriptors(frames);
+                if (descriptors.is_error()) { throw std::runtime_error(descriptors.error().message); }
+                timings.push_back(std::chrono::duration<double, std::milli>(
+                    std::chrono::steady_clock::now() - started).count());
+                for (const auto& descriptor : descriptors.value()) { checksum += descriptor.value; }
+            }
+            std::sort(timings.begin(), timings.end());
+            double total = 0.0; for (const auto ms : timings) { total += ms; }
+            std::cout << "recipe=" << core::semantic_fingerprint(recipe)
+                      << " pixels=" << nodes::image_fingerprint(frames.front())
+                      << " dimension=" << dimension << " repeats=" << repeats
+                      << " descriptor_mean_ms=" << total / static_cast<double>(repeats)
+                      << " descriptor_median_ms=" << timings[timings.size() / 2U]
+                      << " descriptor_min_ms=" << timings.front() << " descriptor_max_ms=" << timings.back()
+                      << " observation_checksum=" << checksum << '\n';
+            return 0;
+        }
         if (command == "validate") {
             std::cout << core::semantic_fingerprint(recipe) << '\n';
             return 0;

@@ -6,6 +6,7 @@
 #include <thread>
 #include <vector>
 #include "app/discovery_preview.hpp"
+#include "app/preview_recipe.hpp"
 #include "nodes/material_evaluator.hpp"
 
 namespace {
@@ -100,6 +101,20 @@ void cache_bounds_and_identity() {
     expect(pool.submit(a).is_ok(), "ordinary still admitted"); const auto still = wait(pool);
     expect(!still.empty() && !zero.empty() && still.front().key != zero.front().key, "still and explicit tick zero have separate identity");
 }
+void browser_display_preserves_recipe() {
+    auto full = recipe(); full.render.width = 2048U; full.render.height = 1536U;
+    const auto recorded = artminer::core::serialize_recipe_canonical(full);
+    const auto fingerprint = artminer::core::semantic_fingerprint(full);
+    auto display = artminer::app::bounded_cpu_display_recipe(full);
+    expect(display.render.width == 384U && display.render.height == 288U, "browser CPU display has bounded aspect-preserving dimensions");
+    expect(artminer::core::serialize_recipe_canonical(full) == recorded &&
+        artminer::core::semantic_fingerprint(full) == fingerprint, "browser sampling leaves complete editable/export recipe exactly unchanged");
+    display.render = full.render;
+    expect(artminer::core::serialize_recipe_canonical(display) == recorded, "display sample differs only in its temporary resolution");
+    const auto small = recipe();
+    expect(artminer::core::serialize_recipe_canonical(artminer::app::bounded_cpu_display_recipe(small)) ==
+        artminer::core::serialize_recipe_canonical(small), "browser never enlarges an already small CPU recipe");
+}
 void input_limits() {
     artminer::app::DiscoveryPreviewPool pool;
     expect(pool.submit(page(21U)).is_error(), "oversized page rejected");
@@ -114,7 +129,7 @@ void input_limits() {
 }
 }  // namespace
 int main() {
-    canonical_and_worker_equivalence(); stale_generation_and_shutdown(); cache_bounds_and_identity(); input_limits();
+    canonical_and_worker_equivalence(); stale_generation_and_shutdown(); cache_bounds_and_identity(); browser_display_preserves_recipe(); input_limits();
     if (failures != 0) { std::cerr << failures << " discovery preview tests failed\n"; return 1; }
     std::cout << "Discovery preview worker: canonical pixels, worker equivalence, eviction, stale pages and cancellation passed\n";
     return 0;

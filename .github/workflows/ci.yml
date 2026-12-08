@@ -36,6 +36,27 @@ jobs:
           path: build-research/studies
           if-no-files-found: warn
           retention-days: 7
+      - name: Run predeclared matched discovery campaigns
+        if: always() && steps.researchbuild.outcome == 'success'
+        id: campaigns
+        run: python3 scripts/discovery_campaigns.py --exe build-research/ArtMinerResearch --output build-research/campaigns --presentation all
+      - name: Measure descriptor extraction separately from rendering
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: |
+          mkdir -p build-research/measurements
+          for recipe in docs/artistic-discovery-001/founders/*.amr; do
+            build-research/ArtMinerResearch descriptor-benchmark "$recipe" 96 64
+          done | tee build-research/measurements/descriptor-cost.txt
+      - name: Publish raw campaigns and presentation evidence
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-matched-campaigns
+          path: |
+            build-research/campaigns
+            build-research/measurements
+          if-no-files-found: error
+          retention-days: 30
       - name: Publish source-matched research executable
         if: always() && steps.researchbuild.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -91,6 +112,18 @@ jobs:
       - name: Package and smoke-test portable layout
         shell: cmd
         run: scripts\0Package.cmd
+
+      - name: Verify actual ZIP extraction and executable-relative launcher
+        shell: powershell
+        run: scripts/verify-discovery-package.ps1
+      - name: Publish extraction and inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-portable-verification
+          path: build/portable-extraction-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Publish portable Windows artifact
         uses: actions/upload-artifact@v4
