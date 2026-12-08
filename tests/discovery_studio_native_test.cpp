@@ -121,6 +121,8 @@ int main() {
     const auto seed_recipe = fixture(); const auto original = core::semantic_fingerprint(seed_recipe); std::optional<core::Recipe> adopted;
     const HWND window = app::open_discovery_window(nullptr, workspace.value().layout(), seed_recipe, {}, [&](core::Recipe recipe) { adopted = std::move(recipe); });
     expect(window != nullptr && IsWindow(window), "actual modeless Win32 studio opens"); if (window == nullptr) return 1;
+    click(window, L"Toggle node lock"); click(window, L"Toggle value lock"); click(window, L"Clear locks");
+    expect(find(window, L"Next search locks: 0 values, 0 groups, 0 nodes") != nullptr, "native clear-lock action removes every lock family");
     set_edit(window, L"Budget", L"32"); set_edit(window, L"Side", L"32"); set_edit(window, L"Workers", L"1");
     click(window, L"New search");
     expect(IsWindowEnabled(find(window, L"New search")) == FALSE, "running search disables conflicting source actions");

@@ -51,7 +51,7 @@ enum ControlId : int {
     archive_view, page_previous, page_next, selected_edit, selected_save, selected_favourite,
     selected_export, clear_cache, descriptor_map, detail_text, preview_selected,
     preview_parent_a, preview_parent_b, founder_summary, lock_summary, status,
-    progress_bar, page_summary, tile_first = 8200
+    progress_bar, page_summary, clear_locks, tile_first = 8200
 };
 struct Visual final {
     core::u32 width{0U};
@@ -480,6 +480,9 @@ void load_campaign(State& state, const std::filesystem::path& path, const bool r
     if (loaded.is_error()) { set_status(state, L"Manifest rejected: " + widen(loaded.error().message)); return; }
     auto snapshot = quarry::read_discovery_snapshot(path);
     if (snapshot.is_error()) { set_status(state, L"Checkpoint rejected: " + widen(snapshot.error().message)); return; }
+    if (snapshot.value().manifest_identity != loaded.value().identity) {
+        set_status(state, L"The manifest changed while opening its checkpoint. Reopen the intended archive."); return;
+    }
     state.manifest = std::move(loaded).value(); state.snapshot = std::make_shared<const quarry::DiscoverySnapshot>(std::move(snapshot).value());
     state.manifest_path = path; state.founders = state.manifest->founders;
     state.selected.reset(); state.bin_filter.reset(); state.page = 0U; write_controls(state, state.manifest->config);
@@ -766,7 +769,8 @@ void create_controls(State& state) {
     label(state, L"min / max; all axes 0..1", 1008, 108, 170);
     combo(state, node_choice, 8, 141, 255, {}); button(state, lock_node, L"Toggle node lock", 269, 139, 122);
     combo(state, parameter_choice, 402, 141, 277, {}); button(state, lock_parameter, L"Toggle value lock", 685, 139, 122);
-    (void)make_control(state, lock_summary, L"STATIC", L"", SS_LEFTNOWORDWRAP, 818, 145, 352, 22);
+    button(state, clear_locks, L"Clear locks", 818, 139, 92);
+    (void)make_control(state, lock_summary, L"STATIC", L"", SS_LEFTNOWORDWRAP, 920, 145, 255, 22);
     (void)make_control(state, status, L"STATIC", state.last_status.c_str(), SS_LEFTNOWORDWRAP, 8, 177, 1160, 22);
     (void)make_control(state, progress_bar, PROGRESS_CLASSW, L"", 0U, 8, 203, 1160, 10);
     for (std::size_t slot = 0U; slot < kPageSize; ++slot) {
@@ -836,6 +840,9 @@ void command(State& state, const int id, const int notification) {
         }
         break;
     }
+    case clear_locks:
+        state.parameter_locks = {}; state.structural_locks = {}; refresh_lock_choices(state);
+        set_status(state, L"Cleared value, group and structural locks for the next search. Saved campaigns retain their recorded locks."); break;
     case lock_parameter: {
         const int selected = combo_index(state, parameter_choice);
         if (selected >= 0 && static_cast<std::size_t>(selected) < state.parameters.size()) {
@@ -866,7 +873,10 @@ LRESULT CALLBACK window_proc(HWND window, const UINT message, const WPARAM wpara
     if (state == nullptr) return DefWindowProcW(window, message, wparam, lparam);
     switch (message) {
     case WM_CREATE:
-        try { state->previews = std::make_unique<DiscoveryPreviewPool>(); create_controls(*state); SetTimer(window, kPollTimer, 100U, nullptr); }
+        try {
+            state->previews = std::make_unique<DiscoveryPreviewPool>(); create_controls(*state);
+            if (SetTimer(window, kPollTimer, 100U, nullptr) == 0U) return -1;
+        }
         catch (...) { return -1; }
         return 0;
     case WM_SIZE: layout(*state, LOWORD(lparam), HIWORD(lparam)); return 0;
