@@ -1,4 +1,5 @@
 #include <Windows.h>
+#include <algorithm>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -178,8 +179,31 @@ int main() {
     }
     expect(resumed, "resumed campaign has complete authoritative receipts");
     adopted.reset(); click(window, L"Back"); click(window, L"Edit selected"); expect(adopted.has_value(), "previous branch remains editable");
-    click(window, L"Clear previews"); SendMessageW(window, WM_CLOSE, 0U, 0);
-    expect(wait_until([&]() { return !IsWindow(window); }), "asynchronous close drains bounded workers");
+    click(window, L"Clear previews");
+    set_edit(window, L"Seed", L"1003"); set_edit(window, L"Budget", L"4096"); set_edit(window, L"Side", L"128");
+    click(window, L"New search");
+    expect(IsWindowEnabled(find(window, L"New search")) == FALSE, "third campaign runs before close request");
+    std::optional<std::filesystem::path> interrupted;
+    for (const auto& path : manifests(root)) if (std::find(paths.begin(), paths.end(), path) == paths.end()) interrupted = path;
+    expect(interrupted.has_value(), "active-close campaign has its own durable manifest");
+    const bool observed_active_prefix = interrupted && wait_until([&]() {
+        const auto snapshot = quarry::read_discovery_snapshot(*interrupted);
+        return snapshot.is_ok() && !snapshot.value().candidates.empty() && !snapshot.value().complete;
+    });
+    expect(observed_active_prefix, "close is exercised after real work commits and before completion");
+    const auto close_begin = std::chrono::steady_clock::now();
+    SendMessageW(window, WM_CLOSE, 0U, 0);
+    const auto close_dispatch = std::chrono::steady_clock::now() - close_begin;
+    expect(close_dispatch < std::chrono::seconds(2), "WM_CLOSE returns promptly while worker reaches its stop boundary");
+    std::cout << "native_close_dispatch_ms=" << std::chrono::duration_cast<std::chrono::milliseconds>(close_dispatch).count() << '\n';
+    const bool closed = wait_until([&]() { return !IsWindow(window); });
+    expect(closed, "asynchronous close drains bounded workers with an active message pump");
+    if (!closed) return 1;
+    if (interrupted) {
+        const auto snapshot = quarry::read_discovery_snapshot(*interrupted);
+        expect(snapshot.is_ok() && !snapshot.value().candidates.empty() && !snapshot.value().complete,
+            "closing an active campaign preserves a valid incomplete checkpoint for resume");
+    }
     std::filesystem::remove_all(root, error);
     if (failures != 0) { std::cerr << failures << " native studio tests failed\n"; return 1; }
     std::cout << "Native studio: controls, canonical search, Unicode checkpoint, promotion, export, cancel/resume, history and close passed\n";

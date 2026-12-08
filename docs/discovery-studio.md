@@ -111,7 +111,9 @@ original serialized recipe and changes only temporary output dimensions.
 The Windows native studio regression executable opens the actual modeless
 window and operates its visible controls. It exercises search, Unicode workspace
 persistence, full-recipe promotion, favourites, PNG export, cancellation/resume,
-campaign history and shutdown. It also checks that every visible control fits a
+campaign history and shutdown while a third campaign is active. That close test
+waits for real committed work, checks prompt message dispatch, and reopens the
+valid incomplete checkpoint after the window drains its workers. It also checks that every visible control fits a
 1024 by 768 window, matching the smaller desktop encountered on the CI runner. It attempts a PrintWindow BMP capture for visual
 review and explicitly reports when runner capture is unavailable. This is a
 native interaction test, not a physical-GPU or 60 Hz performance qualification.
