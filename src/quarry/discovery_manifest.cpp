@@ -179,6 +179,44 @@ core::Result<void, QuarryError> validate_manifest(DiscoveryManifest& m) {
         if (!fingerprints.insert(core::semantic_fingerprint(founder)).second) { return fail("founders must have distinct semantic identities"); }
         if (std::none_of(founder.outputs.begin(), founder.outputs.end(), [](const auto& o) { return o.name == "main"; })) { return fail("discovery requires an output named main"); }
     }
+    const std::string parameter_text = c.parameter_locks.serialize_canonical();
+    auto parsed_locks = parse_parameter_locks(parameter_text);
+    if (parsed_locks.is_error()) { return fail(parsed_locks.error().message); }
+    std::size_t lock_begin = 0U;
+    while (lock_begin < parameter_text.size()) {
+        const auto separator = parameter_text.find(';', lock_begin);
+        const auto lock_end = separator == std::string::npos ? parameter_text.size() : separator;
+        const std::string_view token(parameter_text.data() + lock_begin, lock_end - lock_begin);
+        const auto slash = token.find('/', 2U);
+        const auto node_id = token.substr(2U, slash - 2U), parameter_name = token.substr(slash + 1U);
+        bool found = false;
+        for (const auto& founder : m.founders) {
+            for (const auto& node : founder.nodes) {
+                if (node.id != node_id) { continue; }
+                const auto* info = core::builtin_node_registry().find(node.type_id);
+                for (const auto& parameter : info->parameters) {
+                    found = found || (token[0U] == 'p' ? parameter.name == parameter_name : parameter.mutation.group == parameter_name);
+                }
+            }
+        }
+        if (!found) { return fail("parameter/group lock identifies no trait in any founder"); }
+        lock_begin = lock_end + 1U;
+    }
+    const std::string structure_text = c.structural_locks.serialize_canonical();
+    auto parsed_structure = core::parse_structural_locks(structure_text);
+    if (parsed_structure.is_error()) { return fail(parsed_structure.error()); }
+    lock_begin = 0U;
+    while (lock_begin < structure_text.size()) {
+        const auto separator = structure_text.find(';', lock_begin);
+        const auto lock_end = separator == std::string::npos ? structure_text.size() : separator;
+        const std::string_view node_id(structure_text.data() + lock_begin + 2U, lock_end - lock_begin - 2U);
+        bool found = false;
+        for (const auto& founder : m.founders) {
+            found = found || std::any_of(founder.nodes.begin(), founder.nodes.end(), [&](const auto& node) { return node.id == node_id; });
+        }
+        if (!found) { return fail("structural lock identifies no node in any founder"); }
+        lock_begin = lock_end + 1U;
+    }
     if (c.axes.empty() || c.axes.size() > 3U || c.constraints.size() > 16U || c.objectives.size() > 4U || c.elites_per_bin == 0U || c.elites_per_bin > 4U) { return fail("archive bounds: 1..3 axes, <=16 constraints, <=4 objectives, 1..4 elites/bin"); }
     core::u64 bins = 1U;
     std::set<std::string> names;

@@ -148,6 +148,10 @@ void manifest_contracts() {
     config = settings(); config.families = {quarry::DiscoveryMutationFamily::parameters, quarry::DiscoveryMutationFamily::parameters};
     expect(quarry::make_discovery_manifest({base}, config).is_error(), "duplicate mutation families rejected");
     expect(quarry::make_discovery_manifest({base, base}, settings()).is_error(), "duplicate founders rejected");
+    config = settings(); config.parameter_locks.set_parameter("source", "typo", true);
+    expect(quarry::make_discovery_manifest({base}, config).is_error(), "unknown parameter lock rejected");
+    config = settings(); config.structural_locks.set_node("missing-node", true);
+    expect(quarry::make_discovery_manifest({base}, config).is_error(), "unknown structural lock rejected");
     auto cycle = base; cycle.edges.push_back({"source", "value", "source", "invalid"});
     expect(quarry::make_discovery_manifest({cycle}, settings()).is_error(), "invalid typed graph rejected before search");
 }
@@ -281,11 +285,58 @@ void locks_baseline_and_failures(const std::filesystem::path& root) {
     auto denied = quarry::run_discovery(huge, 8U);
     expect(denied.is_error() && denied.error().code == quarry::QuarryErrorCode::resource_limit, "whole-worker evaluator memory estimate enforced");
 }
+void temporal_recovery(const std::filesystem::path& root) {
+    auto loop = core::parse_recipe(R"AMR(amr 1
+evaluator 1
+seed 13016
+render 64 48 reference
+node phase core.loop.phase 1
+param phase loop_length i64 32
+param phase phase_offset f64 0
+node wave core.loop.wave_image 1
+param wave axis enum x
+param wave spatial_cycles i64 5
+param wave phase_cycles i64 1
+param wave contrast f64 1
+edge phase phase wave phase
+output main wave value
+)AMR");
+    expect(loop.is_ok(), "temporal fixture parses"); if (loop.is_error()) { return; }
+    auto config = settings(); config.candidate_count = 9U;
+    config.animation = {2U, 3U, 3U}; config.axes = {{"motion", 0.0, 1.0, 8U}, {"hierarchy", 0.0, 1.0, 8U}};
+    config.families = {quarry::DiscoveryMutationFamily::parameters};
+    auto made = quarry::make_discovery_manifest({loop.value()}, config);
+    expect(made.is_ok(), "explicit temporal campaign created"); if (made.is_error()) { return; }
+    const auto whole = root / "temporal-whole.amd", resumed = root / "temporal-resumed.amd";
+    expect(quarry::write_discovery_manifest(whole, made.value()).is_ok(), "write whole temporal campaign");
+    expect(quarry::write_discovery_manifest(resumed, made.value()).is_ok(), "write resumed temporal campaign");
+    auto result = quarry::run_discovery(whole, 2U);
+    expect(result.is_ok(), "temporal campaign renders"); if (result.is_error()) { std::cerr << result.error().message << '\n'; return; }
+    expect(result.value().render_count == 27U, "all three sampled frame invocations count per candidate");
+    expect(value(result.value().candidates.front().descriptors, "motion") > 0.0, "actual loop movement observed");
+    replay_pixels(made.value(), result.value());
+    quarry::CancellationToken token;
+    bool lease_refused = false;
+    auto partial = quarry::run_discovery(resumed, 1U, &token, [&](const auto& progress) {
+        if (progress.committed == 1U) {
+            const auto competing = quarry::run_discovery(resumed, 1U);
+            lease_refused = competing.is_error() && competing.error().code == quarry::QuarryErrorCode::io_error;
+        }
+        if (progress.committed == 7U) { token.cancel(); }
+    });
+    expect(lease_refused, "same-job concurrent writer refused by process lease");
+    expect(partial.is_ok() && partial.value().cancelled, "temporal cancellation preserves completed epoch");
+    auto pending = checkpoint(resumed); pending += ".pending";
+    write(pending, "interrupted uncommitted staging bytes\n");
+    auto complete = quarry::run_discovery(resumed, 3U);
+    expect(complete.is_ok() && complete.value().complete, "temporal resume ignores disposable interrupted staging file");
+    expect(read(checkpoint(whole)) == read(checkpoint(resumed)), "temporal resume is byte identical across worker counts");
+}
 }  // namespace
 int main() {
     const auto root = std::filesystem::temp_directory_path() / std::filesystem::path(u8"artminer-discovery-étude-λ");
     std::error_code ignored; std::filesystem::remove_all(root, ignored); std::filesystem::create_directories(root);
-    descriptor_fixtures(); manifest_contracts(); search_replay(root); locks_baseline_and_failures(root);
+    descriptor_fixtures(); manifest_contracts(); search_replay(root); locks_baseline_and_failures(root); temporal_recovery(root);
     std::filesystem::remove_all(root, ignored);
     if (failures != 0) { std::cerr << failures << " discovery test(s) failed\n"; return 1; }
     std::cout << "ArtMiner discovery search and descriptor tests passed\n"; return 0;
