@@ -662,6 +662,11 @@ void poll(State& state) {
             complete = state.mailbox->complete; state.mailbox->complete = false;
         }
     }
+    if (view && (!state.manifest || view->manifest_identity != state.manifest->identity)) {
+        error = "worker snapshot belongs to a changed manifest; reopen the intended archive";
+        if (state.cancellation) state.cancellation->cancel();
+        view.reset();
+    }
     if (view) { state.snapshot = std::move(view); refresh_listing(state); }
     if (progress) {
         SendMessageW(control(state, progress_bar), PBM_SETRANGE32, 0U, progress->total); SendMessageW(control(state, progress_bar), PBM_SETPOS, progress->committed, 0);
