@@ -74,6 +74,7 @@ struct ExportMailbox final {
     bool complete{false};
 };
 struct ParameterChoice final { std::string node; std::string name; };
+struct ControlPlacement final { HWND window{nullptr}; int x{0}; int y{0}; int width{0}; int height{0}; };
 struct State final {
     HWND window{nullptr};
     HWND owner{nullptr};
@@ -82,6 +83,7 @@ struct State final {
     bool standalone{false};
     bool closing{false};
     std::map<int, HWND> controls;
+    std::vector<ControlPlacement> top_controls;
     std::vector<core::Recipe> founders;
     core::ParameterLocks parameter_locks;
     core::StructuralLocks structural_locks;
@@ -205,7 +207,7 @@ void refresh_lock_choices(State& state) {
     }
     if (!state.node_ids.empty()) SendMessageW(control(state, node_choice), CB_SETCURSEL, 0U, 0);
     if (!state.parameters.empty()) SendMessageW(control(state, parameter_choice), CB_SETCURSEL, 0U, 0);
-    set_text(state, lock_summary, L"Next search locks: " + std::to_wstring(state.parameter_locks.parameter_count()) + L" values, " +
+    set_text(state, lock_summary, L"Locks: " + std::to_wstring(state.parameter_locks.parameter_count()) + L" values, " +
         std::to_wstring(state.parameter_locks.group_count()) + L" groups, " + std::to_wstring(state.structural_locks.size()) + L" nodes");
     set_text(state, founder_summary, std::to_wstring(state.founders.size()) + L" founder(s)" +
         (state.founders.empty() ? L"" : L" | " + widen(core::semantic_fingerprint(state.founders.front()).substr(0U, 12U))));
@@ -711,6 +713,7 @@ void poll(State& state) {
     if (item != nullptr) {
         SendMessageW(item, WM_SETFONT, reinterpret_cast<WPARAM>(GetStockObject(DEFAULT_GUI_FONT)), TRUE);
         if (id != 0) state.controls[id] = item;
+        if (y > 0 && y < kGridTop && id != status && id != progress_bar) state.top_controls.push_back({item, x, y, width, height});
     }
     return item;
 }
@@ -789,6 +792,14 @@ void create_controls(State& state) {
     refresh_lock_choices(state); show_selected_details(state);
 }
 void layout(State& state, const int width, const int height) {
+    // Small desktops can constrain the initial window despite its requested size.
+    // Preserve native control heights while fitting every top-row control inside.
+    const double top_scale = (std::min)(1.0, static_cast<double>((std::max)(600, width - 16)) / 1170.0);
+    for (const auto& item : state.top_controls) {
+        const int x = 8 + static_cast<int>(std::lround(static_cast<double>(item.x - 8) * top_scale));
+        const int item_width = (std::max)(1, static_cast<int>(std::lround(static_cast<double>(item.width) * top_scale)));
+        MoveWindow(item.window, x, item.y, item_width, item.height, TRUE);
+    }
     const int grid_width = (std::max)(400, width - kSideWidth - 24);
     const int bottom = (std::max)(kGridTop + 280, height - 78);
     const int cell_width = (grid_width - 18) / 4; const int cell_height = (bottom - kGridTop - 18) / 4;
@@ -880,7 +891,7 @@ LRESULT CALLBACK window_proc(HWND window, const UINT message, const WPARAM wpara
         catch (...) { return -1; }
         return 0;
     case WM_SIZE: layout(*state, LOWORD(lparam), HIWORD(lparam)); return 0;
-    case WM_GETMINMAXINFO: reinterpret_cast<MINMAXINFO*>(lparam)->ptMinTrackSize = POINT{1200, 820}; return 0;
+    case WM_GETMINMAXINFO: reinterpret_cast<MINMAXINFO*>(lparam)->ptMinTrackSize = POINT{1000, 760}; return 0;
     case WM_COMMAND: command(*state, LOWORD(wparam), HIWORD(wparam)); return 0;
     case WM_DRAWITEM: {
         const auto* draw = reinterpret_cast<DRAWITEMSTRUCT*>(lparam);
