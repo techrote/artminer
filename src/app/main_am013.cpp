@@ -24,6 +24,7 @@ int wmain(const int argc, wchar_t* argv[]) {
         print_version();
         std::cout
             << "channel " << artminer::core::kReleaseChannel << '\n'
+            << "source " << artminer::core::kBuildSource << '\n'
             << "recipe-schema " << artminer::core::kRecipeSchemaVersion << '\n'
             << "evaluator " << artminer::core::kEvaluatorSemanticVersion << '\n'
             << "exporter " << artminer::exporting::kExporterSemanticVersion << '\n'

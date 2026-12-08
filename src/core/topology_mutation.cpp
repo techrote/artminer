@@ -101,10 +101,6 @@ struct Opportunity final {
     });
 }
 
-[[nodiscard]] bool edge_equal(const Edge& edge, const Opportunity& op) {
-    return edge.from_node == op.a && edge.from_port == op.b && edge.to_node == op.c && edge.to_port == op.d;
-}
-
 [[nodiscard]] std::vector<const NodeMetadata*> sorted_metadata(const NodeRegistry& registry) {
     std::vector<const NodeMetadata*> result;
     result.reserve(registry.nodes().size());
