@@ -51,6 +51,16 @@ void set_edit(const HWND window, const wchar_t* label, const wchar_t* value) {
     expect(match.found != nullptr, "visible label locates adjacent native edit");
     if (match.found != nullptr) SetWindowTextW(match.found, value);
 }
+struct ControlBounds final { HWND window{nullptr}; RECT client{}; int clipped{0}; };
+BOOL CALLBACK check_control_bounds(HWND child, LPARAM parameter) {
+    if (IsWindowVisible(child) == FALSE) return TRUE;
+    auto* check = reinterpret_cast<ControlBounds*>(parameter);
+    RECT rect{}; GetWindowRect(child, &rect);
+    POINT first{rect.left, rect.top}, last{rect.right, rect.bottom};
+    ScreenToClient(check->window, &first); ScreenToClient(check->window, &last);
+    if (first.x < 0 || first.y < 0 || last.x > check->client.right || last.y > check->client.bottom) ++check->clipped;
+    return TRUE;
+}
 void pump() {
     MSG message{};
     while (PeekMessageW(&message, nullptr, 0U, 0U, PM_REMOVE)) { TranslateMessage(&message); DispatchMessageW(&message); }
@@ -121,6 +131,13 @@ int main() {
     const auto seed_recipe = fixture(); const auto original = core::semantic_fingerprint(seed_recipe); std::optional<core::Recipe> adopted;
     const HWND window = app::open_discovery_window(nullptr, workspace.value().layout(), seed_recipe, {}, [&](core::Recipe recipe) { adopted = std::move(recipe); });
     expect(window != nullptr && IsWindow(window), "actual modeless Win32 studio opens"); if (window == nullptr) return 1;
+    SetWindowPos(window, nullptr, 0, 0, 1024, 768, SWP_NOMOVE | SWP_NOZORDER);
+    pump();
+    ControlBounds bounds{window, {}, 0}; GetClientRect(window, &bounds.client);
+    EnumChildWindows(window, check_control_bounds, reinterpret_cast<LPARAM>(&bounds));
+    expect(bounds.clipped == 0, "all visible controls fit a 1024x768 native window");
+    click(window, L"Toggle node lock"); click(window, L"Toggle value lock"); click(window, L"Clear locks");
+    expect(find(window, L"Locks: 0 values, 0 groups, 0 nodes") != nullptr, "native clear-lock action removes every lock family");
     set_edit(window, L"Budget", L"32"); set_edit(window, L"Side", L"32"); set_edit(window, L"Workers", L"1");
     click(window, L"New search");
     expect(IsWindowEnabled(find(window, L"New search")) == FALSE, "running search disables conflicting source actions");

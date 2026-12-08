@@ -452,7 +452,9 @@ core::Result<DiscoveryResourceEstimate, DiscoveryError> estimate_discovery_resou
             1.5 / static_cast<double>((std::min)(width, height));
         const u64 raster_width = (std::min)(static_cast<u64>(width), static_cast<u64>(std::ceil(extent * width)) + 4U);
         const u64 raster_height = (std::min)(static_cast<u64>(height), static_cast<u64>(std::ceil(extent * height)) + 4U);
-        estimate.work_units += (attractors * count + count * count) * ticks + count * raster_width * raster_height;
+        // Tick zero still initializes source-conditioned sites and node arrays.
+        estimate.work_units += attractors * 8U + count * 4U +
+            (attractors * count + count * count) * ticks + count * raster_width * raster_height;
         estimate.working_bytes += count * 128U + attractors * 32U;
     } else {
         const u64 side = integer(node, "lattice_size"), cells = side * side;

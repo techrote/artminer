@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cassert>
+#include <cstddef>
 #include <optional>
 #include <utility>
 #include <variant>
@@ -11,11 +12,11 @@ template <typename T, typename E>
 class Result {
 public:
     [[nodiscard]] static Result success(T value) {
-        return Result(Storage{std::in_place_index<0>, std::move(value)});
+        return Result(std::in_place_index<0>, std::move(value));
     }
 
     [[nodiscard]] static Result failure(E error) {
-        return Result(Storage{std::in_place_index<1>, std::move(error)});
+        return Result(std::in_place_index<1>, std::move(error));
     }
 
     [[nodiscard]] bool is_ok() const noexcept {
@@ -54,7 +55,9 @@ public:
 private:
     using Storage = std::variant<T, E>;
 
-    explicit Result(Storage storage) : storage_(std::move(storage)) {}
+    template <std::size_t Index, typename Value>
+    explicit Result(std::in_place_index_t<Index> index, Value&& value)
+        : storage_(index, std::forward<Value>(value)) {}
 
     Storage storage_;
 };

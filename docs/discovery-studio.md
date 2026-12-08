@@ -17,7 +17,8 @@ replayed specimen into its normal editable history.
 3. Enable the allowed mutation families. Topology and crossover are opt-in.
    Allowed types restrict edits to the selected operator families. Node and
    parameter locks are separate; an imported group lock continues to apply even
-   when a value's individual lock is toggled off.
+   when a value's individual lock is toggled off. Clear locks resets all three
+   lock families for the next search, including locks imported from another seed.
 4. Start New search. Progress reports committed candidates, occupied bins, elite
    count and near duplicates. Cancel stops at the engine's durable epoch boundary.
    Run / resume always uses the manifest's saved settings. Changing controls
@@ -85,8 +86,9 @@ studio edit cannot accidentally mutate the browser's recipe.
 
 Campaigns are stored in recipes/discovery beneath the selected portable
 workspace. Open archive validates the saved manifest and checkpoint before
-display. Missing or incompatible checkpoints produce an error; the UI does not
-guess a replacement source identity.
+display. A saved manifest with no committed candidates reopens as an empty,
+resumable campaign. Malformed checkpoints and changed source or manifest identities
+produce an error; the UI does not guess a replacement identity.
 
 ## Qualification
 
@@ -97,7 +99,8 @@ still/tick cache keys, replaced-page rejection, cancellation and input limits.
 The Windows native studio regression executable opens the actual modeless
 window and operates its visible controls. It exercises search, Unicode workspace
 persistence, full-recipe promotion, favourites, PNG export, cancellation/resume,
-campaign history and shutdown. It attempts a PrintWindow BMP capture for visual
+campaign history and shutdown. It also checks that every visible control fits a
+1024 by 768 window, matching the smaller desktop encountered on the CI runner. It attempts a PrintWindow BMP capture for visual
 review and explicitly reports when runner capture is unavailable. This is a
 native interaction test, not a physical-GPU or 60 Hz performance qualification.
 

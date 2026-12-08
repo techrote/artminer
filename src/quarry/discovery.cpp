@@ -597,6 +597,10 @@ core::Result<DiscoverySnapshot, QuarryError> run_discovery(const std::filesystem
     auto loaded = load_snapshot(manifest, path);
     if (loaded.is_error()) { return loaded; }
     auto snapshot = std::move(loaded).value();
+    if (snapshot.candidates.empty()) {
+        auto initial = discovery_detail::write_atomic(discovery_detail::checkpoint_path(path), serialize_checkpoint(snapshot));
+        if (initial.is_error()) { return core::Result<DiscoverySnapshot, QuarryError>::failure(initial.error()); }
+    }
     if (progress) { progress(discovery_progress(manifest, snapshot)); }
     while (snapshot.candidates.size() < manifest.config.candidate_count) {
         if (cancellation != nullptr && cancellation->cancelled()) { snapshot.cancelled = true; break; }
