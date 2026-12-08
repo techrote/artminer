@@ -24,6 +24,7 @@
 #include "core/recipe.hpp"
 #include "core/specimen_browser.hpp"
 #include "core/version.hpp"
+#include "app/discovery_window.hpp"
 #include "gpu/d3d11_preview.hpp"
 #include "nodes/static_evaluator.hpp"
 #include "platform/windows/browser_store.hpp"
@@ -52,6 +53,7 @@ constexpr UINT kCommandNextFavourite = 1106U;
 constexpr UINT kCommandApplyParameter = 1110U;
 constexpr UINT kCommandLockParameter = 1111U;
 constexpr UINT kCommandLockGroup = 1112U;
+constexpr UINT kCommandDiscovery = 1113U;
 constexpr UINT kSpecimenButtonBase = 2000U;
 constexpr UINT kParameterListId = 3001U;
 
@@ -215,6 +217,8 @@ struct AppState final {
     HWND forward_button{nullptr};
     HWND save_button{nullptr};
     HWND next_favourite_button{nullptr};
+    HWND discovery_button{nullptr};
+    HWND discovery_window{nullptr};
     HWND parameter_list{nullptr};
     HWND parameter_value_edit{nullptr};
     HWND apply_parameter_button{nullptr};
@@ -233,6 +237,7 @@ struct AppState final {
     core::u64 thumbnail_generation{0U};
     std::wstring status_base{L"Open a recipe to begin prospecting."};
     bool preview_error_shown{false};
+    bool closing_after_discovery{false};
 };
 
 [[nodiscard]] std::wstring widen_utf8(const std::string_view text) {
@@ -533,6 +538,34 @@ void adopt_recipe(AppState& state, core::Recipe recipe, const std::wstring_view 
     (void)present_current_recipe(state, reason);
     persist_session_recovery(state);
     invalidate_specimens(state);
+}
+
+void open_discovery(AppState& state) {
+    if (state.discovery_window != nullptr && IsWindow(state.discovery_window)) {
+        ShowWindow(state.discovery_window, SW_RESTORE);
+        SetForegroundWindow(state.discovery_window);
+        return;
+    }
+    if (!state.history.has_value()) {
+        state.status_base = L"Open or select a parent recipe before opening Discovery Studio.";
+        update_status(state);
+        return;
+    }
+    state.discovery_window = open_discovery_window(state.main_window, state.workspace, state.history->current(),
+        state.locks, [&state](core::Recipe recipe) {
+            auto favourites = platform::windows::load_favourites(state.workspace.recipes);
+            if (favourites.is_ok()) {
+                state.favourites.clear();
+                for (auto& favourite : favourites.value()) {
+                    state.favourites.emplace(favourite.fingerprint, std::move(favourite));
+                }
+            }
+            adopt_recipe(state, std::move(recipe), L"Promoted from Discovery Studio");
+        });
+    if (state.discovery_window == nullptr) {
+        state.status_base = L"Discovery Studio could not create its native window.";
+        update_status(state);
+    }
 }
 
 [[nodiscard]] std::optional<std::filesystem::path> choose_recipe_file(const AppState& state) {
@@ -901,6 +934,9 @@ void layout_children(AppState& state, const int width, const int height) {
         TRUE);
     y += 30;
 
+    MoveWindow(state.discovery_button, panel_x, y, panel_width, 27, TRUE);
+    y += 32;
+
     const int quarter = (std::max)(1, (panel_width - kGap * 3) / 4);
     MoveWindow(state.back_button, panel_x, y, quarter, 25, TRUE);
     MoveWindow(state.forward_button, panel_x + quarter + kGap, y, quarter, 25, TRUE);
@@ -963,6 +999,7 @@ void layout_children(AppState& state, const int width, const int height) {
     AppendMenuW(explore, MF_STRING, kCommandMutate, L"&Mutate Grid\tM");
     AppendMenuW(explore, MF_STRING, kCommandSeedVariants, L"&Seed Variants\tN");
     AppendMenuW(explore, MF_STRING, kCommandFavourite, L"&Favourite\tF");
+    AppendMenuW(explore, MF_STRING, kCommandDiscovery, L"&Discovery Studio...\tD");
     AppendMenuW(explore, MF_SEPARATOR, 0U, nullptr);
     AppendMenuW(explore, MF_STRING, kCommandBack, L"History &Back\tAlt+Left");
     AppendMenuW(explore, MF_STRING, kCommandForward, L"History &Forward\tAlt+Right");
@@ -988,7 +1025,7 @@ void handle_command(AppState& state, const UINT command, const UINT notification
         save_current_recipe(state);
         break;
     case kCommandExit:
-        DestroyWindow(state.main_window);
+        PostMessageW(state.main_window, WM_CLOSE, 0U, 0);
         break;
     case kCommandMutate:
         generate_grid(state, core::SpecimenGenerationMode::parameter_mutation);
@@ -998,6 +1035,9 @@ void handle_command(AppState& state, const UINT command, const UINT notification
         break;
     case kCommandFavourite:
         toggle_favourite(state);
+        break;
+    case kCommandDiscovery:
+        open_discovery(state);
         break;
     case kCommandBack:
         navigate_history(state, false);
@@ -1069,6 +1109,10 @@ void handle_command(AppState& state, const UINT command, const UINT notification
     }
     if (key == static_cast<WPARAM>('F')) {
         toggle_favourite(state);
+        return true;
+    }
+    if (key == static_cast<WPARAM>('D')) {
+        open_discovery(state);
         return true;
     }
     if (state.specimens.empty()) {
@@ -1147,6 +1191,11 @@ LRESULT CALLBACK window_proc(HWND window, const UINT message, const WPARAM w_par
         }
         return 0;
     case WM_TIMER:
+        if (state != nullptr && state->closing_after_discovery &&
+            (state->discovery_window == nullptr || !IsWindow(state->discovery_window))) {
+            DestroyWindow(window);
+            return 0;
+        }
         if (state != nullptr && w_param == kPreviewTimerId && state->preview.initialized()) {
             auto presented = state->preview.present();
             if (presented.is_error()) {
@@ -1173,6 +1222,13 @@ LRESULT CALLBACK window_proc(HWND window, const UINT message, const WPARAM w_par
         return 0;
     }
     case WM_CLOSE:
+        if (state != nullptr && state->discovery_window != nullptr && IsWindow(state->discovery_window)) {
+            state->closing_after_discovery = true;
+            PostMessageW(state->discovery_window, WM_CLOSE, 0U, 0);
+            state->status_base = L"Closing Discovery Studio after active canonical work reaches a bounded stop point...";
+            update_status(*state);
+            return 0;
+        }
         DestroyWindow(window);
         return 0;
     case WM_DESTROY:
@@ -1246,6 +1302,7 @@ LRESULT CALLBACK window_proc(HWND window, const UINT message, const WPARAM w_par
     state.forward_button = create_control(L"BUTTON", L"Forward", BS_PUSHBUTTON | WS_TABSTOP, state.main_window, kCommandForward, instance);
     state.save_button = create_control(L"BUTTON", L"Save", BS_PUSHBUTTON | WS_TABSTOP, state.main_window, kCommandSave, instance);
     state.next_favourite_button = create_control(L"BUTTON", L"Next Fav", BS_PUSHBUTTON | WS_TABSTOP, state.main_window, kCommandNextFavourite, instance);
+    state.discovery_button = create_control(L"BUTTON", L"Discovery Studio (D)", BS_PUSHBUTTON | WS_TABSTOP, state.main_window, kCommandDiscovery, instance);
     state.parameter_list = create_control(
         L"LISTBOX",
         L"",
@@ -1271,7 +1328,7 @@ LRESULT CALLBACK window_proc(HWND window, const UINT message, const WPARAM w_par
         state.seed_edit != nullptr && state.strength_label != nullptr && state.strength_edit != nullptr &&
         state.mutate_button != nullptr && state.seed_button != nullptr && state.favourite_button != nullptr &&
         state.back_button != nullptr && state.forward_button != nullptr && state.save_button != nullptr &&
-        state.next_favourite_button != nullptr && state.parameter_list != nullptr && state.parameter_value_edit != nullptr &&
+        state.next_favourite_button != nullptr && state.discovery_button != nullptr && state.parameter_list != nullptr && state.parameter_value_edit != nullptr &&
         state.apply_parameter_button != nullptr && state.lock_parameter_button != nullptr && state.lock_group_button != nullptr &&
         state.status_window != nullptr;
 }
@@ -1392,7 +1449,13 @@ int run_browser_application(
         if (result == -1) {
             return 3;
         }
-        if ((message.message == WM_KEYDOWN || message.message == WM_SYSKEYDOWN) && handle_key(state, message.wParam)) {
+        if (state.discovery_window != nullptr && IsWindow(state.discovery_window) &&
+            (message.hwnd == state.discovery_window || IsChild(state.discovery_window, message.hwnd)) &&
+            IsDialogMessageW(state.discovery_window, &message)) {
+            continue;
+        }
+        if ((message.hwnd == window || IsChild(window, message.hwnd)) &&
+            (message.message == WM_KEYDOWN || message.message == WM_SYSKEYDOWN) && handle_key(state, message.wParam)) {
             continue;
         }
         TranslateMessage(&message);

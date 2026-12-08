@@ -1,0 +1,170 @@
+#include <Windows.h>
+#include <chrono>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <iostream>
+#include <limits>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <thread>
+#include <vector>
+#include "app/discovery_window.hpp"
+#include "platform/windows/browser_store.hpp"
+#include "quarry/discovery.hpp"
+
+namespace {
+int failures = 0;
+void expect(const bool value, const std::string_view message) {
+    if (!value) { ++failures; std::cerr << "FAIL: " << message << '\n'; }
+}
+struct FindControl final { std::wstring text; HWND found{nullptr}; };
+BOOL CALLBACK find_child(HWND child, LPARAM parameter) {
+    auto* find = reinterpret_cast<FindControl*>(parameter);
+    wchar_t text[512]{}; GetWindowTextW(child, text, static_cast<int>(std::size(text)));
+    if (find->text == text) { find->found = child; return FALSE; }
+    return TRUE;
+}
+HWND find(const HWND window, const wchar_t* caption) {
+    FindControl request{caption, nullptr}; EnumChildWindows(window, find_child, reinterpret_cast<LPARAM>(&request)); return request.found;
+}
+void click(const HWND window, const wchar_t* caption) {
+    const HWND button = find(window, caption); expect(button != nullptr, "named native button exists");
+    if (button != nullptr) SendMessageW(button, BM_CLICK, 0U, 0);
+}
+struct FindEdit final { RECT label{}; HWND found{nullptr}; LONG distance{(std::numeric_limits<LONG>::max)()}; };
+BOOL CALLBACK edit_near_label(HWND child, LPARAM parameter) {
+    auto* match = reinterpret_cast<FindEdit*>(parameter);
+    wchar_t type[32]{}; GetClassNameW(child, type, static_cast<int>(std::size(type)));
+    if (lstrcmpiW(type, L"EDIT") != 0) return TRUE;
+    RECT bounds{}; GetWindowRect(child, &bounds);
+    const LONG delta_y = bounds.top - match->label.top;
+    const LONG distance = bounds.left - match->label.right;
+    if (delta_y >= -6 && delta_y <= 6 && distance >= -2 && distance < match->distance) { match->found = child; match->distance = distance; }
+    return TRUE;
+}
+void set_edit(const HWND window, const wchar_t* label, const wchar_t* value) {
+    const HWND caption = find(window, label); expect(caption != nullptr, "native edit has visible label");
+    if (caption == nullptr) return;
+    FindEdit match; GetWindowRect(caption, &match.label); EnumChildWindows(window, edit_near_label, reinterpret_cast<LPARAM>(&match));
+    expect(match.found != nullptr, "visible label locates adjacent native edit");
+    if (match.found != nullptr) SetWindowTextW(match.found, value);
+}
+void pump() {
+    MSG message{};
+    while (PeekMessageW(&message, nullptr, 0U, 0U, PM_REMOVE)) { TranslateMessage(&message); DispatchMessageW(&message); }
+}
+bool wait_until(const std::function<bool()>& predicate, const int seconds = 45) {
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(seconds);
+    while (std::chrono::steady_clock::now() < deadline) {
+        pump(); if (predicate()) return true; std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+    return false;
+}
+artminer::core::NodeInstance node(const std::string& id, const std::string& type) {
+    artminer::core::NodeInstance result;
+    const auto* metadata = artminer::core::builtin_node_registry().find(type); expect(metadata != nullptr, "fixture operator registered");
+    if (metadata == nullptr) return result;
+    result.id = id; result.type_id = type; result.semantic_version = metadata->semantic_version;
+    for (const auto& parameter : metadata->parameters) result.parameters.push_back({parameter.name, parameter.default_value});
+    return result;
+}
+artminer::core::Recipe fixture() {
+    artminer::core::Recipe result; result.root_seed = 41U; result.render = {64U, 64U, "reference"};
+    result.nodes = {node("radial", "core.scalar.radial"), node("image", "core.image.from_scalar")};
+    for (auto& parameter : result.nodes[1].parameters) if (parameter.name == "palette") parameter.value = std::string("heat");
+    result.edges.push_back({"radial", "value", "image", "source"}); result.outputs.push_back({"main", "image", "value"});
+    expect(artminer::core::validate_recipe(result).empty(), "native seed recipe valid"); return result;
+}
+std::vector<std::filesystem::path> manifests(const std::filesystem::path& root) {
+    std::vector<std::filesystem::path> result; std::error_code error;
+    for (std::filesystem::directory_iterator it(root / L"recipes" / L"discovery", error), end; !error && it != end; it.increment(error)) {
+        if (it->path().extension() == L".amd") result.push_back(it->path());
+    }
+    return result;
+}
+bool capture_window(const HWND window, const std::filesystem::path& path) {
+    RECT bounds{}; if (!GetWindowRect(window, &bounds)) return false;
+    const LONG width = bounds.right - bounds.left; const LONG height = bounds.bottom - bounds.top;
+    if (width <= 0 || height <= 0 || width > 4096 || height > 4096) return false;
+    HDC screen = GetDC(window); HDC memory = CreateCompatibleDC(screen);
+    BITMAPINFO info{}; info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); info.bmiHeader.biWidth = width; info.bmiHeader.biHeight = -height;
+    info.bmiHeader.biPlanes = 1U; info.bmiHeader.biBitCount = 32U; info.bmiHeader.biCompression = BI_RGB;
+    void* pixels = nullptr; HBITMAP bitmap = CreateDIBSection(screen, &info, DIB_RGB_COLORS, &pixels, nullptr, 0U);
+    bool captured = false;
+    if (bitmap != nullptr && memory != nullptr && pixels != nullptr) {
+        HGDIOBJ previous = SelectObject(memory, bitmap); captured = PrintWindow(window, memory, 2U) != FALSE;
+        if (captured) {
+            const DWORD bytes = static_cast<DWORD>(width) * static_cast<DWORD>(height) * 4U;
+            BITMAPFILEHEADER header{}; header.bfType = 0x4d42U;
+            header.bfOffBits = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER); header.bfSize = header.bfOffBits + bytes;
+            std::ofstream output(path, std::ios::binary | std::ios::trunc);
+            output.write(reinterpret_cast<const char*>(&header), sizeof(header));
+            output.write(reinterpret_cast<const char*>(&info.bmiHeader), sizeof(info.bmiHeader));
+            output.write(static_cast<const char*>(pixels), static_cast<std::streamsize>(bytes)); captured = static_cast<bool>(output);
+        }
+        SelectObject(memory, previous);
+    }
+    if (bitmap != nullptr) DeleteObject(bitmap); if (memory != nullptr) DeleteDC(memory); if (screen != nullptr) ReleaseDC(window, screen);
+    return captured;
+}
+}  // namespace
+
+int main() {
+    using namespace artminer;
+    const auto root = std::filesystem::temp_directory_path() / L"artminer-discovery-native-\u53d1\u73b0-\u0394";
+    std::error_code error; std::filesystem::remove_all(root, error);
+    auto workspace = platform::windows::PortableWorkspace::open(root);
+    expect(workspace.is_ok(), "Unicode portable workspace opens"); if (workspace.is_error()) return 1;
+    expect(workspace.value().ensure_layout().is_ok(), "Unicode workspace writable");
+    const auto seed_recipe = fixture(); const auto original = core::semantic_fingerprint(seed_recipe); std::optional<core::Recipe> adopted;
+    const HWND window = app::open_discovery_window(nullptr, workspace.value().layout(), seed_recipe, {}, [&](core::Recipe recipe) { adopted = std::move(recipe); });
+    expect(window != nullptr && IsWindow(window), "actual modeless Win32 studio opens"); if (window == nullptr) return 1;
+    set_edit(window, L"Budget", L"32"); set_edit(window, L"Side", L"32"); set_edit(window, L"Workers", L"1");
+    click(window, L"New search");
+    expect(IsWindowEnabled(find(window, L"New search")) == FALSE, "running search disables conflicting source actions");
+    expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "background search completes with active message pump");
+    auto paths = manifests(root); expect(paths.size() == 1U, "new-search action saves one manifest");
+    if (paths.size() != 1U) { SendMessageW(window, WM_CLOSE, 0U, 0); (void)wait_until([&]() { return !IsWindow(window); }); return 1; }
+    auto first = quarry::read_discovery_snapshot(paths.front());
+    expect(first.is_ok() && first.value().complete && first.value().candidates.size() == 32U, "native search commits complete engine receipts");
+    expect(core::semantic_fingerprint(seed_recipe) == original, "UI leaves caller recipe immutable");
+    click(window, L"Edit selected"); expect(adopted.has_value() && core::validate_recipe(*adopted).empty(), "edit replays and delivers editable recipe");
+    click(window, L"Save .amr"); click(window, L"Favourite");
+    const auto favourites = platform::windows::load_favourites(workspace.value().layout().recipes);
+    expect(favourites.is_ok() && !favourites.value().empty(), "favourite persists through existing store");
+    click(window, L"Export full PNG");
+    expect(wait_until([&]() { return IsWindowEnabled(find(window, L"Export full PNG")) != FALSE; }), "canonical export worker completes");
+    bool png_found = false;
+    for (std::filesystem::recursive_directory_iterator it(workspace.value().layout().output, error), end; !error && it != end; it.increment(error)) png_found = png_found || it->path().extension() == L".png";
+    expect(png_found, "native export produces actual PNG");
+    const auto paint_deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(400);
+    (void)wait_until([&]() { return std::chrono::steady_clock::now() >= paint_deadline; }, 5);
+    std::cout << "native_screenshot=" << (capture_window(window, L"discovery-studio-native.bmp") ? "captured" : "unavailable-on-runner") << '\n';
+    set_edit(window, L"Seed", L"1002"); set_edit(window, L"Budget", L"256");
+    click(window, L"New search"); click(window, L"Cancel");
+    expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "cancel reaches durable boundary and returns controls");
+    paths = manifests(root); expect(paths.size() == 2U, "new branch preserves both manifests");
+    bool paused = false;
+    for (const auto& path : paths) {
+        const auto snapshot = quarry::read_discovery_snapshot(path);
+        if (snapshot.is_ok() && !snapshot.value().complete) paused = true;
+    }
+    expect(paused, "immediate native cancel preserves an incomplete resumable checkpoint");
+    click(window, L"Run / resume");
+    expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "native resume completes saved campaign");
+    bool resumed = false;
+    for (const auto& path : paths) {
+        const auto snapshot = quarry::read_discovery_snapshot(path);
+        if (snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 256U) resumed = true;
+    }
+    expect(resumed, "resumed campaign has complete authoritative receipts");
+    adopted.reset(); click(window, L"Back"); click(window, L"Edit selected"); expect(adopted.has_value(), "previous branch remains editable");
+    click(window, L"Clear previews"); SendMessageW(window, WM_CLOSE, 0U, 0);
+    expect(wait_until([&]() { return !IsWindow(window); }), "asynchronous close drains bounded workers");
+    std::filesystem::remove_all(root, error);
+    if (failures != 0) { std::cerr << failures << " native studio tests failed\n"; return 1; }
+    std::cout << "Native studio: controls, canonical search, Unicode checkpoint, promotion, export, cancel/resume, history and close passed\n";
+    return 0;
+}
