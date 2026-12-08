@@ -312,6 +312,13 @@ void hostile_inputs_and_resources() {
     refused = nodes::render_reference(recipe);
     expect(refused.is_error() && refused.error().message.find("combined discovery graph") != std::string::npos,
         "individually legal recurrences cannot evade the aggregate graph work limit");
+    recipe = fixture(types[2], 1U, 1U);
+    set(recipe.nodes[1], "tick", core::i64{0});
+    set(recipe.nodes[1], "max_nodes", core::i64{16});
+    set(recipe.nodes[1], "attractors", core::i64{512});
+    const auto initialization = nodes::estimate_discovery_resources(recipe.nodes[1], 1U, 1U);
+    expect(initialization.is_ok() && initialization.value().work_units >= 512U * 8U,
+        "tick zero accounts for bounded source-conditioned attraction initialization");
     recipe = fixture(types[2]);
     set(recipe.nodes[1], "tick", core::i64{256}); set(recipe.nodes[1], "max_nodes", core::i64{1024});
     set(recipe.nodes[1], "attractors", core::i64{512});
