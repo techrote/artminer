@@ -194,6 +194,14 @@ void search_replay(const std::filesystem::path& root) {
     auto continued = quarry::run_discovery(resumed, 3U);
     expect(continued.is_ok() && continued.value().complete, "resume with changed worker count");
     expect(read(checkpoint(one)) == read(checkpoint(resumed)), "resumed and uninterrupted checkpoints identical");
+    const auto cancelled_before_start = root / "before-start.amd";
+    expect(quarry::write_discovery_manifest(cancelled_before_start, manifest).is_ok(), "pre-cancel manifest written");
+    quarry::CancellationToken pre_cancel; pre_cancel.cancel();
+    auto untouched = quarry::run_discovery(cancelled_before_start, 1U, &pre_cancel);
+    expect(untouched.is_ok() && untouched.value().cancelled && untouched.value().candidates.empty(), "cancel before first epoch produces empty snapshot");
+    expect(std::filesystem::exists(checkpoint(cancelled_before_start)) && quarry::read_discovery_snapshot(cancelled_before_start).is_ok(), "empty cancelled prefix is durable and readable");
+    auto restarted = quarry::run_discovery(cancelled_before_start, 2U);
+    expect(restarted.is_ok() && read(checkpoint(one)) == read(checkpoint(cancelled_before_start)), "zero-prefix cancellation resumes identically");
     auto inspected = quarry::read_discovery_snapshot(one);
     expect(inspected.is_ok() && inspected.value().cells.size() == a.value().cells.size(), "checkpoint archive reconstructed and verified");
     replay_pixels(manifest, a.value());
