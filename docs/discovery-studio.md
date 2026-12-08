@@ -42,6 +42,32 @@ The two Pareto objectives are exposed measurements, both maximized in this
 initial UI. They do not establish artistic worth. Human curation and numerical
 archive admission remain distinct.
 
+## Observation receipts in standalone recipes
+
+Save .amr, Favourite and Edit selected add observation metadata while preserving
+the candidate's semantic recipe fingerprint. The shared receipt keys are
+`discovery.sample_mode` (`stored` or `explicit-ticks`),
+`discovery.sample_first_tick`, `discovery.sample_frame_count`,
+`discovery.sample_tick_stride`, `discovery.sample_width`,
+`discovery.sample_height`, and `discovery.sample_pixel_fingerprint`. All values
+are strings. The specimen details show the actual manifest sampling context even
+when visible controls have been changed for a later search.
+
+A promoted recipe retains its stored observation parameters. For an explicit
+tick campaign, the ordinary browser states that it is showing the stored recipe
+observation and identifies the campaign's first sampled tick. The selected tick
+is never silently baked into graph parameters. Reproduce a selected observation
+at the recipe's full recorded output dimensions with, for example:
+
+```text
+ArtMiner.exe render-tick selected.amr 64 selected-tick64.png
+```
+
+Use the receipt's actual first tick in place of 64. Stored mode uses the ordinary
+`ArtMiner.exe render selected.amr selected.png` command. The search pixel
+fingerprint belongs to its recorded sampled dimensions and complete frame
+schedule; it is not a full-resolution single-frame fingerprint.
+
 ## Temporal sampling and presentation
 
 Tick, Frames and Stride are explicit search sampling controls. A one-frame
@@ -111,6 +137,8 @@ original serialized recipe and changes only temporary output dimensions.
 The Windows native studio regression executable opens the actual modeless
 window and operates its visible controls. It exercises search, Unicode workspace
 persistence, full-recipe promotion, favourites, PNG export, cancellation/resume,
+standalone observation receipts in stored and explicit-tick modes, unchanged
+semantic identity after annotation,
 campaign history and shutdown while a third campaign is active. That close test
 waits for real committed work, checks prompt message dispatch, and reopens the
 valid incomplete checkpoint after the window drains its workers. It also checks that every visible control fits a

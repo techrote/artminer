@@ -12,6 +12,7 @@
 #include <thread>
 #include <vector>
 #include "app/discovery_window.hpp"
+#include "core/local_text.hpp"
 #include "platform/windows/browser_store.hpp"
 #include "quarry/discovery.hpp"
 
@@ -95,6 +96,30 @@ std::vector<std::filesystem::path> manifests(const std::filesystem::path& root) 
     }
     return result;
 }
+std::string recipe_metadata_value(const artminer::core::Recipe& recipe, const std::string_view key) {
+    for (const auto& entry : recipe.metadata) if (entry.key == key) return entry.value;
+    return {};
+}
+void verify_sample_receipt(const artminer::core::Recipe& recipe, const artminer::quarry::DiscoverySnapshot& snapshot,
+    const std::string_view mode, const artminer::core::u64 first_tick, const artminer::core::u32 frame_count,
+    const artminer::core::u32 tick_stride, const artminer::core::u32 side) {
+    const auto id = recipe_metadata_value(recipe, "artminer.discovery.candidate");
+    const auto found = std::find_if(snapshot.candidates.begin(), snapshot.candidates.end(), [&](const auto& item) { return item.candidate_id == id; });
+    expect(found != snapshot.candidates.end(), "saved observation receipt identifies an actual committed specimen");
+    expect(recipe_metadata_value(recipe, "discovery.sample_mode") == mode &&
+        recipe_metadata_value(recipe, "discovery.sample_first_tick") == std::to_string(first_tick) &&
+        recipe_metadata_value(recipe, "discovery.sample_frame_count") == std::to_string(frame_count) &&
+        recipe_metadata_value(recipe, "discovery.sample_tick_stride") == std::to_string(tick_stride) &&
+        recipe_metadata_value(recipe, "discovery.sample_width") == std::to_string(side) &&
+        recipe_metadata_value(recipe, "discovery.sample_height") == std::to_string(side),
+        "standalone recipe retains exact observation mode, tick schedule and sampled dimensions");
+    if (found != snapshot.candidates.end()) {
+        expect(artminer::core::semantic_fingerprint(recipe) == found->recipe_fingerprint,
+            "sampling metadata preserves the canonical recipe identity");
+        expect(recipe_metadata_value(recipe, "discovery.sample_pixel_fingerprint") == found->pixel_fingerprint,
+            "sampling metadata records the actual campaign pixel fingerprint");
+    }
+}
 bool capture_window(const HWND window, const std::filesystem::path& path) {
     RECT bounds{}; if (!GetWindowRect(window, &bounds)) return false;
     const LONG width = bounds.right - bounds.left; const LONG height = bounds.bottom - bounds.top;
@@ -149,9 +174,23 @@ int main() {
     expect(first.is_ok() && first.value().complete && first.value().candidates.size() == 32U, "native search commits complete engine receipts");
     expect(core::semantic_fingerprint(seed_recipe) == original, "UI leaves caller recipe immutable");
     click(window, L"Edit selected"); expect(adopted.has_value() && core::validate_recipe(*adopted).empty(), "edit replays and delivers editable recipe");
+    if (adopted && first.is_ok()) verify_sample_receipt(*adopted, first.value(), "stored", 0U, 1U, 1U, 32U);
     click(window, L"Save .amr"); click(window, L"Favourite");
     const auto favourites = platform::windows::load_favourites(workspace.value().layout().recipes);
     expect(favourites.is_ok() && !favourites.value().empty(), "favourite persists through existing store");
+    if (first.is_ok() && favourites.is_ok() && !favourites.value().empty()) {
+        verify_sample_receipt(favourites.value().front().recipe, first.value(), "stored", 0U, 1U, 1U, 32U);
+    }
+    if (adopted) {
+        const auto saved_path = workspace.value().layout().recipes / L"saved" / (core::semantic_fingerprint(*adopted) + ".amr");
+        const auto saved_text = core::read_local_text_file(saved_path);
+        expect(saved_text.is_ok(), "Save .amr creates an independently readable standalone file");
+        if (saved_text.is_ok()) {
+            const auto saved_recipe = core::parse_recipe(saved_text.value());
+            expect(saved_recipe.is_ok(), "saved standalone recipe parses without archive access");
+            if (saved_recipe.is_ok() && first.is_ok()) verify_sample_receipt(saved_recipe.value(), first.value(), "stored", 0U, 1U, 1U, 32U);
+        }
+    }
     click(window, L"Export full PNG");
     expect(wait_until([&]() { return IsWindowEnabled(find(window, L"Export full PNG")) != FALSE; }), "canonical export worker completes");
     bool png_found = false;
@@ -161,6 +200,7 @@ int main() {
     (void)wait_until([&]() { return std::chrono::steady_clock::now() >= paint_deadline; }, 5);
     std::cout << "native_screenshot=" << (capture_window(window, L"discovery-studio-native.bmp") ? "captured" : "unavailable-on-runner") << '\n';
     set_edit(window, L"Seed", L"1002"); set_edit(window, L"Budget", L"256");
+    set_edit(window, L"Tick", L"3"); set_edit(window, L"Frames", L"2"); set_edit(window, L"Stride", L"2");
     click(window, L"New search"); click(window, L"Cancel");
     expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "cancel reaches durable boundary and returns controls");
     paths = manifests(root); expect(paths.size() == 2U, "new branch preserves both manifests");
@@ -172,12 +212,15 @@ int main() {
     expect(paused, "immediate native cancel preserves an incomplete resumable checkpoint");
     click(window, L"Run / resume");
     expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "native resume completes saved campaign");
-    bool resumed = false;
+    std::optional<quarry::DiscoverySnapshot> resumed;
     for (const auto& path : paths) {
-        const auto snapshot = quarry::read_discovery_snapshot(path);
-        if (snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 256U) resumed = true;
+        auto snapshot = quarry::read_discovery_snapshot(path);
+        if (snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 256U) resumed = std::move(snapshot).value();
     }
-    expect(resumed, "resumed campaign has complete authoritative receipts");
+    expect(resumed.has_value(), "resumed campaign has complete authoritative receipts");
+    adopted.reset(); click(window, L"Edit selected");
+    expect(adopted.has_value(), "explicit-tick campaign can promote a complete editable recipe");
+    if (adopted && resumed) verify_sample_receipt(*adopted, *resumed, "explicit-ticks", 3U, 2U, 2U, 32U);
     adopted.reset(); click(window, L"Back"); click(window, L"Edit selected"); expect(adopted.has_value(), "previous branch remains editable");
     click(window, L"Clear previews");
     set_edit(window, L"Seed", L"1003"); set_edit(window, L"Budget", L"4096"); set_edit(window, L"Side", L"128");

@@ -573,7 +573,16 @@ void open_discovery(AppState& state) {
                     state.favourites.emplace(favourite.fingerprint, std::move(favourite));
                 }
             }
-            adopt_recipe(state, std::move(recipe), L"Promoted from Discovery Studio");
+            std::wstring reason = L"Promoted from Discovery Studio";
+            std::string sample_mode, first_tick;
+            for (const auto& entry : recipe.metadata) {
+                if (entry.key == "discovery.sample_mode") sample_mode = entry.value;
+                if (entry.key == "discovery.sample_first_tick") first_tick = entry.value;
+            }
+            if (sample_mode == "explicit-ticks") {
+                reason += L" | showing stored recipe observation; selected sample starts at tick " + widen_utf8(first_tick);
+            }
+            adopt_recipe(state, std::move(recipe), reason);
         });
     if (state.discovery_window == nullptr) {
         state.status_base = L"Discovery Studio could not create its native window.";

@@ -236,6 +236,14 @@ void show_selected_details(State& state) {
         << "Recipe " << value->recipe_fingerprint << '\n' << "Pixels " << value->pixel_fingerprint << '\n'
         << "Operation " << value->operation << " | seed " << value->operation_seed << '\n'
         << "Radius " << value->mutation_strength << " | " << value->disposition << '\n';
+    if (state.manifest) {
+        const auto& sampling = state.manifest->config;
+        const bool stored = sampling.animation.frame_count == 1U && sampling.animation.first_tick == 0U;
+        description << "Recorded sample " << sampling.render_width << 'x' << sampling.render_height
+            << " | " << (stored ? "stored recipe observation" : "explicit ticks")
+            << " | first " << sampling.animation.first_tick << ", frames " << sampling.animation.frame_count
+            << ", stride " << sampling.animation.tick_stride << '\n';
+    }
     if (value->duplicate_of) description << "Near duplicate of " << *value->duplicate_of << '\n';
     for (std::size_t index = 0U; index < value->parent_fingerprints.size(); ++index) description << "Parent " << (index == 0U ? 'A' : 'B') << ": " << value->parent_fingerprints[index] << '\n';
     description << "\nDescriptors (fixed domains 0..1)\n" << std::fixed << std::setprecision(4);
@@ -517,6 +525,17 @@ void centre_on_selected(State& state) {
     };
     if (state.manifest) metadata("artminer.discovery.manifest", state.manifest->identity);
     metadata("artminer.discovery.candidate", value.candidate_id); metadata("artminer.discovery.index", std::to_string(value.index));
+    if (state.manifest) {
+        const auto& sampling = state.manifest->config;
+        const bool stored = sampling.animation.frame_count == 1U && sampling.animation.first_tick == 0U;
+        metadata("discovery.sample_mode", stored ? "stored" : "explicit-ticks");
+        metadata("discovery.sample_first_tick", std::to_string(sampling.animation.first_tick));
+        metadata("discovery.sample_frame_count", std::to_string(sampling.animation.frame_count));
+        metadata("discovery.sample_tick_stride", std::to_string(sampling.animation.tick_stride));
+        metadata("discovery.sample_width", std::to_string(sampling.render_width));
+        metadata("discovery.sample_height", std::to_string(sampling.render_height));
+        metadata("discovery.sample_pixel_fingerprint", value.pixel_fingerprint);
+    }
     return recipe;
 }
 [[nodiscard]] bool persist_lineage(State& state, const core::Recipe& recipe) {
@@ -545,6 +564,9 @@ void promote(State& state, const int action) {
     auto replayed = quarry::replay_discovery_candidate(*state.manifest, *state.snapshot, selected->index);
     if (replayed.is_error()) { set_status(state, L"Promotion blocked by replay failure: " + widen(replayed.error().message)); return; }
     core::Recipe recipe = annotated_recipe(state, *selected);
+    if (core::semantic_fingerprint(recipe) != selected->recipe_fingerprint) {
+        set_status(state, L"Promotion blocked: observation metadata changed recipe semantics."); return;
+    }
     if (!persist_lineage(state, recipe)) return;
     if (action == selected_edit) {
         if (state.adopt) state.adopt(std::move(recipe));
