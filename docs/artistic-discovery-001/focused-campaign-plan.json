@@ -1,0 +1,166 @@
+{
+  "format": "artminer-focused-campaigns-1",
+  "status": "Predeclared strict-profile rerun of two historical bounded experiments; Experimental / Draft / HOLD",
+  "algorithm_source": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "code_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "floating_contract": "separate-multiply-add-v1",
+  "owner_artistic_admission": false,
+  "resolved_native_defaults": {
+    "generation": 16,
+    "exploration": 0.25,
+    "adaptive_radius": true,
+    "elites_per_bin": 2,
+    "axes": "hierarchy:0:1:8,anisotropy:0:1:8",
+    "objectives": "contrast:max,coherence:max",
+    "topology_operator_version": 2,
+    "topology_budget": 1,
+    "duplicate_descriptor_distance": 0.018,
+    "duplicate_image_distance": 0.02,
+    "graph_limits": {
+      "nodes": 64,
+      "edges": 128,
+      "depth": 32
+    }
+  },
+  "budget_policy": "Exactly two campaigns. No retries with new seeds, extra candidates, altered locks or enlarged budgets. Replay and presentation are separately measured.",
+  "campaigns": [
+    {
+      "id": "topology-probe-24",
+      "purpose": "Positive type-safe topology exploration around selected woven-currents candidate20; preserve recurrence and all palette channels.",
+      "founder": {
+        "kind": "campaign-dump",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 20,
+        "relative_path": "woven-currents-20261208-archive/images-all/20.amr"
+      },
+      "candidate_count": 24,
+      "seed": 424202,
+      "dimension": 128,
+      "workers": 1,
+      "sampling": {
+        "mode": "stored",
+        "first_tick": 0,
+        "frame_count": 1,
+        "tick_stride": 1
+      },
+      "maximum_sample_frame_attempts": 24,
+      "mutation_radius": 0.25,
+      "families": [
+        "topology"
+      ],
+      "structural_locks": [
+        "recurrence"
+      ],
+      "parameter_locks": [
+        "recurrence:fold",
+        "recurrence:trap",
+        "palette:r0",
+        "palette:g0",
+        "palette:b0",
+        "palette:a0",
+        "palette:r1",
+        "palette:g1",
+        "palette:b1",
+        "palette:a1"
+      ],
+      "allowed_prefixes": [],
+      "axes": "hierarchy:0:1:8,anisotropy:0:1:8",
+      "constraints": [],
+      "objectives": "contrast:max,coherence:max",
+      "cli_options": [
+        "--generation",
+        "16",
+        "--families",
+        "topology",
+        "--topology-budget",
+        "1",
+        "--lock-node",
+        "recurrence",
+        "--lock",
+        "recurrence:fold",
+        "--lock",
+        "recurrence:trap",
+        "--lock",
+        "palette:r0",
+        "--lock",
+        "palette:g0",
+        "--lock",
+        "palette:b0",
+        "--lock",
+        "palette:a0",
+        "--lock",
+        "palette:r1",
+        "--lock",
+        "palette:g1",
+        "--lock",
+        "palette:b1",
+        "--lock",
+        "palette:a1"
+      ]
+    },
+    {
+      "id": "temporal-probe-48",
+      "purpose": "Explore sampled activity with bounded frame-mean flicker while preserving lattice dimensions.",
+      "founder": {
+        "kind": "frozen-recipe",
+        "relative_path": "docs/artistic-discovery-001/founders/excitable-islands.amr"
+      },
+      "candidate_count": 48,
+      "seed": 424203,
+      "dimension": 96,
+      "workers": 2,
+      "sampling": {
+        "mode": "explicit",
+        "first_tick": 0,
+        "frame_count": 4,
+        "tick_stride": 24,
+        "ticks": [
+          0,
+          24,
+          48,
+          72
+        ]
+      },
+      "maximum_sample_frame_attempts": 192,
+      "mutation_radius": 0.14,
+      "families": [
+        "parameters",
+        "seed"
+      ],
+      "structural_locks": [],
+      "parameter_locks": [
+        "membrane:lattice_size"
+      ],
+      "allowed_prefixes": [
+        "core.discovery.coupled_lattice"
+      ],
+      "axes": "hierarchy:0:1:8,motion:0:0.5:8",
+      "constraints": [
+        "flicker:0:0.2"
+      ],
+      "objectives": "motion:max,coherence:max",
+      "cli_options": [
+        "--families",
+        "parameters,seed",
+        "--radius",
+        "0.14",
+        "--ticks",
+        "0",
+        "4",
+        "24",
+        "--axes",
+        "hierarchy:0:1:8,motion:0:0.5:8",
+        "--constraint",
+        "flicker:0:0.2",
+        "--objectives",
+        "motion:max,coherence:max",
+        "--lock",
+        "membrane:lattice_size",
+        "--allow",
+        "core.discovery.coupled_lattice"
+      ]
+    }
+  ],
+  "presentation_policy": "discovery-dump all preserves editable recipes and renders first sampled frames. PPM/PNG contact sheets are RGB presentation; archive identities and independent replay cover the complete ordered canonical RGBA sample sequence. Temporal contacts show tick0, not motion.",
+  "qualification_policy": "Keep all successful and failed mutation receipts. Report actual topology edits and measured activity; do not assume a positive outcome or change the declared search to obtain one. Native Windows all-sample replay is a separate gate."
+}
