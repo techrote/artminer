@@ -512,3 +512,39 @@ Generic validation must not acquire concrete ArtMiner node-type tests. Cross-par
 This boundary is intentionally narrower than a plugin system. AM-016 does not establish a dynamic ABI, runtime DLL loading, universal tensor model, cross-platform support, dataset framework, ML integration, semiconductor process model, or proprietary domain schema. Those contracts should be introduced only when a downstream use case requires them.
 
 The merged AM-016 commit SHA is the canonical downstream ancestry checkpoint. `docs/fork-readiness.md` defines what a fork should preserve and what it should replace. Existing ArtMiner recipe schema/evaluator semantics remain unchanged by the boundary extraction; incompatible downstream semantics require an explicit new identity/version rather than reinterpretation of ArtMiner version 1 files.
+
+## 16. Experimental autonomous artistic discovery
+
+Discovery 001 is an opt-in experimental extension above artminer_engine. Four
+new core.discovery.* node IDs add recursive folding, curl-guided transport,
+attraction-guided branching and coupled activator/inhibitor lattice evolution.
+Their semantic versions are 1; existing recipe/evaluator versions and old node
+behaviour remain unchanged. Topology operator 1 excludes the new namespace so
+old mutation receipts retain their catalogue. Explicit operator 2 admits it.
+128 pre-expansion topology fingerprints protect this boundary.
+
+Versioned discovery manifests embed complete founders, seed, fixed generation
+size, mutation families/locks/radius, render and tick sampling, fixed descriptor
+normalization, bin axes, constraints and bounded multiobjective competition.
+Parent frontiers are frozen for each generation independently of worker count.
+Checkpoints bind source/catalog/manifest identities and ordered receipts. The
+algorithm source identity binds normalized core/node/Quarry source contents and
+the declared separate-multiply-add arithmetic policy. Windows retains /fp:precise;
+non-MSVC research builds disable implicit contraction. Historical experimental
+FMA-host checkpoints retain their distinct identity and are rejected. Exact
+cross-platform replay is separately qualified; source binding is not a universal
+math-library equivalence claim. Evidence-only or GUI changes do not falsely
+invalidate identical algorithms.
+Near-duplicate detection is separate from numeric archive admission and human
+artistic selection. Ordinary .amr recipes remain independent of archive state.
+
+The native studio and UTF-8 headless commands share this implementation. UI
+controls are search policy, not recipe changes, until an explicit model action.
+Cancelled searches commit complete generation prefixes. Standalone selected
+specimen saves include ordered ancestry and reproducibility receipts. The
+neutral substrate gains no discovery policy, Win32 or domain dependencies.
+
+Hosted Windows Debug/Release tests and source-matched portable extraction are
+required evidence. Host research runs and descriptor timings do not qualify
+physical GPU presentation. The project licence remains an owner decision;
+new artwork is generated solely from project-owned algorithms and recipes.

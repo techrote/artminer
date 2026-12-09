@@ -1,0 +1,50 @@
+amr 1
+evaluator 1
+seed 1101
+render 512 512 "reference"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "nearest"
+node "image" "core.image.from_colour" 1
+node "palette" "core.palette.gradient2" 1
+param "palette" "a0" f64 0.97655829500000002
+param "palette" "a1" f64 1
+param "palette" "b0" f64 0.049039128000000001
+param "palette" "b1" f64 0.88052190200000002
+param "palette" "g0" f64 0.048155966000000001
+param "palette" "g1" f64 0.97015077699999996
+param "palette" "r0" f64 0.057418456
+param "palette" "r1" f64 0.92264813999999995
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "fold" enum "mirror"
+param "recurrence" "iterations" i64 9
+param "recurrence" "offset_x" f64 1.078479886
+param "recurrence" "offset_y" f64 0.80424031200000001
+param "recurrence" "rotation" f64 0.44252404000000001
+param "recurrence" "scale" f64 1.7962214889999999
+param "recurrence" "sharpness" f64 18.853055450999999
+param "recurrence" "source_coupling" f64 0.143963751
+param "recurrence" "texture" f64 0.068235157000000005
+param "recurrence" "trap" enum "ring"
+param "recurrence" "trap_radius" f64 0.27049208400000002
+param "recurrence" "zoom" f64 3.33985837
+node "source" "core.noise.value" 1
+param "source" "frequency" f64 5.3992030550000001
+param "source" "offset_x" f64 -177508.38297419299
+param "source" "offset_y" f64 130693.457862362
+edge "colour" "value" "image" "source"
+edge "palette" "value" "colour" "palette"
+edge "recurrence" "value" "colour" "source"
+edge "source" "value" "recurrence" "source"
+output "main" "image" "value"
+meta "artminer.mutation.kind" "parameter"
+meta "artminer.mutation.operator" "1"
+meta "artminer.mutation.parent" "e4e9c2e67a1f045fcdb261d2b1f6b65a"
+meta "artminer.mutation.seed" "9454874326805699729"
+meta "artminer.mutation.strength" "0.17999999999999999"
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.index" "54"
+meta "discovery.manifest" "bc9776e3c86cbb31"
+meta "discovery.mechanism" "Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets."
+meta "discovery.operation" "parameters"
+meta "discovery.source" "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87"
+meta "discovery.title" "Nested civic voids"

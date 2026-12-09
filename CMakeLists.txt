@@ -2,7 +2,9 @@ cmake_minimum_required(VERSION 3.24)
 
 project(ArtMiner VERSION 1.0.0 LANGUAGES CXX)
 
-if(NOT WIN32)
+option(ARTMINER_CORE_RESEARCH "Build canonical-core research tools without the Windows application" OFF)
+
+if(NOT WIN32 AND NOT ARTMINER_CORE_RESEARCH)
     message(FATAL_ERROR "ArtMiner targets Windows 10/11 x64.")
 endif()
 
@@ -35,6 +37,7 @@ function(artminer_apply_warnings target_name)
             -Wall
             -Wextra
             -Wpedantic
+            -ffp-contract=off
             $<$<BOOL:${ARTMINER_WARNINGS_AS_ERRORS}>:-Werror>
         )
     endif()
@@ -56,6 +59,7 @@ add_library(artminer_core STATIC
     src/core/animation.cpp
     src/core/breeding.cpp
     src/core/builtin_node_registry.cpp
+    src/core/discovery_nodes.cpp
     src/core/glyph_nodes.cpp
     src/core/growth_nodes.cpp
     src/core/lineage_record.cpp
@@ -71,6 +75,7 @@ target_link_libraries(artminer_core PUBLIC artminer_engine)
 artminer_apply_warnings(artminer_core)
 
 add_library(artminer_nodes STATIC
+    src/nodes/discovery_evaluator.cpp
     src/nodes/glyph_synthesis.cpp
     src/nodes/growth_evaluator.cpp
     src/nodes/material_evaluator.cpp
@@ -83,6 +88,9 @@ artminer_apply_warnings(artminer_nodes)
 
 add_library(artminer_quarry STATIC
     src/quarry/candidate_recipe.cpp
+    src/quarry/discovery.cpp
+    src/quarry/discovery_descriptors.cpp
+    src/quarry/discovery_manifest.cpp
     src/quarry/diversity.cpp
     src/quarry/metrics.cpp
     src/quarry/quarry.cpp
@@ -93,6 +101,97 @@ add_library(artminer_quarry STATIC
 target_include_directories(artminer_quarry PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(artminer_quarry PUBLIC artminer_core artminer_nodes)
 artminer_apply_warnings(artminer_quarry)
+
+# Bind resumable discovery to the algorithm sources, independently of comments
+# in the evidence gallery or changes to unrelated UI files. Normalize checkout
+# line endings so the same source has the same identity on Windows and hosts.
+file(GLOB_RECURSE ARTMINER_ALGORITHM_FILES CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
+    src/core/*.cpp src/core/*.hpp src/nodes/*.cpp src/nodes/*.hpp src/quarry/*.cpp src/quarry/*.hpp)
+list(SORT ARTMINER_ALGORITHM_FILES)
+set(ARTMINER_ALGORITHM_PAYLOAD "artminer-algorithm-source-v1\n")
+foreach(source_file IN LISTS ARTMINER_ALGORITHM_FILES)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source_file}")
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/${source_file}" source_text)
+    string(REPLACE "\r\n" "\n" source_text "${source_text}")
+    string(SHA256 source_hash "${source_text}")
+    string(APPEND ARTMINER_ALGORITHM_PAYLOAD "${source_file} ${source_hash}\n")
+endforeach()
+string(SHA256 ARTMINER_ALGORITHM_SOURCE_ID "${ARTMINER_ALGORITHM_PAYLOAD}")
+# Accepted Windows /fp:precise evaluates multiply/add separately. Some host
+# toolchains default to FMA contraction, which changes parameter rounding at
+# exact 1e-9 boundaries. Bind this execution policy as well as source text.
+string(SHA256 ARTMINER_DISCOVERY_SOURCE_ID
+    "artminer-fp-policy-1\n${ARTMINER_ALGORITHM_SOURCE_ID}\nseparate-multiply-add\n")
+target_compile_definitions(artminer_quarry PRIVATE ARTMINER_DISCOVERY_SOURCE_ID="${ARTMINER_DISCOVERY_SOURCE_ID}")
+execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    OUTPUT_VARIABLE ARTMINER_BUILD_ID OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+if(NOT ARTMINER_BUILD_ID)
+    set(ARTMINER_BUILD_ID "source-archive")
+endif()
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/artminer-build-source.txt"
+    "git_head ${ARTMINER_BUILD_ID}\nalgorithm_source ${ARTMINER_DISCOVERY_SOURCE_ID}\ncode_source ${ARTMINER_ALGORITHM_SOURCE_ID}\nfloating_contract separate-multiply-add-v1\ncompiler ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}\n")
+
+# Source-bound arithmetic counterexample, captured on both actual platforms.
+add_executable(ArtMinerMutationProbe tools/discovery_mutation_probe.cpp)
+target_link_libraries(ArtMinerMutationProbe PRIVATE artminer_quarry)
+artminer_apply_warnings(ArtMinerMutationProbe)
+
+add_executable(ArtMinerDiscoveryCompatibilityTests tests/discovery_compatibility_test.cpp)
+target_link_libraries(ArtMinerDiscoveryCompatibilityTests PRIVATE artminer_core artminer_nodes artminer_quarry)
+target_compile_definitions(ArtMinerDiscoveryCompatibilityTests PRIVATE ARTMINER_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+artminer_apply_warnings(ArtMinerDiscoveryCompatibilityTests)
+enable_testing()
+add_test(NAME artminer.discovery-compatibility COMMAND ArtMinerDiscoveryCompatibilityTests)
+
+add_executable(ArtMinerDiscoverySystemsTests tests/discovery_systems_test.cpp)
+target_link_libraries(ArtMinerDiscoverySystemsTests PRIVATE artminer_core artminer_nodes)
+artminer_apply_warnings(ArtMinerDiscoverySystemsTests)
+add_test(NAME artminer.discovery-systems COMMAND ArtMinerDiscoverySystemsTests)
+
+add_executable(ArtMinerDiscoverySearchTests tests/discovery_search_test.cpp)
+target_link_libraries(ArtMinerDiscoverySearchTests PRIVATE artminer_core artminer_nodes artminer_quarry)
+artminer_apply_warnings(ArtMinerDiscoverySearchTests)
+add_test(NAME artminer.discovery-search COMMAND ArtMinerDiscoverySearchTests)
+
+add_library(artminer_discovery_commands STATIC src/app/discovery_command.cpp)
+target_link_libraries(artminer_discovery_commands PUBLIC artminer_quarry)
+artminer_apply_warnings(artminer_discovery_commands)
+
+add_executable(ArtMinerDiscoveryPreviewTests tests/discovery_preview_test.cpp src/app/discovery_preview.cpp)
+target_link_libraries(ArtMinerDiscoveryPreviewTests PRIVATE artminer_core artminer_nodes)
+artminer_apply_warnings(ArtMinerDiscoveryPreviewTests)
+add_test(NAME artminer.discovery-preview COMMAND ArtMinerDiscoveryPreviewTests)
+
+# A research-only execution surface for the exact canonical libraries. This is
+# not a non-Windows application port and supplies no alternate evaluator.
+if(ARTMINER_CORE_RESEARCH)
+    add_executable(ArtMinerResearch tools/research_main.cpp)
+    target_compile_definitions(ArtMinerResearch PRIVATE ARTMINER_BUILD_ID="${ARTMINER_BUILD_ID}")
+    target_link_libraries(ArtMinerResearch PRIVATE artminer_core artminer_nodes artminer_quarry artminer_discovery_commands)
+    artminer_apply_warnings(ArtMinerResearch)
+    enable_testing()
+    foreach(pair IN ITEMS
+        "EngineFork|engine_fork_readiness"
+        "Growth|growth_systems"
+        "Motion|motion_systems"
+        "Quarry|quarry"
+        "QuarryThumbnail|quarry_thumbnail")
+        string(REPLACE "|" ";" fields "${pair}")
+        list(GET fields 0 target)
+        list(GET fields 1 source)
+        add_executable(ArtMinerResearch${target}Tests tests/${source}_test.cpp)
+        if(target STREQUAL "EngineFork")
+            target_link_libraries(ArtMinerResearch${target}Tests PRIVATE artminer_engine)
+        else()
+            target_link_libraries(ArtMinerResearch${target}Tests PRIVATE artminer_core artminer_nodes artminer_quarry)
+        endif()
+        artminer_apply_warnings(ArtMinerResearch${target}Tests)
+        add_test(NAME artminer.research.${source} COMMAND ArtMinerResearch${target}Tests)
+    endforeach()
+    if(NOT WIN32)
+        return()
+    endif()
+endif()
 
 add_library(artminer_platform_windows STATIC
     src/platform/windows/browser_store.cpp
@@ -125,6 +224,8 @@ artminer_apply_warnings(artminer_gpu_windows)
 
 add_executable(ArtMiner
     src/app/browser_window.cpp
+    src/app/discovery_window.cpp
+    src/app/discovery_preview.cpp
     src/app/export_command.cpp
     src/app/export_window.cpp
     src/app/glyph_preview_window.cpp
@@ -141,6 +242,7 @@ target_link_libraries(ArtMiner PRIVATE
     artminer_core
     artminer_nodes
     artminer_quarry
+    artminer_discovery_commands
     artminer_platform_windows
     artminer_export_windows
     artminer_gpu_windows
@@ -150,6 +252,7 @@ target_link_libraries(ArtMiner PRIVATE
     comctl32
 )
 target_compile_definitions(ArtMiner PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_compile_definitions(ArtMiner PRIVATE ARTMINER_BUILD_ID="${ARTMINER_BUILD_ID}")
 artminer_apply_warnings(ArtMiner)
 
 add_executable(ArtMinerEngineForkTests tests/engine_fork_readiness_test.cpp)
@@ -273,3 +376,18 @@ add_test(NAME artminer.material.seam COMMAND ArtMiner material seam "${CMAKE_CUR
 set_tests_properties(artminer.material.seam PROPERTIES PASS_REGULAR_EXPRESSION "seam PASS")
 add_test(NAME artminer.material.loop COMMAND ArtMiner material loop "${CMAKE_CURRENT_SOURCE_DIR}/examples/am013-validated-loop.amr" 32 main 0.000001)
 set_tests_properties(artminer.material.loop PROPERTIES PASS_REGULAR_EXPRESSION "loop VALIDATED")
+
+if(WIN32)
+    add_executable(ArtMinerDiscoveryStudioNativeTests
+        tests/discovery_studio_native_test.cpp
+        src/app/discovery_window.cpp
+        src/app/discovery_preview.cpp)
+    target_link_libraries(ArtMinerDiscoveryStudioNativeTests PRIVATE
+        artminer_core artminer_nodes artminer_quarry artminer_platform_windows artminer_export_windows
+        user32 gdi32 comdlg32 comctl32)
+    target_compile_definitions(ArtMinerDiscoveryStudioNativeTests PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX
+        ARTMINER_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    artminer_apply_warnings(ArtMinerDiscoveryStudioNativeTests)
+    add_test(NAME artminer.discovery-studio-native COMMAND ArtMinerDiscoveryStudioNativeTests)
+    set_tests_properties(artminer.discovery-studio-native PROPERTIES TIMEOUT 180)
+endif()

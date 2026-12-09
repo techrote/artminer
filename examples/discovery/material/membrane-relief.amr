@@ -1,0 +1,67 @@
+# Excitable islands
+# Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.
+amr 1
+evaluator 1
+seed 1108
+render 512 512 "reference"
+node "source" "core.noise.worley" 1
+param "source" "frequency" f64 7.0
+param "source" "distance_scale" f64 1.5
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "tick" i64 128
+param "membrane" "lattice_size" i64 128
+param "membrane" "dt" f64 0.12
+param "membrane" "diffusion" f64 2.4
+param "membrane" "inhibitor_spread" f64 0.5
+param "membrane" "recovery" f64 0.08
+param "membrane" "bias" f64 0.7
+param "membrane" "damping" f64 0.8
+param "membrane" "drive" f64 0.0
+param "membrane" "source_gain" f64 2.0
+param "membrane" "anisotropy" f64 0.9
+param "membrane" "seed_noise" f64 0.08
+param "membrane" "contrast" f64 1.0
+param "membrane" "boundary" enum "repeat"
+param "membrane" "observe" enum "activator"
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "cool"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "membrane" "source"
+edge "membrane" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "albedo" "image" "value"
+meta "discovery.title" "Membrane relief"
+meta "discovery.mechanism" "Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks."
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+node "material-height" "core.material.height_from_image" 1
+param "material-height" "channel" enum "luminance"
+param "material-height" "minimum" f64 0.0
+param "material-height" "maximum" f64 1.0
+param "material-height" "invert" enum "no"
+node "material-height-image" "core.material.height_image" 1
+node "material-normal" "core.material.normal_from_height" 1
+param "material-normal" "filter" enum "sobel"
+param "material-normal" "edge" enum "clamp"
+param "material-normal" "strength" f64 4.0
+param "material-normal" "texel_scale" f64 0.035
+param "material-normal" "handedness" enum "right"
+param "material-normal" "convention" enum "opengl"
+edge "image" "value" "material-height" "source"
+edge "material-height" "height" "material-height-image" "height"
+edge "material-height" "height" "material-normal" "height"
+output "height" "material-height-image" "value"
+output "normal" "material-normal" "value"
+node "directional-height" "core.material.height_from_image" 1
+param "directional-height" "channel" enum "r"
+param "directional-height" "minimum" f64 0.1
+param "directional-height" "maximum" f64 0.9
+param "directional-height" "invert" enum "no"
+node "directional-image" "core.material.height_image" 1
+edge "material-normal" "value" "directional-height" "source"
+edge "directional-height" "height" "directional-image" "height"
+output "main" "directional-image" "value"
+meta "discovery.material_observation" "Sobel normal x component remapped as directional relief; not a complete lighting model"
+meta "discovery.material_classification" "diagnostic"

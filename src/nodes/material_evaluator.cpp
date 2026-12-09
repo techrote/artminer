@@ -17,6 +17,7 @@
 
 #include "core/graph.hpp"
 #include "nodes/motion_evaluator.hpp"
+#include "nodes/discovery_evaluator.hpp"
 
 namespace artminer::nodes {
 namespace {
@@ -150,8 +151,9 @@ using EvaluationKey = std::pair<std::string, u64>;
 
 class WorkflowContext final {
 public:
-    WorkflowContext(const core::Recipe& recipe, const u64 tick)
-        : recipe_(recipe), tick_(tick), width_(recipe.render.width), height_(recipe.render.height) {
+    WorkflowContext(const core::Recipe& recipe, const u64 tick, const bool allow_ordinary_animation)
+        : recipe_(recipe), tick_(tick), width_(recipe.render.width), height_(recipe.render.height),
+          allow_ordinary_animation_(allow_ordinary_animation) {
         for (const auto& node : recipe.nodes) {
             nodes_.emplace(node.id, &node);
         }
@@ -229,9 +231,20 @@ private:
         isolated.outputs.clear();
         isolated.outputs.push_back(core::OutputBinding{"__workflow_source", node_id, port});
 
+        if (!allow_ordinary_animation_ && output_uses_discovery_nodes(isolated, "__workflow_source")) {
+            auto still = render_reference(isolated, "__workflow_source");
+            if (still.is_error()) {
+                return core::Result<Value, WorkflowError>::failure(make_error(still.error().message));
+            }
+            return core::Result<Value, WorkflowError>::success(std::move(still).value());
+        }
+
         auto animated = render_animation_reference(isolated, tick_, "__workflow_source", nullptr);
         if (animated.is_ok()) {
             return core::Result<Value, WorkflowError>::success(std::move(animated).value());
+        }
+        if (output_uses_discovery_nodes(isolated, "__workflow_source")) {
+            return core::Result<Value, WorkflowError>::failure(make_error(animated.error().message));
         }
         auto still = render_reference(isolated, "__workflow_source");
         if (still.is_ok()) {
@@ -511,6 +524,7 @@ private:
     u64 tick_{0U};
     u32 width_{0U};
     u32 height_{0U};
+    bool allow_ordinary_animation_{false};
     std::map<std::string, const core::NodeInstance*, std::less<>> nodes_;
     std::map<std::pair<std::string, std::string>, const core::Edge*> incoming_;
     std::map<EvaluationKey, Value> values_;
@@ -544,6 +558,9 @@ private:
             if (animated.is_ok()) {
                 return core::Result<Image, WorkflowError>::success(std::move(animated).value());
             }
+            if (output_uses_discovery_nodes(recipe, output_name)) {
+                return core::Result<Image, WorkflowError>::failure(make_error(animated.error().message));
+            }
         }
         auto still = render_reference(recipe, output_name);
         if (still.is_ok()) {
@@ -553,7 +570,7 @@ private:
             "ordinary output could not be rendered by the canonical evaluator"));
     }
 
-    WorkflowContext context(recipe, tick);
+    WorkflowContext context(recipe, tick, allow_ordinary_animation);
     auto value = context.evaluate_port(output->node_id, output->port);
     if (value.is_error()) {
         return core::Result<Image, WorkflowError>::failure(value.error());

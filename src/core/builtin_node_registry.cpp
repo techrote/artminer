@@ -3,6 +3,7 @@
 #include <utility>
 
 #include "core/growth_nodes.hpp"
+#include "core/discovery_nodes.hpp"
 
 namespace artminer::core {
 namespace {
@@ -459,6 +460,7 @@ namespace {
     });
 
     append_growth_node_metadata(nodes);
+    append_discovery_node_metadata(nodes);
     return nodes;
 }
 

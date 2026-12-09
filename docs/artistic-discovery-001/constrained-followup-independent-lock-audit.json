@@ -1,0 +1,21 @@
+{
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "manifest": "2d5834b9af3d5445",
+  "candidate_count": 128,
+  "descendants_independently_checked": 126,
+  "explicit_parameter_locks_preserved": [
+    "palette/a0",
+    "palette/a1",
+    "recurrence/fold",
+    "recurrence/trap"
+  ],
+  "structural_lock_node_and_incident_edges_preserved": "recurrence",
+  "disallowed_operator_prefix_nodes_and_parameters_preserved": true,
+  "complete_checkpoint_sha256_by_path": {
+    "campaign.amd.checkpoint": "3cd188292216b9ca537d38d0ecef0a33ca20a7399c705926ad51d9ec19687efe",
+    "uninterrupted.amd.checkpoint": "3cd188292216b9ca537d38d0ecef0a33ca20a7399c705926ad51d9ec19687efe",
+    "interrupted.amd.checkpoint": "3cd188292216b9ca537d38d0ecef0a33ca20a7399c705926ad51d9ec19687efe"
+  },
+  "method": "Independent Python receipt parser and AMR token comparison against each ordered first parent. Includes successful descendants and rejected-operation parent snapshots. Byte hashes compare worker1, worker2 cancel/resume and actual-kill/resume completed files.",
+  "status": "PASS"
+}

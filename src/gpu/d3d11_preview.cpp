@@ -46,7 +46,10 @@ Texture2D preview_texture : register(t0);
 SamplerState preview_sampler : register(s0);
 
 float4 PSCopy(VsOutput input) : SV_Target {
-    return preview_texture.Sample(preview_sampler, input.uv);
+    // Presentation only: both GPU previews and canonical CPU textures retain
+    // straight RGBA internally. The opaque window displays them over black.
+    float4 rgba = preview_texture.Sample(preview_sampler, input.uv);
+    return float4(rgba.rgb * rgba.a, 1.0);
 }
 )HLSL";
 

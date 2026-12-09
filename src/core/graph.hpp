@@ -102,7 +102,7 @@ struct NodeMetadata {
     // Cross-parameter legality belongs to the catalog, not the generic validator.
     // Relations are evaluated only after the referenced assignments have passed
     // their ordinary type/domain checks.
-    std::vector<ParameterRelation> parameter_relations;
+    std::vector<ParameterRelation> parameter_relations{};
 };
 
 class NodeRegistry final {

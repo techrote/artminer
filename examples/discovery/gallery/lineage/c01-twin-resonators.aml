@@ -1,0 +1,8 @@
+aml 1
+kind crossover
+child 3bdb8805065192343b4995172ec7dacf
+parent_a c05ba0cad71b7a067cd996dc1826b9fd
+parent_b d7ef3898e6f6cc412c189b377260e09c
+operator 1
+seed 18155424463558557158
+locks p/colour/mode;p/palette/a0;p/palette/a1;p/palette/b0;p/palette/b1;p/palette/g0;p/palette/g1;p/palette/r0;p/palette/r1;p/potential/distance_scale;p/potential/frequency;p/recurrence/fold;p/recurrence/trap;p/source/frequency;p/source/offset_x;p/source/offset_y

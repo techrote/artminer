@@ -1,0 +1,64 @@
+amr 1
+evaluator 1
+seed 1106
+render 512 512 "reference"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+node "palette" "core.palette.gradient2" 1
+param "palette" "a0" f64 0.95487306000000005
+param "palette" "a1" f64 0.92225412399999995
+param "palette" "b0" f64 0
+param "palette" "b1" f64 0.22052300999999999
+param "palette" "g0" f64 0.088333162000000007
+param "palette" "g1" f64 0.48796123800000002
+param "palette" "r0" f64 0
+param "palette" "r1" f64 0.86711852099999998
+node "potential" "core.noise.worley" 1
+param "potential" "distance_scale" f64 1.9113235710000001
+param "potential" "frequency" f64 3.558390487
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "fold" enum "kaleidoscope"
+param "recurrence" "iterations" i64 10
+param "recurrence" "offset_x" f64 1.0207914849999999
+param "recurrence" "offset_y" f64 0.66643359499999999
+param "recurrence" "rotation" f64 0.61012066899999995
+param "recurrence" "scale" f64 1.6538385790000001
+param "recurrence" "sharpness" f64 30.925748061
+param "recurrence" "source_coupling" f64 0.33473537399999997
+param "recurrence" "texture" f64 0
+param "recurrence" "trap" enum "ring"
+param "recurrence" "trap_radius" f64 0.35566167500000001
+param "recurrence" "zoom" f64 3.5159242650000002
+node "source" "core.noise.gradient" 1
+param "source" "frequency" f64 6.6098845659999999
+param "source" "offset_x" f64 92045.103069395002
+param "source" "offset_y" f64 -32493.186090142
+node "transport" "core.discovery.curl_transport" 1
+param "transport" "accumulation" enum "minimum"
+param "transport" "attraction" f64 0.075102356999999995
+param "transport" "boundary" enum "repeat"
+param "transport" "curl" f64 1.4298660030000001
+param "transport" "decay" f64 1
+param "transport" "mix" f64 1
+param "transport" "step_size" f64 0.008889816
+param "transport" "steps" i64 26
+edge "colour" "value" "image" "source"
+edge "palette" "value" "colour" "palette"
+edge "potential" "value" "transport" "potential"
+edge "recurrence" "value" "transport" "source"
+edge "source" "value" "recurrence" "source"
+edge "transport" "value" "colour" "source"
+output "main" "image" "value"
+meta "artminer.mutation.kind" "parameter"
+meta "artminer.mutation.operator" "1"
+meta "artminer.mutation.parent" "dc59c645eadabd99f3b1f5e77a02b79e"
+meta "artminer.mutation.seed" "13044488851195735944"
+meta "artminer.mutation.strength" "0.17999999999999999"
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.index" "68"
+meta "discovery.manifest" "a35c580826190713"
+meta "discovery.mechanism" "Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition."
+meta "discovery.operation" "parameters"
+meta "discovery.source" "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87"
+meta "discovery.title" "Woven currents"

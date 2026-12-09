@@ -43,23 +43,9 @@ constexpr u64 kCrossoverPickDomain = 0x43524f5353504943ULL;  // "CROSSPIC"
     return found == recipe.nodes.end() ? nullptr : &*found;
 }
 
-[[nodiscard]] NodeInstance* find_node(Recipe& recipe, const std::string_view id) {
-    const auto found = std::find_if(recipe.nodes.begin(), recipe.nodes.end(), [id](const NodeInstance& node) {
-        return node.id == id;
-    });
-    return found == recipe.nodes.end() ? nullptr : &*found;
-}
-
 [[nodiscard]] const ParameterAssignment* find_assignment(
     const NodeInstance& node,
     const std::string_view name) {
-    const auto found = std::find_if(node.parameters.begin(), node.parameters.end(), [name](const ParameterAssignment& item) {
-        return item.name == name;
-    });
-    return found == node.parameters.end() ? nullptr : &*found;
-}
-
-[[nodiscard]] ParameterAssignment* find_assignment(NodeInstance& node, const std::string_view name) {
     const auto found = std::find_if(node.parameters.begin(), node.parameters.end(), [name](const ParameterAssignment& item) {
         return item.name == name;
     });

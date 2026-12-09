@@ -101,14 +101,13 @@ struct Opportunity final {
     });
 }
 
-[[nodiscard]] bool edge_equal(const Edge& edge, const Opportunity& op) {
-    return edge.from_node == op.a && edge.from_port == op.b && edge.to_node == op.c && edge.to_port == op.d;
-}
-
-[[nodiscard]] std::vector<const NodeMetadata*> sorted_metadata(const NodeRegistry& registry) {
+[[nodiscard]] std::vector<const NodeMetadata*> sorted_metadata(const NodeRegistry& registry, const u32 operator_version) {
     std::vector<const NodeMetadata*> result;
     result.reserve(registry.nodes().size());
     for (const auto& metadata : registry.nodes()) {
+        if (operator_version == kTopologyMutationOperatorVersion && metadata.type_id.starts_with("core.discovery.")) {
+            continue;
+        }
         result.push_back(&metadata);
     }
     std::sort(result.begin(), result.end(), [](const NodeMetadata* left, const NodeMetadata* right) {
@@ -327,10 +326,11 @@ void maybe_add_valid(
     const StructuralLocks& locks,
     const u64 operation_root,
     const u32 edit_index,
+    const u32 operator_version,
     const TopologyLimits& limits,
     const NodeRegistry& registry) {
     std::vector<Opportunity> result;
-    const auto metadata_catalog = sorted_metadata(registry);
+    const auto metadata_catalog = sorted_metadata(registry, operator_version);
     const auto edges = sorted_edges(recipe);
 
     // Safe insertion: split one existing typed edge with a stateless one-input node.
@@ -797,7 +797,7 @@ Result<TopologyMutationResult, TopologyMutationError> mutate_recipe_topology(
     const TopologyMutationOptions& options,
     const StructuralLocks& locks,
     const NodeRegistry& registry) {
-    if (options.operator_version != kTopologyMutationOperatorVersion) {
+    if (!is_supported_topology_operator_version(options.operator_version)) {
         return Result<TopologyMutationResult, TopologyMutationError>::failure(
             make_error(TopologyMutationErrorCode::unsupported_operator_version, "unsupported topology-mutation operator version"));
     }
@@ -827,7 +827,7 @@ Result<TopologyMutationResult, TopologyMutationError> mutate_recipe_topology(
     steps.reserve(options.budget);
 
     for (u32 edit_index = 0U; edit_index < options.budget; ++edit_index) {
-        auto opportunities = enumerate_opportunities(current, locks, operation_root, edit_index, options.limits, registry);
+        auto opportunities = enumerate_opportunities(current, locks, operation_root, edit_index, options.operator_version, options.limits, registry);
         if (opportunities.is_error()) {
             return Result<TopologyMutationResult, TopologyMutationError>::failure(opportunities.error());
         }
@@ -910,7 +910,7 @@ Result<TopologyMutationProvenance, TopologyMutationError> topology_provenance_fr
     provenance.limits = limits.value();
     provenance.locks = std::move(locks).value();
     provenance.trace = *trace;
-    if (provenance.operator_version != kTopologyMutationOperatorVersion || provenance.budget == 0U ||
+    if (!is_supported_topology_operator_version(provenance.operator_version) || provenance.budget == 0U ||
         provenance.budget > kMaximumTopologyMutationBudget) {
         return Result<TopologyMutationProvenance, TopologyMutationError>::failure(make_error(
             TopologyMutationErrorCode::malformed_provenance, "topology provenance requests an unsupported operator/budget"));

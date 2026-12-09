@@ -132,3 +132,24 @@ No known release-blocking defect from this audit is intentionally left undocumen
 Release acceptance requires the strict Windows `/W4 /WX` build and complete CTest suite to pass on the final PR head, followed by successful benchmark and package smoke steps. The accepted implementation-head run passed all 28 CTest checks, the benchmark, staged portable smoke tests and both artifact-upload steps. The final documentation-only head is required to repeat that complete CI path before merge.
 
 AM-015 regression coverage includes malformed UTF-8, raw NUL, oversized source/files, direct parser resource-limit classification, programmatic graph limits, recovery round-trip/corruption handling, export traversal rejection, and deterministic validation-safe mutation across dependent quantize parameters. The staged package smoke path verifies `--version`, workspace creation, recipe validation and a canonical headless PNG render using the exact packaged executable before archiving.
+
+## Experimental Discovery 001 branch
+
+The AM-015 record above remains the historical stable-release qualification.
+This experimental branch identifies itself as **Experimental / Draft / HOLD**
+and packages ArtMiner-Discovery-001-win-x64.zip. It does not merge, rename or
+silently replace the accepted release.
+
+The [Discovery results](artistic-discovery-001/RESULTS.md) and
+[qualification record](artistic-discovery-001/QUALIFICATION.md) document the new
+operators, bounded search, native studio, arithmetic-policy correction, matched
+campaigns, actual artwork and remaining artistic/hardware gates. Existing
+Windows goldens and version 1 recipes remain authoritative. The delivered
+SOURCE.txt records the exact package commit, code identity, declared floating
+contract and compiler.
+
+Final qualification includes both Windows configurations, actual extracted
+portable startup, independently generated platform cohorts, cross-platform
+checkpoint/sample replay and exact native RGBA/PNG artwork export. Physical GPU
+presentation, a multi-hour owner authoring session and owner artistic admission
+remain unqualified; the draft must not be described as an admitted release.

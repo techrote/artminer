@@ -1,0 +1,58 @@
+# Study flow-integrated: Continuous integrated woven flow
+# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.
+amr 1
+evaluator 1
+seed 1106
+render 512 512 "reference"
+node "source" "core.noise.gradient" 1
+param "source" "frequency" f64 4.0
+param "source" "offset_x" f64 0.0
+param "source" "offset_y" f64 0.0
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "iterations" i64 5
+param "recurrence" "zoom" f64 2.7
+param "recurrence" "scale" f64 1.8
+param "recurrence" "rotation" f64 0.12
+param "recurrence" "offset_x" f64 0.85
+param "recurrence" "offset_y" f64 0.55
+param "recurrence" "source_coupling" f64 0.05
+param "recurrence" "trap_radius" f64 0.42
+param "recurrence" "sharpness" f64 14.0
+param "recurrence" "texture" f64 0.0
+param "recurrence" "fold" enum "kaleidoscope"
+param "recurrence" "trap" enum "ring"
+node "potential" "core.noise.worley" 1
+param "potential" "frequency" f64 4.0
+param "potential" "distance_scale" f64 1.25
+node "transport" "core.discovery.curl_transport" 1
+param "transport" "steps" i64 40
+param "transport" "step_size" f64 0.012
+param "transport" "curl" f64 -1.2
+param "transport" "attraction" f64 -0.25
+param "transport" "decay" f64 0.9942877580242802
+param "transport" "mix" f64 1.0
+param "transport" "boundary" enum "repeat"
+param "transport" "accumulation" enum "average"
+node "palette" "core.palette.gradient2" 1
+param "palette" "r0" f64 0.025
+param "palette" "g0" f64 0.012
+param "palette" "b0" f64 0.04
+param "palette" "a0" f64 1.0
+param "palette" "r1" f64 0.94
+param "palette" "g1" f64 0.5
+param "palette" "b1" f64 0.28
+param "palette" "a1" f64 1.0
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "recurrence" "source"
+edge "recurrence" "value" "transport" "source"
+edge "potential" "value" "transport" "potential"
+edge "transport" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Counter-rotating lamellae"
+meta "discovery.mechanism" "Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition."
+meta "discovery.disposition" "Experimental agent selection; owner artistic admission pending"
+meta "discovery.selection" "A06 / systems-selected-01"

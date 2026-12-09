@@ -1,0 +1,53 @@
+{
+  "schema": "artminer.metrics-helper-qualification.v1",
+  "script_sha256": "b3e5370f6f7008f617ab321759620b0bebb94e646e358176b371f91f6c0d6ce2",
+  "research_git_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+  "research_artifact_id": 16228384902,
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "scope": "Analysis helper qualification only; excluded from thirty-six-run creative comparison",
+  "fixture": {
+    "founder": "architectural-recursion",
+    "seed": 123,
+    "candidate_count": 5,
+    "dimension": 24,
+    "generation_size": 2,
+    "base_radius": 0.18,
+    "workers": 2,
+    "strategies": [
+      "archive",
+      "quarry_baseline"
+    ]
+  },
+  "positive": {
+    "validated_complete_runs": 2,
+    "matched_pairs": 1,
+    "actual_frame_attempts_per_run": 5,
+    "unique_pixel_identities_per_run": 5
+  },
+  "adverse": [
+    {
+      "case": "missing declared run",
+      "exit_code": 2,
+      "failed_or_missing_entries": 1,
+      "error": "planned run absent from runs.json"
+    },
+    {
+      "case": "changed TSV pixel identity",
+      "exit_code": 2,
+      "failed_or_missing_entries": 1,
+      "error": "TSV pixels mismatch"
+    },
+    {
+      "case": "corrupt checkpoint",
+      "exit_code": 2,
+      "failed_or_missing_entries": 1,
+      "error": "checkpoint checksum mismatch"
+    },
+    {
+      "case": "changed algorithm source",
+      "exit_code": 2,
+      "failed_or_missing_entries": 2,
+      "error": "algorithm source differs from plan"
+    }
+  ]
+}

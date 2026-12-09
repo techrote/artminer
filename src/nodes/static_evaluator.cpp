@@ -21,6 +21,7 @@
 #include "core/hash.hpp"
 #include "core/prng.hpp"
 #include "nodes/growth_evaluator.hpp"
+#include "nodes/discovery_evaluator.hpp"
 
 namespace artminer::nodes {
 namespace {
@@ -452,6 +453,20 @@ private:
             return std::get<Palette>(*inputs.at(std::string(name)));
         };
 
+        if (is_discovery_node(node.type_id)) {
+            const ScalarField& source = scalar_input("source");
+            const std::span<const double> potential = node.type_id == "core.discovery.curl_transport"
+                ? std::span<const double>(scalar_input("potential").values) : std::span<const double>{};
+            auto discovered = evaluate_discovery_node(recipe_, node, width_, height_, source.values, potential);
+            if (discovered.is_error()) {
+                const EvaluationErrorCode code = discovered.error().code == DiscoveryErrorCode::resource_limit
+                    ? EvaluationErrorCode::resource_limit : EvaluationErrorCode::invalid_recipe;
+                return core::Result<Value, EvaluationError>::failure(make_error(code, discovered.error().message));
+            }
+            DiscoveryField field = std::move(discovered).value();
+            return core::Result<Value, EvaluationError>::success(
+                ScalarField{field.width, field.height, std::move(field.values)});
+        }
         if (is_growth_node(node.type_id)) {
             auto growth = evaluate_growth_node(recipe_, node, width_, height_);
             if (growth.is_error()) {
@@ -854,6 +869,26 @@ private:
         return core::Result<void, EvaluationError>::failure(make_error(
             EvaluationErrorCode::resource_limit,
             "reference render estimated working set exceeds 768 MiB"));
+    }
+    u64 discovery_work = 0U;
+    u64 discovery_bytes = 0U;
+    for (const auto& node : recipe.nodes) {
+        if (!is_discovery_node(node.type_id)) { continue; }
+        auto estimate = estimate_discovery_resources(node, recipe.render.width, recipe.render.height);
+        if (estimate.is_error()) {
+            return core::Result<void, EvaluationError>::failure(make_error(
+                estimate.error().code == DiscoveryErrorCode::resource_limit
+                    ? EvaluationErrorCode::resource_limit : EvaluationErrorCode::invalid_recipe,
+                estimate.error().message));
+        }
+        discovery_work += estimate.value().work_units;
+        discovery_bytes += estimate.value().working_bytes;
+        if (discovery_work > kMaximumDiscoveryGraphWork ||
+            discovery_bytes > kMaxEstimatedWorkingBytes - working_result.value()) {
+            return core::Result<void, EvaluationError>::failure(make_error(
+                EvaluationErrorCode::resource_limit,
+                "combined discovery graph exceeds 268,435,456 work units or the 768 MiB reference working-set budget"));
+        }
     }
     return core::Result<void, EvaluationError>::success();
 }

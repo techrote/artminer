@@ -10,6 +10,117 @@ permissions:
   contents: read
 
 jobs:
+  canonical-core-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure actual canonical libraries
+        run: cmake -S . -B build-research -DARTMINER_CORE_RESEARCH=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build research executable and contract tests
+        id: researchbuild
+        run: cmake --build build-research --parallel 2
+      - name: Run applicable core and new discovery tests
+        run: ctest --test-dir build-research --output-on-failure
+      - name: Capture the exact arithmetic portability regression
+        run: |
+          python3 scripts/prepare_discovery_mutation_case.py docs/artistic-discovery-001/mutation-portability-case22.json build-research/mutation-case22
+          build-research/ArtMinerMutationProbe --scalar-case build-research/mutation-case22/case.txt
+      - name: Publish research arithmetic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-arithmetic-research
+          path: build-research/mutation-case22
+          if-no-files-found: error
+          retention-days: 30
+      - name: Render actual canonical seed studies
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: python3 scripts/discovery_studies.py --exe build-research/ArtMinerResearch --output build-research/studies
+      - name: Publish seed studies and exact recipes
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-seed-studies
+          path: build-research/studies
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Run predeclared matched discovery campaigns
+        if: always() && steps.researchbuild.outcome == 'success'
+        id: campaigns
+        run: python3 scripts/discovery_campaigns.py --exe build-research/ArtMinerResearch --output build-research/campaigns --presentation all
+      - name: Develop constrained alternatives and verify actual crash recovery
+        if: always() && steps.campaigns.outcome == 'success'
+        run: python3 scripts/discovery_followup.py --exe build-research/ArtMinerResearch --campaigns build-research/campaigns --output build-research/constrained-followup
+      - name: Reproduce bounded topology and temporal followup campaigns
+        if: always() && steps.campaigns.outcome == 'success'
+        run: python3 scripts/discovery_focused_campaigns.py --exe build-research/ArtMinerResearch --campaigns build-research/campaigns --output build-research/focused-campaigns
+      - name: Independently audit every matched receipt
+        if: always() && steps.campaigns.outcome == 'success'
+        run: python3 scripts/review_discovery_campaigns.py build-research/campaigns build-research/independent-review
+      - name: Measure and independently replay strict-profile system studies
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: |
+          for study in systems-study-01 systems-study-02 systems-study-03 systems-study-04 systems-study-05 systems-polished-01 systems-temporal-01 systems-selected-01 systems-material-01 systems-material-polished-01 systems-material-temporal-01 systems-starters-developed-01; do
+            python3 scripts/discovery_profile_transition.py --exe build-research/ArtMinerResearch --manifest docs/artistic-discovery-001/experiments/$study.json --output build-research/$study
+          done
+      - name: Publish focused system development evidence
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-system-development
+          path: |
+            build-research/systems-*
+            build-research/independent-review
+            build-research/constrained-followup
+            build-research/focused-campaigns
+          if-no-files-found: error
+          retention-days: 30
+      - name: Measure descriptor extraction separately from rendering
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: |
+          mkdir -p build-research/measurements
+          for recipe in docs/artistic-discovery-001/founders/*.amr; do
+            build-research/ArtMinerResearch descriptor-benchmark "$recipe" 96 64
+          done | tee build-research/measurements/descriptor-cost.txt
+      - name: Publish raw campaigns and presentation evidence
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-matched-campaigns
+          path: |
+            build-research/campaigns
+            build-research/measurements
+          if-no-files-found: error
+          retention-days: 30
+      - name: Render selected works, larger editions and actual temporal frames
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/render_discovery_gallery.py --executable build-research/ArtMinerResearch --manifest docs/artistic-discovery-001/curated/gallery-plan.json --output build-research/curated-gallery
+          python3 scripts/animate_discovery_gallery.py --gallery build-research/curated-gallery
+      - name: Publish exact editable art and raw-byte verification manifest
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-curated-gallery
+          path: build-research/curated-gallery
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish source-matched research executable
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-canonical-core-research
+          path: |
+            build-research/ArtMinerResearch
+            build-research/artminer-build-source.txt
+          if-no-files-found: error
+          retention-days: 7
+
   windows-build-test:
     runs-on: windows-latest
     timeout-minutes: 40
@@ -17,6 +128,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Configure x64 Release
         run: cmake -S . -B build -A x64
@@ -27,6 +140,29 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
+      - name: Capture accepted native arithmetic for the portability regression
+        shell: powershell
+        run: |
+          python scripts/prepare_discovery_mutation_case.py docs/artistic-discovery-001/mutation-portability-case22.json build/mutation-case22
+          if ($LASTEXITCODE -ne 0) { throw 'Arithmetic case preparation failed.' }
+          & .\build\Release\ArtMinerMutationProbe.exe --scalar-case build/mutation-case22/case.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Accepted separate-operation arithmetic assertion failed.' }
+      - name: Publish native arithmetic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-arithmetic-Windows
+          path: build/mutation-case22
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish native studio interaction screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-native-studio
+          path: build/discovery-studio-*.bmp
+          if-no-files-found: warn
+          retention-days: 7
       - name: Representative release benchmark
         shell: powershell
         run: |
@@ -45,10 +181,201 @@ jobs:
         shell: cmd
         run: scripts\0Package.cmd
 
+      - name: Verify actual ZIP extraction and executable-relative launcher
+        shell: powershell
+        run: scripts/verify-discovery-package.ps1
+      - name: Publish extraction and inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-portable-verification
+          path: build/portable-extraction-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Publish portable Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ArtMiner-1.0.0-win-x64
-          path: dist/ArtMiner-1.0.0-win-x64.zip
+          name: ArtMiner-Discovery-001-win-x64
+          path: dist/ArtMiner-Discovery-001-win-x64.zip
           if-no-files-found: error
           retention-days: 7
+
+  windows-debug-test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure x64 Debug
+        run: cmake -S . -B build -A x64
+      - name: Build Debug
+        run: cmake --build build --config Debug --parallel
+      - name: Test Debug
+        run: ctest --test-dir build -C Debug --output-on-failure
+
+
+  windows-independent-campaign-replay:
+    needs: [canonical-core-research, windows-build-test]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download exact-source portable evaluator
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-Discovery-001-win-x64
+          path: verification-portable
+      - name: Download canonical research campaign checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-discovery-matched-campaigns
+          path: verification-campaigns
+      - name: Download constrained, topology and temporal checkpoint evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-discovery-system-development
+          path: verification-development
+      - name: Replay every research candidate with the Windows CPU evaluator
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -LiteralPath verification-portable/ArtMiner-Discovery-001-win-x64.zip -DestinationPath verification-portable/extracted
+          $exe = (Resolve-Path verification-portable/extracted/ArtMiner-Discovery-001-win-x64/ArtMiner.exe).Path
+          $manifests = @(Get-ChildItem verification-campaigns -Recurse -Filter campaign.amd)
+          if ($manifests.Count -ne 36) { throw 'Expected all36 predeclared campaign manifests' }
+          $extra = @(Get-ChildItem verification-development -Recurse -Filter campaign.amd)
+          if ($extra.Count -ne 3) { throw 'Expected constrained128, topology24 and temporal48 campaigns.' }
+          $null = New-Item -ItemType Directory -Path verification-replay
+          foreach ($manifest in @($manifests + $extra)) {
+            Write-Output ('VERIFY_CAMPAIGN ' + $manifest.Directory.Name)
+            $log = Join-Path verification-replay ($manifest.Directory.Name + '.log')
+            & $exe discovery replay $manifest.FullName all --pixels | Tee-Object -FilePath $log
+            if ($LASTEXITCODE -ne 0) { throw ('Independent Windows replay failed: ' + $manifest.FullName) }
+          }
+          Write-Output 'Verified all39 research campaign lineage records and every recorded sampled pixel identity and descriptor vector across Linux and Windows canonical CPU evaluators.'
+      - name: Publish exact cross-platform replay logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-cross-platform-replay
+          path: verification-replay
+          if-no-files-found: error
+          retention-days: 30
+
+
+  windows-native-campaigns:
+    needs: [windows-build-test]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Download exact-source portable evaluator
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-Discovery-001-win-x64
+          path: native-portable
+      - name: Run all frozen campaigns and independent replays on native Windows
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -LiteralPath native-portable/ArtMiner-Discovery-001-win-x64.zip -DestinationPath native-portable/extracted
+          $exe = (Resolve-Path native-portable/extracted/ArtMiner-Discovery-001-win-x64/ArtMiner.exe).Path
+          python scripts/discovery_campaigns_windows.py --exe $exe --output native-windows-campaigns
+          if ($LASTEXITCODE -ne 0) { throw 'Native campaign matrix failed; retain all receipts.' }
+          python scripts/review_discovery_campaigns.py native-windows-campaigns native-windows-review
+          if ($LASTEXITCODE -ne 0) { throw 'Independent native campaign audit failed.' }
+      - name: Publish native campaign receipts, timings and independent review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-native-Windows-campaigns
+          path: |
+            native-windows-campaigns
+            native-windows-review
+          if-no-files-found: error
+          retention-days: 30
+
+
+  windows-independent-art-replay:
+    needs: [canonical-core-research, windows-build-test]
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Download exact-source portable evaluator
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-Discovery-001-win-x64
+          path: art-portable
+      - name: Download recorded canonical raw-byte expectations
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-discovery-curated-gallery
+          path: art-expected
+      - name: Independently export and verify all selected stills and temporal frames
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -LiteralPath art-portable/ArtMiner-Discovery-001-win-x64.zip -DestinationPath art-portable/extracted
+          $exe = (Resolve-Path art-portable/extracted/ArtMiner-Discovery-001-win-x64/ArtMiner.exe).Path
+          & scripts/verify-curated-works.ps1 -Executable $exe -Manifest art-expected/verification.json -Output native-curated-exports
+      - name: Publish native PNG, RGBA, provenance and verification receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-native-curated-exports
+          path: native-curated-exports
+          if-no-files-found: error
+          retention-days: 30
+
+
+  independent-campaign-byte-comparison:
+    needs: [canonical-core-research, windows-native-campaigns]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Download independent Linux generation
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-discovery-matched-campaigns
+          path: comparison-linux
+      - name: Download independent Windows generation
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-discovery-native-Windows-campaigns
+          path: comparison-windows
+      - name: Compare every complete manifest and checkpoint byte
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          reference={p.parent.name:p for p in Path('comparison-linux').rglob('campaign.amd')}
+          observed={p.parent.name:p for p in Path('comparison-windows').rglob('campaign.amd')}
+          if len(reference)!=36 or reference.keys()!=observed.keys():
+              raise RuntimeError('Independent cohorts do not contain the same36 campaigns')
+          out=Path('comparison-reports');out.mkdir()
+          for identity in sorted(reference):
+              subprocess.run(['python3','scripts/compare_discovery_checkpoints.py',
+                  str(reference[identity]),str(observed[identity]),str(out/(identity+'.json'))],check=True)
+          (out/'summary.json').write_text(json.dumps({'campaigns':36,'all_manifest_and_checkpoint_bytes_identical':True},indent=2)+'\n')
+          PY
+      - name: Publish complete independent byte-comparison reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-independent-cohort-comparison
+          path: comparison-reports
+          if-no-files-found: error
+          retention-days: 30

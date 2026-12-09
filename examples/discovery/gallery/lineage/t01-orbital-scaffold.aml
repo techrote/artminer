@@ -1,0 +1,9 @@
+aml-topology 1
+child 7eb990047524314c8b805cc662b3f489
+parent d7ef3898e6f6cc412c189b377260e09c
+operator 2
+seed 3892902263727543480
+budget 1
+limits 64/128/32
+locks n/palette;n/recurrence
+trace replace@replace/potential/core.noise.worley>core.sdf.circle

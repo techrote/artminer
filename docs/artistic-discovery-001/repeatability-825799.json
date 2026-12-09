@@ -1,0 +1,359 @@
+{
+  "schema": "artminer.cross-run-repeatability.v1",
+  "baseline_commit": "c435bab8e46ec44c62cde437c036ff46d69576ce",
+  "baseline_artifact_id": 16231835316,
+  "repeat_commit": "82579917c6273bf61be74e86f092fc572a34b703",
+  "repeat_artifact_id": 16232169040,
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "method": "Read ZIP directory and exact manifest/checkpoint members by HTTP Range; validate ZIP CRC and sizes, then compare full SHA256 against independently audited first-run artifacts. No regenerated or missing files substituted.",
+  "compared_runs": 36,
+  "all_manifests_identical": true,
+  "all_checkpoints_identical": true,
+  "range_requests": 75,
+  "bytes_downloaded": 3697829,
+  "full_archive_bytes": 70894138,
+  "runs": [
+    {
+      "id": "architectural-recursion-20261208-archive",
+      "manifest_sha256": "8674aa748a70a212b68dcbf24cef59cc0ae68112edd3a0a5d3ce967f2ceb0404",
+      "checkpoint_sha256": "e597ed6976649adc51a033240bd35a4f316871ce6d4d91c7aca4b77e360df252",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "architectural-recursion-20261208-quarry_baseline",
+      "manifest_sha256": "b14a73fa90d2637725b0f3777091a7d0c1e12cfb388f4dc3f42ce2e466de791e",
+      "checkpoint_sha256": "6209721c57c9167026e022207b10ceb8b65ca6c937d884b1ddb5d9a5bc94695e",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "architectural-recursion-1031-archive",
+      "manifest_sha256": "ab2bc9985218a39651c4b3afe2a2abee7540784d817ae1a1faa52f5596873faf",
+      "checkpoint_sha256": "09aaf146f478082219a0fbfa0c3dda202e9cbe4d369b66e5448c39ceaa0d2ee3",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "architectural-recursion-1031-quarry_baseline",
+      "manifest_sha256": "1db65a376ffba68439e1a46f2603fa8fb52bdb46d4b8ae2480aaf46bc827ab0c",
+      "checkpoint_sha256": "349059c629652c0cb1de2ce9c09d945e1bb9db0f836feb5275b61b887ed431f2",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "architectural-recursion-7717-archive",
+      "manifest_sha256": "dc84f9df8dfabef51dbff1aa298c8cf2263ad95d60bf4c3cd25379b4c659705a",
+      "checkpoint_sha256": "510177ac24527a752300004f719fa9a96bd4e86fde5a471f349a014b4b11df84",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "architectural-recursion-7717-quarry_baseline",
+      "manifest_sha256": "607ffa6b77cbaf02bbed3018f1a509b198e92660190b2f2ff60d1378ab14d12d",
+      "checkpoint_sha256": "bb7119fb398294216b2ba29b42c624dd45e7297e0f5ed02ddf3b40d4615cc372",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "dendritic-estuary-20261208-archive",
+      "manifest_sha256": "2da1933a5290fec113f4b3ac20eac1edd98758d7d5ddaee9cac5842115c586f8",
+      "checkpoint_sha256": "44d13e5cac57fb65699c9347339bef112014626978c7ce8d1b5ed61327fb61d5",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "dendritic-estuary-20261208-quarry_baseline",
+      "manifest_sha256": "f3499bb457ca8e8d500f70902aa26e23f19708d84b13df38bb2086e149aecd07",
+      "checkpoint_sha256": "5cd1b0979137fb8d1af664d154a2916b6ff28925cd25d4c410375758af27501d",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "dendritic-estuary-1031-archive",
+      "manifest_sha256": "e82b9ae968fe8417aac71e7008c396aec1a4e11e8f0794ba742b6ca17e7ac2d8",
+      "checkpoint_sha256": "032001fad204b077456f4a092be80e51694222ced53b52c13d7f9e47183351b0",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "dendritic-estuary-1031-quarry_baseline",
+      "manifest_sha256": "8b925e9a49b903adfd86f43a51746ff225c5e87adfc93b7f8b844708575d21f9",
+      "checkpoint_sha256": "175dc3e39621d1a3c7a97ea8f5405532163469088eeb84bd47177262976fb5b3",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "dendritic-estuary-7717-archive",
+      "manifest_sha256": "ece5d6901050df24479cadb061902ff99cc43f72f0712311bfe69864cee48023",
+      "checkpoint_sha256": "e058868be99214893928bb35e723492cab92d89b89614f8a4e849f27eeb3130a",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "dendritic-estuary-7717-quarry_baseline",
+      "manifest_sha256": "e74a95059565460df19e884ace78af2b7f9949ecfff949e29bd688d31667baf0",
+      "checkpoint_sha256": "43230deac5241d4786301b54b8d08f310da917c9424b1c63a8778d5986c1bdac",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "woven-currents-20261208-archive",
+      "manifest_sha256": "0c6c4ce7b71175cda9e26a81fb2730771c1f5bed3f075f5a3a62c011248e0a42",
+      "checkpoint_sha256": "7fed81e23e1c6386a4bcb7ded11e16535905c5d839602b59026b79eeb3b07e33",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "woven-currents-20261208-quarry_baseline",
+      "manifest_sha256": "fb00bcc807c169b8dc970ca5bc01f2f1ee34bfaef02caf3e31dc118405b8c7ad",
+      "checkpoint_sha256": "1ed9f700602d3063a5160627e01889e886b8c3256488ddbd5142258d2806994f",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "woven-currents-1031-archive",
+      "manifest_sha256": "097742cb18af2cda588ce1350c85b21692d1f2a113eb2a1308914171cebd6ca5",
+      "checkpoint_sha256": "a41398f0fa6d5aff8a1d4403f2bdabf52de8bd58af3ffe1a38e0d7e35e17a2e2",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "woven-currents-1031-quarry_baseline",
+      "manifest_sha256": "05c3434cfd04a74d3f06692254fe3e3efe2be902a286f4e42ce57891c6165853",
+      "checkpoint_sha256": "4bfa28920e053f731751a2e60f4dd8acc6b21e8b11240757457d69293d947b35",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "woven-currents-7717-archive",
+      "manifest_sha256": "22f2a3ff4064d04bc70ac29ebf69c8e3f06096c26150694ff60dc7a7d2f42569",
+      "checkpoint_sha256": "1ad83b59cb47d1d0c659e7c073cf7888e8213d4a424718e554db5f8401095edd",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "woven-currents-7717-quarry_baseline",
+      "manifest_sha256": "1d9f01f80b6577a6d939d5c1113b6ed92baae23fa47b82083b4c7fc7651d4946",
+      "checkpoint_sha256": "b8f39f01067493b777c4fa9445e6ecdbfc32a2ebb46b6ba964ae5dc406751d21",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "excitable-islands-20261208-archive",
+      "manifest_sha256": "ff9547c66f8205069a22d8835509833b18490fc0c01e28e961f437602b39b6b5",
+      "checkpoint_sha256": "d216b11b83b277fc4aa6ce93ab2575b6a166a2f7749ed1df7691eb7c9b7bfe47",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "excitable-islands-20261208-quarry_baseline",
+      "manifest_sha256": "2ee90874aa291076414d3ffaf74de784c4a2fe487119584483b2ee007cf6e9c1",
+      "checkpoint_sha256": "2f09300007049ea73727184aa065ec70ec7feabccad439861b541c8c83a64fde",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "excitable-islands-1031-archive",
+      "manifest_sha256": "b6756c445029bba43e2f17efd91fef1ca2968c2452626d70a839d74b80e82a20",
+      "checkpoint_sha256": "1a422377e6c6bcd4852a02d96ed1e296a14fcbc4d8ab3c48309d1e76e9f28ccd",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "excitable-islands-1031-quarry_baseline",
+      "manifest_sha256": "8b5e4fb5726081e8f2ec5de4e0287ad0752ae37f7cea4fc191b2e52a43fc6987",
+      "checkpoint_sha256": "4b2bbbe606efd1044362bd36f160d82e6a36a7fab0eea1015e9b49ede3e1a2cf",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "excitable-islands-7717-archive",
+      "manifest_sha256": "93fff302ee54df02c8238fb8f13212ed2f96aca764faf55512136ce7e8fdc7ab",
+      "checkpoint_sha256": "c641cc16d4e7a077bf39e6c136230c9ce7a5c2eac0a47c125fa8cc19b1dc58b1",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "excitable-islands-7717-quarry_baseline",
+      "manifest_sha256": "7ae338145b318ae38cc7ca0890b7c90c883b9ecb0f236632d0315dc42f6c3bf4",
+      "checkpoint_sha256": "5f02adc2e38a4fd30213a298fd481541077a776fd4d5b0b854b470c977b8d552",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "living-vaults-20261208-archive",
+      "manifest_sha256": "eedf75ca30c26d0a324eff6b303d37392492d95ebc173c04000f318cf642425a",
+      "checkpoint_sha256": "784a452b35ed1d930094fc08ebd34c1884372dd3129eca07072bf8a66eeb93d8",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "living-vaults-20261208-quarry_baseline",
+      "manifest_sha256": "adb18654568b5f203bce6aeb67a3b0556f3112878e16fc5c6bd795aa3c7f2d1c",
+      "checkpoint_sha256": "8b9dcdca3f3ae03c113378eaf725c7d90e041f717d02cb83da9d49685e04e71a",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "living-vaults-1031-archive",
+      "manifest_sha256": "776fdb90c4b77597b4d57aad1535ed54d9b06462375e86458920c21fcf90b02e",
+      "checkpoint_sha256": "45c9c384d4f71cd14257f19b10862039d90cc6b21c4c898e8aebb491af19ac0c",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "living-vaults-1031-quarry_baseline",
+      "manifest_sha256": "b6c830ebefd87ebdc2546996f18435269c8e5886b852525fb4c99bc974fbfea8",
+      "checkpoint_sha256": "a0a1f0c48c4252c5207e74e1b95e567b6af6e303edab5de21e2abdcdebf8856a",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "living-vaults-7717-archive",
+      "manifest_sha256": "7e4b23aec29e7f9a47a29671116ac2ff410f33fcfbd7addc8304925fd9e4939f",
+      "checkpoint_sha256": "c6717ef3ea80f63c91bee9b58ed58eb53474411c0853960b72c8e1285c15323f",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "living-vaults-7717-quarry_baseline",
+      "manifest_sha256": "fadd383d860d7991f6e5d8d39d7dc46c0bd5fdac9839899c971d64435cd50443",
+      "checkpoint_sha256": "94a12758ad5d47015c371ec46693b03046f7d5c82b49b33afd443bf5f05ab948",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "underground-atlas-20261208-archive",
+      "manifest_sha256": "950a721cbc21cf989a18fa830ea27a86820e7295e5330da69dcc7db679ac3261",
+      "checkpoint_sha256": "b41495730b53ab19e880ebb028d359f2ebab93da27393340bffebb6db4bbf121",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "underground-atlas-20261208-quarry_baseline",
+      "manifest_sha256": "56ece7c50c5cb186391cc5af5d5cc22f93bab8a0a88f8f0e8c5fb651dd94d45c",
+      "checkpoint_sha256": "7a2d3197d79b5708347cff9e69624406d840f58b3885a558e929a5ca56e2187d",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "underground-atlas-1031-archive",
+      "manifest_sha256": "cea73d55a3c52cd005e268bbafc722e89d3ec25b99d0cf9823b4d05e24fec38c",
+      "checkpoint_sha256": "ab8308745bcb754139a0db2f3fa35f074faa1515237e148f0edbbd322c93c3e8",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "underground-atlas-1031-quarry_baseline",
+      "manifest_sha256": "f81f9e0be671f9aa07ae2f5f49ed8106c3dcc1ad6f456badc01d96999ada5de2",
+      "checkpoint_sha256": "20cddff62167a28eb14ec2a0261fd637195b553a7c1c6097188810b98b5bf83a",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "underground-atlas-7717-archive",
+      "manifest_sha256": "4df9e4334e83883a9c38288205ddbd74bd7a1e1b622b889b5d63d1475e0acac4",
+      "checkpoint_sha256": "27214f1cadf7a241b22fda08b0756111d2d6cd763efc6f79b8e0538673d6d480",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    },
+    {
+      "id": "underground-atlas-7717-quarry_baseline",
+      "manifest_sha256": "3f45d2cce64992d66a7cc0857c127f5f3d3d650405b8c32f7068c824084e1480",
+      "checkpoint_sha256": "cc9b123ee2bb1ba2856c7815f58159ac6f77dc538f3d9d54762ca193913a1949",
+      "manifest_identical": true,
+      "checkpoint_identical": true
+    }
+  ],
+  "repeat_ci_run": 48192116396,
+  "repeat_independent_metrics": {
+    "validated_complete_runs": 36,
+    "matched_pairs": 18,
+    "per_seed_measurements": [
+      {
+        "complete_runs": 6,
+        "cpu_ms": 7005.2,
+        "frame_attempts": 576,
+        "mean_occupied_bins": 9.833333333333334,
+        "measured_wall_ms": 3786.127475999976,
+        "near_duplicate_rate": 0.020833333333333332,
+        "peak_rss_kib": 34516,
+        "seed": 1031,
+        "strategy": "archive",
+        "union_occupied_bins": 24,
+        "unique_pixels_across_founders": 568
+      },
+      {
+        "complete_runs": 6,
+        "cpu_ms": 7430.418,
+        "frame_attempts": 576,
+        "mean_occupied_bins": 6.666666666666667,
+        "measured_wall_ms": 4029.0348800000256,
+        "near_duplicate_rate": 0.013888888888888888,
+        "peak_rss_kib": 34516,
+        "seed": 1031,
+        "strategy": "quarry_baseline",
+        "union_occupied_bins": 15,
+        "unique_pixels_across_founders": 571
+      },
+      {
+        "complete_runs": 6,
+        "cpu_ms": 6707.664000000001,
+        "frame_attempts": 576,
+        "mean_occupied_bins": 8.166666666666666,
+        "measured_wall_ms": 3648.3615449999575,
+        "near_duplicate_rate": 0.015625,
+        "peak_rss_kib": 34516,
+        "seed": 7717,
+        "strategy": "archive",
+        "union_occupied_bins": 18,
+        "unique_pixels_across_founders": 569
+      },
+      {
+        "complete_runs": 6,
+        "cpu_ms": 7345.997,
+        "frame_attempts": 576,
+        "mean_occupied_bins": 7.166666666666667,
+        "measured_wall_ms": 3955.937892999984,
+        "near_duplicate_rate": 0.013888888888888888,
+        "peak_rss_kib": 34516,
+        "seed": 7717,
+        "strategy": "quarry_baseline",
+        "union_occupied_bins": 16,
+        "unique_pixels_across_founders": 568
+      },
+      {
+        "complete_runs": 6,
+        "cpu_ms": 7027.658,
+        "frame_attempts": 576,
+        "mean_occupied_bins": 8.5,
+        "measured_wall_ms": 3771.4485019999984,
+        "near_duplicate_rate": 0.010416666666666666,
+        "peak_rss_kib": 34516,
+        "seed": 20261208,
+        "strategy": "archive",
+        "union_occupied_bins": 18,
+        "unique_pixels_across_founders": 570
+      },
+      {
+        "complete_runs": 6,
+        "cpu_ms": 7966.183999999999,
+        "frame_attempts": 576,
+        "mean_occupied_bins": 6.333333333333333,
+        "measured_wall_ms": 4315.413609999979,
+        "near_duplicate_rate": 0.013888888888888888,
+        "peak_rss_kib": 34516,
+        "seed": 20261208,
+        "strategy": "quarry_baseline",
+        "union_occupied_bins": 15,
+        "unique_pixels_across_founders": 570
+      }
+    ],
+    "observed_descriptor_median_ms_range": [
+      0.148355,
+      0.153753
+    ],
+    "note": "The earlier cohort's descriptor median range was0.172842–0.180246ms. Host timing variation is visible despite identical canonical outputs; timings remain descriptive, not a general speed claim."
+  }
+}
