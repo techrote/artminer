@@ -294,6 +294,7 @@ def audit(root, spec, actual, plan):
     check_summary(summary, manifest, metrics)
     timing_path = directory / "run.timing.json"
     timing = json.loads(read(timing_path)) if timing_path.exists() else actual.get("run", {})
+    check(timing.get("complete_campaign_timing", True), "resumed invocation does not measure the complete campaign")
     check(timing and int(timing["exit_code"]) == 0, "campaign process failed or timing receipt missing")
     for key in ("wall_seconds", "user_seconds", "system_seconds", "peak_rss_kib"):
         check(isinstance(timing[key], (int, float)) and math.isfinite(timing[key]) and timing[key] >= 0, f"invalid {key}")
