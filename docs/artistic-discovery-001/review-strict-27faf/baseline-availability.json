@@ -1,0 +1,82 @@
+{
+  "schema": "artminer.reviewed-baseline-availability.v1",
+  "source_commit": "27faf442ddb81ef51cceae6f77c2a4792235e76d",
+  "algorithm_source": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "windows": {
+    "platform": "windows",
+    "artifact_id": 16235172242,
+    "records": [
+      {
+        "title": "Open Lattice Bridge",
+        "run_id": "woven-currents-1031-quarry_baseline",
+        "index": 49,
+        "recipe": "9f16b58fab160fbcf27128714d5dfb79",
+        "historic_full_resolution_pixels": "e2d7ccc2ba5d82cc",
+        "strict_sample_pixels": "437af0702ce5cf29",
+        "exact_recipe_matches": [
+          49
+        ],
+        "available_by_seconds": 3.2170831999999905,
+        "checkpoint_sha256": "f2990b9342e91ca0c7e4645e99f4c9fbeb7cb99e494818331bd8a13818f08e7d",
+        "receipts_sha256": "eeafab7f2b2c8137dc08198a4c3e5e97716076dc03628c7fffde7a38e68535e8",
+        "qualification": "Retrospective exact original recipe match to an agent-reviewed baseline work; strict sample identity recorded separately. Native pipe timestamps are loose availability upper bounds, not timed artistic judgment."
+      },
+      {
+        "title": "Dark Chamber Assembly",
+        "run_id": "woven-currents-7717-quarry_baseline",
+        "index": 68,
+        "recipe": "081adf078eb108aca307117241a057c3",
+        "historic_full_resolution_pixels": "f0b96a3b8b5ed88d",
+        "strict_sample_pixels": "4fa6e43421fd5a38",
+        "exact_recipe_matches": [
+          68
+        ],
+        "available_by_seconds": 3.113858999999991,
+        "checkpoint_sha256": "a241d762cc263236f8e5977813b0e4748e95bce3bbab618564ec05809a1cc516",
+        "receipts_sha256": "6c43be4b7b777cd275b488832de0ea5c429464353769b5f4d2f0eac40eb7171b",
+        "qualification": "Retrospective exact original recipe match to an agent-reviewed baseline work; strict sample identity recorded separately. Native pipe timestamps are loose availability upper bounds, not timed artistic judgment."
+      }
+    ],
+    "bytes_downloaded": 449553,
+    "range_requests": 16
+  },
+  "linux": {
+    "platform": "linux",
+    "artifact_id": 16233989761,
+    "records": [
+      {
+        "title": "Open Lattice Bridge",
+        "run_id": "woven-currents-1031-quarry_baseline",
+        "index": 49,
+        "recipe": "9f16b58fab160fbcf27128714d5dfb79",
+        "historic_full_resolution_pixels": "e2d7ccc2ba5d82cc",
+        "strict_sample_pixels": "437af0702ce5cf29",
+        "exact_recipe_matches": [
+          49
+        ],
+        "available_by_seconds": 1.2962068470000077,
+        "checkpoint_sha256": "f2990b9342e91ca0c7e4645e99f4c9fbeb7cb99e494818331bd8a13818f08e7d",
+        "receipts_sha256": "eeafab7f2b2c8137dc08198a4c3e5e97716076dc03628c7fffde7a38e68535e8",
+        "qualification": "Retrospective exact original recipe match to an agent-reviewed baseline work; strict sample identity recorded separately. Native pipe timestamps are loose availability upper bounds, not timed artistic judgment."
+      },
+      {
+        "title": "Dark Chamber Assembly",
+        "run_id": "woven-currents-7717-quarry_baseline",
+        "index": 68,
+        "recipe": "081adf078eb108aca307117241a057c3",
+        "historic_full_resolution_pixels": "f0b96a3b8b5ed88d",
+        "strict_sample_pixels": "4fa6e43421fd5a38",
+        "exact_recipe_matches": [
+          68
+        ],
+        "available_by_seconds": 1.5391347899999914,
+        "checkpoint_sha256": "a241d762cc263236f8e5977813b0e4748e95bce3bbab618564ec05809a1cc516",
+        "receipts_sha256": "6c43be4b7b777cd275b488832de0ea5c429464353769b5f4d2f0eac40eb7171b",
+        "qualification": "Retrospective exact original recipe match to an agent-reviewed baseline work; strict sample identity recorded separately. Native pipe timestamps are loose availability upper bounds, not timed artistic judgment."
+      }
+    ],
+    "bytes_downloaded": 1421885,
+    "range_requests": 16
+  },
+  "qualification": "These two exact recipe matches were retained by the supervising agent after alpha-correct full-resolution visual review. Availability bounds are retrospective epoch-observation times. This is not a timed human preference experiment, a selection success rate, or a speed ranking of search methods."
+}

@@ -260,7 +260,38 @@ $report = [ordered]@{
 $reportPath = Join-Path $script:OutputRoot "verification.json"
 
 try {
+    $sourcePath = Join-Path (Split-Path -Parent $script:ExecutablePath) "SOURCE.txt"
+    if (!(Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
+        throw "The native evaluator requires an adjacent SOURCE.txt for independent source binding."
+    }
+    $sourceBytes = [IO.File]::ReadAllBytes($sourcePath)
+    $sourceText = $script:Utf8.GetString($sourceBytes)
+    $sourceFields = @{}
+    foreach ($line in [regex]::Split($sourceText.TrimStart([char]0xfeff), '\r?\n')) {
+        if ([string]::IsNullOrWhiteSpace($line)) { continue }
+        $record = [regex]::Match($line, '^([A-Za-z][A-Za-z0-9_-]*) (.+)$')
+        if (!$record.Success) { throw "Malformed native SOURCE.txt record: $line" }
+        $key = $record.Groups[1].Value
+        if ($sourceFields.ContainsKey($key)) { throw "Duplicate native SOURCE.txt field: $key" }
+        $sourceFields[$key] = $record.Groups[2].Value
+    }
+    $retainedSource = Join-Path $script:OutputRoot "SOURCE.txt"
+    [IO.File]::WriteAllBytes($retainedSource, $sourceBytes)
+    $report["build_source"] = $sourceFields
+    $report["build_source_text"] = $sourceText
+    $report["build_source_sha256"] = (Get-FileHash -LiteralPath $retainedSource -Algorithm SHA256).Hash.ToLowerInvariant()
+    foreach ($key in @("algorithm_source", "floating_contract", "code_source")) {
+        if ($null -ne $document.PSObject.Properties[$key]) {
+            $expectedSource = Required-Text $document $key
+            if (!$sourceFields.ContainsKey($key) -or $sourceFields[$key] -cne $expectedSource) {
+                throw "Native evaluator $key does not match the verification manifest."
+            }
+        }
+    }
     $report.executable_version = (Invoke-ArtMiner @("--version") "Executable source identity").Trim()
+    if ($sourceFields.ContainsKey("git_head") -and !$report.executable_version.Contains($sourceFields["git_head"])) {
+        throw "Executable version does not match the adjacent SOURCE.txt git_head."
+    }
     $index = 0
     foreach ($work in $works) {
         $index++

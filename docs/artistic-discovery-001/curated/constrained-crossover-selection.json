@@ -1,0 +1,206 @@
+{
+  "cohort": "separate-multiply-add-v1",
+  "source_identity": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "campaign": "1ddb2d8a35e40e2d",
+  "selected_index": 22,
+  "receipt": {
+    "index": 22,
+    "generation": 2,
+    "candidate_id": "f8fd643f2611a19c",
+    "operation": "crossover",
+    "operation_seed": 18155424463558557158,
+    "radius": 0.12,
+    "attempts": 1,
+    "rendered": 1,
+    "parents": [
+      [
+        1,
+        "c05ba0cad71b7a067cd996dc1826b9fd"
+      ],
+      [
+        0,
+        "d7ef3898e6f6cc412c189b377260e09c"
+      ]
+    ],
+    "recipe": "3bdb8805065192343b4995172ec7dacf",
+    "render": "8ebc5a7d17def9b86ab49d53d24e2eeb",
+    "pixels": "b77e2692ee38a88d",
+    "descriptors": {
+      "brightness": 0.081926652,
+      "contrast": 0.214469427,
+      "entropy": 0.398898972,
+      "edge_density": 0.056486896,
+      "hierarchy": 0.359502781,
+      "anisotropy": 0.033431569,
+      "orientation": 0.106449324,
+      "symmetry": 0.915664733,
+      "sparsity": 0.794067383,
+      "colour_spread": 0.116463455,
+      "colour_entropy": 0.155753933,
+      "connectivity": 0.020661157,
+      "repetition": 0.284718832,
+      "coherence": 0.305240918,
+      "motion": 0.0,
+      "flicker": 0.0
+    },
+    "coordinates": [
+      2,
+      0
+    ],
+    "admitted": 1,
+    "duplicate_of": -1,
+    "disposition": "archive-add"
+  },
+  "recipe": "amr 1\nevaluator 1\nseed 5403632873414871634\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.92233758300000002\nparam \"palette\" \"a1\" f64 0.95511541300000002\nparam \"palette\" \"b0\" f64 0.104057097\nparam \"palette\" \"b1\" f64 0.28089510000000001\nparam \"palette\" \"g0\" f64 0\nparam \"palette\" \"g1\" f64 0.52672379700000005\nparam \"palette\" \"r0\" f64 0.012297933\nparam \"palette\" \"r1\" f64 0.97221448399999999\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"distance_scale\" f64 1.877699735\nparam \"potential\" \"frequency\" f64 1.478035532\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"iterations\" i64 7\nparam \"recurrence\" \"offset_x\" f64 1.0216838699999999\nparam \"recurrence\" \"offset_y\" f64 0.32702635499999999\nparam \"recurrence\" \"rotation\" f64 -0.66510088899999997\nparam \"recurrence\" \"scale\" f64 1.76431874\nparam \"recurrence\" \"sharpness\" f64 49.789841420000002\nparam \"recurrence\" \"source_coupling\" f64 0.23926458\nparam \"recurrence\" \"texture\" f64 0.081532725\nparam \"recurrence\" \"trap\" enum \"ring\"\nparam \"recurrence\" \"trap_radius\" f64 0.40309125600000001\nparam \"recurrence\" \"zoom\" f64 3.4905491729999998\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 3.415751867\nparam \"source\" \"offset_x\" f64 -303020.77341824799\nparam \"source\" \"offset_y\" f64 -180673.86528477099\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"accumulation\" enum \"maximum\"\nparam \"transport\" \"attraction\" f64 -0.19768075600000001\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"curl\" f64 0.91592755400000003\nparam \"transport\" \"decay\" f64 0.93990004100000002\nparam \"transport\" \"mix\" f64 0.85146938999999999\nparam \"transport\" \"step_size\" f64 0.0054711930000000001\nparam \"transport\" \"steps\" i64 30\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"transport\" \"value\" \"colour\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.crossover.locks\" \"p/colour/mode;p/palette/a0;p/palette/a1;p/palette/b0;p/palette/b1;p/palette/g0;p/palette/g1;p/palette/r0;p/palette/r1;p/potential/distance_scale;p/potential/frequency;p/recurrence/fold;p/recurrence/trap;p/source/frequency;p/source/offset_x;p/source/offset_y\"\nmeta \"artminer.crossover.operator\" \"1\"\nmeta \"artminer.crossover.parent_a\" \"c05ba0cad71b7a067cd996dc1826b9fd\"\nmeta \"artminer.crossover.parent_b\" \"d7ef3898e6f6cc412c189b377260e09c\"\nmeta \"artminer.crossover.seed\" \"18155424463558557158\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"22\"\nmeta \"discovery.manifest\" \"1ddb2d8a35e40e2d\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.operation\" \"crossover\"\nmeta \"discovery.source\" \"dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197\"\nmeta \"discovery.title\" \"Woven currents\"\n",
+  "lineage": "aml 1\nkind crossover\nchild 3bdb8805065192343b4995172ec7dacf\nparent_a c05ba0cad71b7a067cd996dc1826b9fd\nparent_b d7ef3898e6f6cc412c189b377260e09c\noperator 1\nseed 18155424463558557158\nlocks p/colour/mode;p/palette/a0;p/palette/a1;p/palette/b0;p/palette/b1;p/palette/g0;p/palette/g1;p/palette/r0;p/palette/r1;p/potential/distance_scale;p/potential/frequency;p/recurrence/fold;p/recurrence/trap;p/source/frequency;p/source/offset_x;p/source/offset_y\n",
+  "ancestors": [
+    {
+      "index": 0,
+      "receipt": {
+        "index": 0,
+        "generation": 0,
+        "candidate_id": "12ef466d56fcc514",
+        "operation": "founder",
+        "operation_seed": 0,
+        "radius": 0.0,
+        "attempts": 1,
+        "rendered": 1,
+        "parents": [],
+        "recipe": "d7ef3898e6f6cc412c189b377260e09c",
+        "render": "452aa34dd7d76655ac779d54961cda90",
+        "pixels": "a5c7a2da35bfe91b",
+        "descriptors": {
+          "brightness": 0.342647059,
+          "contrast": 0.309623427,
+          "entropy": 0.817799439,
+          "edge_density": 0.195445181,
+          "hierarchy": 0.205606689,
+          "anisotropy": 0.034075713,
+          "orientation": 0.705921525,
+          "symmetry": 0.82611826,
+          "sparsity": 0.068969727,
+          "colour_spread": 0.344002757,
+          "colour_entropy": 0.405838723,
+          "connectivity": 0.031808435,
+          "repetition": 0.1642203,
+          "coherence": 0.239982412,
+          "motion": 0.0,
+          "flicker": 0.0
+        },
+        "coordinates": [
+          1,
+          0
+        ],
+        "admitted": 1,
+        "duplicate_of": -1,
+        "disposition": "archive-add"
+      },
+      "recipe": "amr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.97303804699999996\nparam \"palette\" \"a1\" f64 0.96858805599999998\nparam \"palette\" \"b0\" f64 0.0093187979999999997\nparam \"palette\" \"b1\" f64 0.30449871099999998\nparam \"palette\" \"g0\" f64 0.03428863\nparam \"palette\" \"g1\" f64 0.62295220100000004\nparam \"palette\" \"r0\" f64 0.026760780000000001\nparam \"palette\" \"r1\" f64 1\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"distance_scale\" f64 1.245736585\nparam \"potential\" \"frequency\" f64 2.8572672219999999\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"iterations\" i64 7\nparam \"recurrence\" \"offset_x\" f64 1.0216838699999999\nparam \"recurrence\" \"offset_y\" f64 0.32702635499999999\nparam \"recurrence\" \"rotation\" f64 -0.66510088899999997\nparam \"recurrence\" \"scale\" f64 1.76431874\nparam \"recurrence\" \"sharpness\" f64 48.422140470000002\nparam \"recurrence\" \"source_coupling\" f64 0.23926458\nparam \"recurrence\" \"texture\" f64 0\nparam \"recurrence\" \"trap\" enum \"cross\"\nparam \"recurrence\" \"trap_radius\" f64 0.49234904000000002\nparam \"recurrence\" \"zoom\" f64 3.4905491729999998\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.5357061429999996\nparam \"source\" \"offset_x\" f64 -276913.518274203\nparam \"source\" \"offset_y\" f64 -178354.66853343\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"accumulation\" enum \"maximum\"\nparam \"transport\" \"attraction\" f64 -0.19768075600000001\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"curl\" f64 0.91592755400000003\nparam \"transport\" \"decay\" f64 0.93990004100000002\nparam \"transport\" \"mix\" f64 0.85146938999999999\nparam \"transport\" \"step_size\" f64 0.011827123\nparam \"transport\" \"steps\" i64 33\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"transport\" \"value\" \"colour\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"7a72fe9edd96c52c74894375afe1bab3\"\nmeta \"artminer.mutation.seed\" \"2381049185725465290\"\nmeta \"artminer.mutation.strength\" \"0.126\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"0\"\nmeta \"discovery.manifest\" \"1ddb2d8a35e40e2d\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.operation\" \"founder\"\nmeta \"discovery.source\" \"dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197\"\nmeta \"discovery.title\" \"Woven currents\"\n",
+      "lineage": ""
+    },
+    {
+      "index": 1,
+      "receipt": {
+        "index": 1,
+        "generation": 0,
+        "candidate_id": "6fd39bcadf64fd2e",
+        "operation": "founder",
+        "operation_seed": 0,
+        "radius": 0.0,
+        "attempts": 1,
+        "rendered": 1,
+        "parents": [],
+        "recipe": "c05ba0cad71b7a067cd996dc1826b9fd",
+        "render": "22fb61139ee9b1b2db06ddd20f75a219",
+        "pixels": "c82438853e83c2f7",
+        "descriptors": {
+          "brightness": 0.201152727,
+          "contrast": 0.417477451,
+          "entropy": 0.513992731,
+          "edge_density": 0.065926065,
+          "hierarchy": 0.468698399,
+          "anisotropy": 0.05152946,
+          "orientation": 0.404929786,
+          "symmetry": 0.935752719,
+          "sparsity": 0.586975098,
+          "colour_spread": 0.245631798,
+          "colour_entropy": 0.29401563,
+          "connectivity": 0.135122185,
+          "repetition": 0.569494223,
+          "coherence": 0.376964359,
+          "motion": 0.0,
+          "flicker": 0.0
+        },
+        "coordinates": [
+          3,
+          0
+        ],
+        "admitted": 1,
+        "duplicate_of": -1,
+        "disposition": "archive-add"
+      },
+      "recipe": "amr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.92233758300000002\nparam \"palette\" \"a1\" f64 0.95511541300000002\nparam \"palette\" \"b0\" f64 0.104057097\nparam \"palette\" \"b1\" f64 0.28089510000000001\nparam \"palette\" \"g0\" f64 0\nparam \"palette\" \"g1\" f64 0.52672379700000005\nparam \"palette\" \"r0\" f64 0.012297933\nparam \"palette\" \"r1\" f64 0.97221448399999999\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"distance_scale\" f64 1.877699735\nparam \"potential\" \"frequency\" f64 1.478035532\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"offset_x\" f64 0.81137208699999996\nparam \"recurrence\" \"offset_y\" f64 0.77464940800000004\nparam \"recurrence\" \"rotation\" f64 0.005142911\nparam \"recurrence\" \"scale\" f64 1.5771384260000001\nparam \"recurrence\" \"sharpness\" f64 49.789841420000002\nparam \"recurrence\" \"source_coupling\" f64 0.24813492700000001\nparam \"recurrence\" \"texture\" f64 0.081532725\nparam \"recurrence\" \"trap\" enum \"ring\"\nparam \"recurrence\" \"trap_radius\" f64 0.40309125600000001\nparam \"recurrence\" \"zoom\" f64 4.6808712760000004\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 3.415751867\nparam \"source\" \"offset_x\" f64 -303020.77341824799\nparam \"source\" \"offset_y\" f64 -180673.86528477099\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"accumulation\" enum \"maximum\"\nparam \"transport\" \"attraction\" f64 -0.029538707000000001\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"curl\" f64 0.87279529\nparam \"transport\" \"decay\" f64 1\nparam \"transport\" \"mix\" f64 1\nparam \"transport\" \"step_size\" f64 0.0054711930000000001\nparam \"transport\" \"steps\" i64 30\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"transport\" \"value\" \"colour\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"38ee74a743e4acd9f54a0a84f2bfe28c\"\nmeta \"artminer.mutation.seed\" \"2258992348663301071\"\nmeta \"artminer.mutation.strength\" \"0.17999999999999999\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"1\"\nmeta \"discovery.manifest\" \"1ddb2d8a35e40e2d\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.operation\" \"founder\"\nmeta \"discovery.source\" \"dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197\"\nmeta \"discovery.title\" \"Woven currents\"\n",
+      "lineage": ""
+    },
+    {
+      "index": 22,
+      "receipt": {
+        "index": 22,
+        "generation": 2,
+        "candidate_id": "f8fd643f2611a19c",
+        "operation": "crossover",
+        "operation_seed": 18155424463558557158,
+        "radius": 0.12,
+        "attempts": 1,
+        "rendered": 1,
+        "parents": [
+          [
+            1,
+            "c05ba0cad71b7a067cd996dc1826b9fd"
+          ],
+          [
+            0,
+            "d7ef3898e6f6cc412c189b377260e09c"
+          ]
+        ],
+        "recipe": "3bdb8805065192343b4995172ec7dacf",
+        "render": "8ebc5a7d17def9b86ab49d53d24e2eeb",
+        "pixels": "b77e2692ee38a88d",
+        "descriptors": {
+          "brightness": 0.081926652,
+          "contrast": 0.214469427,
+          "entropy": 0.398898972,
+          "edge_density": 0.056486896,
+          "hierarchy": 0.359502781,
+          "anisotropy": 0.033431569,
+          "orientation": 0.106449324,
+          "symmetry": 0.915664733,
+          "sparsity": 0.794067383,
+          "colour_spread": 0.116463455,
+          "colour_entropy": 0.155753933,
+          "connectivity": 0.020661157,
+          "repetition": 0.284718832,
+          "coherence": 0.305240918,
+          "motion": 0.0,
+          "flicker": 0.0
+        },
+        "coordinates": [
+          2,
+          0
+        ],
+        "admitted": 1,
+        "duplicate_of": -1,
+        "disposition": "archive-add"
+      },
+      "recipe": "amr 1\nevaluator 1\nseed 5403632873414871634\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.92233758300000002\nparam \"palette\" \"a1\" f64 0.95511541300000002\nparam \"palette\" \"b0\" f64 0.104057097\nparam \"palette\" \"b1\" f64 0.28089510000000001\nparam \"palette\" \"g0\" f64 0\nparam \"palette\" \"g1\" f64 0.52672379700000005\nparam \"palette\" \"r0\" f64 0.012297933\nparam \"palette\" \"r1\" f64 0.97221448399999999\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"distance_scale\" f64 1.877699735\nparam \"potential\" \"frequency\" f64 1.478035532\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"iterations\" i64 7\nparam \"recurrence\" \"offset_x\" f64 1.0216838699999999\nparam \"recurrence\" \"offset_y\" f64 0.32702635499999999\nparam \"recurrence\" \"rotation\" f64 -0.66510088899999997\nparam \"recurrence\" \"scale\" f64 1.76431874\nparam \"recurrence\" \"sharpness\" f64 49.789841420000002\nparam \"recurrence\" \"source_coupling\" f64 0.23926458\nparam \"recurrence\" \"texture\" f64 0.081532725\nparam \"recurrence\" \"trap\" enum \"ring\"\nparam \"recurrence\" \"trap_radius\" f64 0.40309125600000001\nparam \"recurrence\" \"zoom\" f64 3.4905491729999998\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 3.415751867\nparam \"source\" \"offset_x\" f64 -303020.77341824799\nparam \"source\" \"offset_y\" f64 -180673.86528477099\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"accumulation\" enum \"maximum\"\nparam \"transport\" \"attraction\" f64 -0.19768075600000001\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"curl\" f64 0.91592755400000003\nparam \"transport\" \"decay\" f64 0.93990004100000002\nparam \"transport\" \"mix\" f64 0.85146938999999999\nparam \"transport\" \"step_size\" f64 0.0054711930000000001\nparam \"transport\" \"steps\" i64 30\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"transport\" \"value\" \"colour\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.crossover.locks\" \"p/colour/mode;p/palette/a0;p/palette/a1;p/palette/b0;p/palette/b1;p/palette/g0;p/palette/g1;p/palette/r0;p/palette/r1;p/potential/distance_scale;p/potential/frequency;p/recurrence/fold;p/recurrence/trap;p/source/frequency;p/source/offset_x;p/source/offset_y\"\nmeta \"artminer.crossover.operator\" \"1\"\nmeta \"artminer.crossover.parent_a\" \"c05ba0cad71b7a067cd996dc1826b9fd\"\nmeta \"artminer.crossover.parent_b\" \"d7ef3898e6f6cc412c189b377260e09c\"\nmeta \"artminer.crossover.seed\" \"18155424463558557158\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"22\"\nmeta \"discovery.manifest\" \"1ddb2d8a35e40e2d\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.operation\" \"crossover\"\nmeta \"discovery.source\" \"dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197\"\nmeta \"discovery.title\" \"Woven currents\"\n",
+      "lineage": "aml 1\nkind crossover\nchild 3bdb8805065192343b4995172ec7dacf\nparent_a c05ba0cad71b7a067cd996dc1826b9fd\nparent_b d7ef3898e6f6cc412c189b377260e09c\noperator 1\nseed 18155424463558557158\nlocks p/colour/mode;p/palette/a0;p/palette/a1;p/palette/b0;p/palette/b1;p/palette/g0;p/palette/g1;p/palette/r0;p/palette/r1;p/potential/distance_scale;p/potential/frequency;p/recurrence/fold;p/recurrence/trap;p/source/frequency;p/source/offset_x;p/source/offset_y\n"
+    }
+  ],
+  "review": {
+    "selected": 22,
+    "title": "Twin Resonators",
+    "rationale": "Two curved chamber assemblies made from nested rings and transported filaments, with open negative space and visible fine internal structure. Selected after actual512-pixel review.",
+    "rejected_sibling": 107,
+    "rejection_reason": "Dense overlapping orange sheets obscure the internal ring structure and resemble the retained carved seed more closely."
+  }
+}

@@ -204,12 +204,12 @@ void save_specimen(const quarry::DiscoveryManifest& manifest, const quarry::Disc
         sampled.render.width = sampling.render_width; sampled.render.height = sampling.render_height;
         write_text(staged / "sampled.amr", core::serialize_recipe_canonical(sampled));
         std::string reproduction = "Recorded sampled observation (sampled.amr uses the campaign dimensions):\n";
-        if (stored) { reproduction += "ArtMiner.exe render sampled.amr sampled.png\n"; }
+        if (stored) { reproduction += "ArtMiner.exe export still sampled.amr sampled-output png\n"; }
         else {
             for (core::u32 i = 0U; i < sampling.animation.frame_count; ++i) {
                 const auto tick = sampling.animation.first_tick + static_cast<core::u64>(i) * sampling.animation.tick_stride;
-                reproduction += "ArtMiner.exe render-tick sampled.amr " + std::to_string(tick)
-                    + " frame-" + std::to_string(tick) + ".png\n";
+                reproduction += "ArtMiner.exe export frame sampled.amr " + std::to_string(tick)
+                    + " frame-" + std::to_string(tick) + " png\n";
             }
         }
         write_text(staged / "REPRODUCE.txt", reproduction
@@ -218,6 +218,10 @@ void save_specimen(const quarry::DiscoveryManifest& manifest, const quarry::Disc
               "Explicit sampled ticks do not silently alter that recipe's temporal parameters.\n");
         write_text(staged / "campaign.amd", quarry::serialize_discovery_manifest(manifest));
         std::filesystem::create_directory(staged / "ancestry");
+        std::filesystem::create_directory(staged / "lineage");
+        if (!snapshot.candidates[index].lineage_record.empty()) {
+            write_text(staged / "selected.aml", snapshot.candidates[index].lineage_record);
+        }
         std::set<core::u32> ancestors; std::vector<core::u32> queue{index};
         while (!queue.empty()) {
             const auto current = queue.back(); queue.pop_back();
@@ -225,6 +229,9 @@ void save_specimen(const quarry::DiscoveryManifest& manifest, const quarry::Disc
             if (current >= snapshot.candidates.size()) { throw std::runtime_error("invalid lineage index"); }
             const auto& candidate = snapshot.candidates[current];
             write_text(staged / "ancestry" / (std::to_string(current) + ".amr"), core::serialize_recipe_canonical(candidate.recipe));
+            if (!candidate.lineage_record.empty()) {
+                write_text(staged / "lineage" / (std::to_string(current) + ".aml"), candidate.lineage_record);
+            }
             for (const auto ancestor : candidate.parent_indices) { queue.push_back(ancestor); }
         }
         std::ofstream receipt(staged / "receipts.tsv", std::ios::binary);
@@ -233,7 +240,7 @@ void save_specimen(const quarry::DiscoveryManifest& manifest, const quarry::Disc
         write_text(staged / "README.txt", "Editable canonical ArtMiner specimen\nCandidate " + std::to_string(index)
             + "\nCampaign " + manifest.identity + "\nAlgorithm source " + manifest.source_identity
             + "\nOpen specimen.amr in the native browser. It does not require the archive.\n"
-              "campaign.amd and receipts.tsv document provenance; ancestry contains parent recipes.\n"
+              "campaign.amd and receipts.tsv document provenance; ancestry contains parent recipes and lineage contains exact operation records.\n"
               "Numeric archive admission does not mean owner artistic acceptance.\n");
         if (std::filesystem::exists(destination)) { throw std::runtime_error("specimen destination appeared during save"); }
         std::filesystem::rename(staged, destination);

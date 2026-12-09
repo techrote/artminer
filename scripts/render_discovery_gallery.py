@@ -148,6 +148,15 @@ class Gallery:
             self.sources[relative] = {"recipe_path": relative, "sha256": sha256(raw),
                                       "recipe_fingerprint": fingerprint, "width": dimensions[0], "height": dimensions[1]}
         result = self.sources[relative]
+        historical = item.get("historical")
+        if historical is not None:
+            if not isinstance(historical, dict):
+                raise ValueError(f"{relative}: historical provenance must be an object")
+            if "recipe_fingerprint" in historical:
+                expected = required_text(historical, "recipe_fingerprint")
+                if result["recipe_fingerprint"] != expected:
+                    raise ValueError(f"{relative}: historical recipe fingerprint {expected} differs from "
+                                     f"validated source {result['recipe_fingerprint']}")
         if [width, height] != [result["width"], result["height"]]:
             raise ValueError(f"{relative}: requested {width}x{height}, but source stores "
                              f"{result['width']}x{result['height']}; supply an explicit resolution variant .amr")

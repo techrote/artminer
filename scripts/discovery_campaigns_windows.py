@@ -273,23 +273,47 @@ def summary_complete(result, count):
     return f"committed {count}/{count}" in lines and "complete 1" in lines
 
 
-def replay_counts(result, count):
-    rows, verified, unrendered = [], 0, 0
-    for event in result.get("events", []):
-        text = event["text"]
-        if text.startswith("replayed "):
-            fields = text.split()
-            if len(fields) != 4 or fields[3] not in ("sampled-pixels-verified", "no-recorded-render"):
-                return None
-            try:
-                rows.append(int(fields[1]))
-            except ValueError:
-                return None
-            verified += fields[3] == "sampled-pixels-verified"
-            unrendered += fields[3] == "no-recorded-render"
-    if rows != list(range(count)):
+def replay_counts(result, receipts):
+    indices, verified, unrendered, rejected, replayed = [], 0, 0, 0, 0
+    try:
+        if [int(row["index"]) for row in receipts] != list(range(len(receipts))):
+            return None
+        for event in result.get("events", []):
+            text = event["text"]
+            if text.startswith("replayed "):
+                parts = text.split()
+                if len(parts) != 4 or parts[3] not in ("sampled-pixels-verified", "no-recorded-render"):
+                    return None
+                index = int(parts[1])
+                if not 0 <= index < len(receipts):
+                    return None
+                row = receipts[index]
+                sampled = parts[3] == "sampled-pixels-verified"
+                if parts[2] != row["recipe"] or sampled != bool(row["pixels"]):
+                    return None
+                indices.append(index)
+                verified += sampled
+                unrendered += not sampled
+                replayed += 1
+            elif text.startswith("rejected "):
+                parts = text.split(" ", 2)
+                if len(parts) != 3:
+                    return None
+                index = int(parts[1])
+                if not 0 <= index < len(receipts):
+                    return None
+                row = receipts[index]
+                if row["pixels"] or not row["disposition"].startswith("mutation-rejected:") or parts[2] != row["disposition"]:
+                    return None
+                indices.append(index)
+                unrendered += 1
+                rejected += 1
+    except (ValueError, KeyError, TypeError):
         return None
-    return {"verified_sampled_candidates": verified, "unrendered_candidate_receipts": unrendered}
+    if indices != list(range(len(receipts))):
+        return None
+    return {"verified_sampled_candidates": verified, "unrendered_candidate_receipts": unrendered,
+            "mutation_rejection_receipts": rejected, "replayed_recipe_receipts": replayed}
 
 
 def publish_record(output, records, record):
@@ -452,7 +476,7 @@ def main(argv=None):
                     # Always rerun a separate native process, including on --resume.
                     record["replay"] = measured([str(exe), "discovery", "replay", str(campaign), "all", "--pixels"],
                                                directory, "replay", counters, args.timeout)
-                    counts = replay_counts(record["replay"], plan["candidate_count"])
+                    counts = replay_counts(record["replay"], receipt_rows)
                     require(stage_ok(record["replay"]) and counts is not None,
                             "Independent native lineage/pixel/descriptor replay failed or omitted candidates.")
                     require(counts["verified_sampled_candidates"] == recorded_sampled_candidates,
@@ -472,7 +496,9 @@ def main(argv=None):
     require(not failures, "Native campaigns incomplete; preserved evidence identifies: " + ", ".join(failures))
     print("WINDOWS_CAMPAIGNS_COMPLETE " + json.dumps({
         "runs": len(records), "candidate_receipts": len(records) * plan["candidate_count"],
-        "native_lineage_replayed": len(records) * plan["candidate_count"],
+        "candidate_receipts_checked": len(records) * plan["candidate_count"],
+        "replayed_recipe_receipts": sum(item["replayed_recipe_receipts"] for item in records),
+        "mutation_rejection_receipts": sum(item["mutation_rejection_receipts"] for item in records),
         "verified_sampled_candidates": sum(item["verified_sampled_candidates"] for item in records),
         "unrendered_candidate_receipts": sum(item["unrendered_candidate_receipts"] for item in records),
         "native_recorded_pixel_replay_complete": True, "algorithm_source": plan["algorithm_source"],

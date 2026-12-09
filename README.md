@@ -149,3 +149,10 @@ The optional ARTMINER_CORE_RESEARCH CMake switch builds the same canonical C++
 libraries for developer experiments without the Windows GUI. It adds no product
 runtime dependency or non-Windows application support claim. Python evidence
 scripts only assemble and measure actual C++ outputs during CI/research.
+
+The [measured results and artistic findings](docs/artistic-discovery-001/RESULTS.md),
+[qualification boundaries](docs/artistic-discovery-001/QUALIFICATION.md) and
+[curated gallery plan](docs/artistic-discovery-001/curated/gallery-plan.json)
+record the reproducible campaigns and selections. Gallery recipes and explicit
+larger editions are in examples/discovery/gallery. The native package preserves
+all existing material, ANSI, export and ordinary recipe workflows.

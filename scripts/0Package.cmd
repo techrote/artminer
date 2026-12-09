@@ -44,8 +44,11 @@ mkdir "%SMOKE%" || exit /b 5
 "%STAGE%\ArtMiner.exe" discovery create "%STAGE%\recipes\examples\discovery\architectural-recursion.amr" "%SMOKE%\smoke.amd" 8 37 48 || exit /b 5
 "%STAGE%\ArtMiner.exe" discovery run "%SMOKE%\smoke.amd" 2 || exit /b 5
 "%STAGE%\ArtMiner.exe" discovery replay "%SMOKE%\smoke.amd" all --pixels || exit /b 5
-"%STAGE%\ArtMiner.exe" discovery save "%SMOKE%\smoke.amd" 0 "%SMOKE%\selected" || exit /b 5
+"%STAGE%\ArtMiner.exe" discovery save "%SMOKE%\smoke.amd" 7 "%SMOKE%\selected" || exit /b 5
 "%STAGE%\ArtMiner.exe" recipe validate "%SMOKE%\selected\specimen.amr" || exit /b 5
+if not exist "%SMOKE%\selected\selected.aml" exit /b 5
+if not exist "%SMOKE%\selected\REPRODUCE.txt" exit /b 5
+"%STAGE%\ArtMiner.exe" export still "%SMOKE%\selected\sampled.amr" "%SMOKE%\sampled-export" png || exit /b 5
 rmdir /s /q "%SMOKE%"
 powershell -NoLogo -NoProfile -NonInteractive -Command ^
   "$ErrorActionPreference='Stop'; Compress-Archive -Path '%STAGE%' -DestinationPath '%ZIP%' -CompressionLevel Optimal"

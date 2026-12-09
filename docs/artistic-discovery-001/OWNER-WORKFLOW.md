@@ -30,7 +30,7 @@ Existing material, glyph/ANSI, export and lineage workflows remain available.
 Search runs in a worker. Cancel commits the current deterministic generation
 before stopping. Resume uses the saved manifest and verified checkpoint.
 The source compatibility identity rejects a checkpoint from different
-algorithm code; ordinary .amr recipes remain independent of archive files.
+algorithm code or declared arithmetic policy; ordinary .amr recipes remain independent of archive files. Historical experimental FMA-host checkpoints are deliberately refused by this evaluator rather than silently reinterpreted.
 
 ## Reproduce and export
 
@@ -44,7 +44,7 @@ or a fixed-tick sequence. GPU preview is noncanonical. For direct verification:
 The save command creates a new directory containing an independently editable
 specimen.amr, campaign manifest, candidate receipts and ancestor recipes.
 It refuses existing destinations. Opening specimen.amr does not need a
-checkpoint or thumbnail cache.
+checkpoint or thumbnail cache. The bundle also contains sampled.amr at the original campaign dimensions, exact operation records and REPRODUCE.txt with the declared observation ticks. Opening specimen.amr retains its full output settings and stored tick; it does not silently turn a temporal search observation into a recipe edit.
 
 New systems have explicit work and memory ceilings. A rejected high-resolution
 or long-tick export reports the bound; reduce dimensions, iterations, lattice
@@ -57,3 +57,28 @@ resume, favourite/save and export fit your working practice. Assess individual
 works for interest and redundancy separately from archive coverage. Physical
 GPU responsiveness and owner artistic acceptance are open evaluation gates.
 SOURCE.txt and --version identify the packaged build and algorithm sources.
+
+## Selected works and editions
+
+The retained gallery recipes are in recipes/examples/discovery/gallery.
+The polished subfolder contains explicit 1024x1024 editions; they are separate
+editable recipes whose dimensional change is recorded. They are not counted as
+additional selected works. The sequences subfolder contains the three temporal
+systems; the supplied frame manifest records the explicit ticks used for each.
+
+Try Filament Delta for connected growth transported into ribbed fins, Orbital
+Ecology for recursive lobes, Littoral Membranes for coupled-field morphology,
+and Stream Relief for a material-derived directional surface. The gallery plan
+records why each candidate was retained, its origin and ordered development
+parents. Rejected studies remain in the experimental evidence.
+
+A useful first local branch starts from The Golden Loom or Carved Vortex.
+Lock recurrence:fold and recurrence:trap, and lock the recurrence node's
+structure. Allow parameter and crossover changes first. Adding only the
+core.discovery. prefix can leave no legal topology edits; read the rejection
+receipts before increasing the budget. A structural node lock protects local
+edges and identity, not its dominance over the final output. Lock a downstream
+colour connection as well when bypassing that influence would defeat the intent.
+
+All rendering and search operate offline. Python and Pillow are developer
+evidence helpers, not requirements for the portable application.

@@ -1,0 +1,162 @@
+{
+  "renderer_source": "27faf442ddb81ef51cceae6f77c2a4792235e76d",
+  "algorithm_source": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "platform": "Research-host execution of source-matched C++ libraries; native Windows replay is a final CI gate.",
+  "campaigns": {
+    "topology-probe-24": {
+      "metrics": {
+        "committed": 24,
+        "budget": 24,
+        "complete": 1,
+        "founder_controls": 1,
+        "frame_attempts": 24,
+        "rendered_candidates": 24,
+        "complete_sample_frames": 24,
+        "attempts_on_unsuccessful_candidates": 0,
+        "render_rejected_candidates": 0,
+        "mutation_rejected_candidates": 0,
+        "unique_pixels": 21,
+        "exact_pixel_repeats": 3,
+        "unique_mutation_pixels": 21,
+        "near_duplicates": 6,
+        "initial_admissions": 12,
+        "rejected": 12,
+        "occupied_bins": 5,
+        "visited_bins": 5,
+        "total_bins": 64,
+        "mean_pairwise_descriptor_distance": 0.17532358650177912,
+        "median_nearest_descriptor_distance": 0.026060055089776317,
+        "occupied_coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "bin_candidate_counts": {
+          "0,0": 1,
+          "1,0": 20,
+          "2,0": 1,
+          "3,0": 1,
+          "7,7": 1
+        },
+        "disposition_counts": {
+          "archive-add": 7,
+          "archive-replace": 5,
+          "near-duplicate": 6,
+          "pareto-dominated": 6
+        },
+        "near_duplicate_rate": 0.25,
+        "coverage": 0.078125,
+        "novel_mutation_pixels": 20,
+        "observed_mutation_radius_min": 0.25,
+        "observed_mutation_radius_max": 0.25,
+        "rendered_topology_edits": 23,
+        "topology_edits_with_changed_sample_pixels": 21,
+        "candidates_with_nonzero_motion": 0,
+        "maximum_motion": 0,
+        "maximum_flicker": 0,
+        "contact_observation": "stored recipe observation",
+        "timing_note": "run.timing.json measures generation only; replay and presentation invocations are separate."
+      },
+      "checkpoint_sha256": "b3c15c7e8a3e8e6bf5efede2ce9a5af84cce8cbae440fed121311f3c3482848a"
+    },
+    "temporal-probe-48": {
+      "metrics": {
+        "committed": 48,
+        "budget": 48,
+        "complete": 1,
+        "founder_controls": 1,
+        "frame_attempts": 192,
+        "rendered_candidates": 48,
+        "complete_sample_frames": 192,
+        "attempts_on_unsuccessful_candidates": 0,
+        "render_rejected_candidates": 0,
+        "mutation_rejected_candidates": 0,
+        "unique_pixels": 48,
+        "exact_pixel_repeats": 0,
+        "unique_mutation_pixels": 47,
+        "near_duplicates": 6,
+        "initial_admissions": 22,
+        "rejected": 26,
+        "occupied_bins": 6,
+        "visited_bins": 6,
+        "total_bins": 64,
+        "mean_pairwise_descriptor_distance": 0.1453285258282907,
+        "median_nearest_descriptor_distance": 0.018287310483824176,
+        "occupied_coordinates": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "bin_candidate_counts": {
+          "0,1": 5,
+          "0,2": 5,
+          "0,3": 20,
+          "1,1": 2,
+          "1,2": 2,
+          "1,3": 6
+        },
+        "disposition_counts": {
+          "archive-add": 11,
+          "archive-replace": 11,
+          "archive-spread": 5,
+          "constraint: flicker": 8,
+          "near-duplicate": 6,
+          "pareto-dominated": 7
+        },
+        "near_duplicate_rate": 0.125,
+        "coverage": 0.09375,
+        "novel_mutation_pixels": 47,
+        "observed_mutation_radius_min": 0.098,
+        "observed_mutation_radius_max": 0.14,
+        "rendered_topology_edits": 0,
+        "topology_edits_with_changed_sample_pixels": 0,
+        "candidates_with_nonzero_motion": 48,
+        "maximum_motion": 0.28363233,
+        "maximum_flicker": 0.266606811,
+        "contact_observation": "first explicit sampled frame only: tick 0",
+        "timing_note": "run.timing.json measures generation only; replay and presentation invocations are separate."
+      },
+      "checkpoint_sha256": "85028800de35566fdd9b3df2e78d8cbc7f753c468fa271232971e31d9b6628a4"
+    }
+  },
+  "visual_review": "11 temporal elite strips inspected at all4 sampled ticks. Mostly similar source-conditioned cells with brightness/activation changes; no extra gallery/sequence admission.",
+  "owner_artistic_admission": false
+}

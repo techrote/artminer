@@ -528,8 +528,13 @@ size, mutation families/locks/radius, render and tick sampling, fixed descriptor
 normalization, bin axes, constraints and bounded multiobjective competition.
 Parent frontiers are frozen for each generation independently of worker count.
 Checkpoints bind source/catalog/manifest identities and ordered receipts. The
-algorithm source identity hashes normalized core/node/Quarry source contents;
-evidence-only or GUI changes do not falsely invalidate identical algorithms.
+algorithm source identity binds normalized core/node/Quarry source contents and
+the declared separate-multiply-add arithmetic policy. Windows retains /fp:precise;
+non-MSVC research builds disable implicit contraction. Historical experimental
+FMA-host checkpoints retain their distinct identity and are rejected. Exact
+cross-platform replay is separately qualified; source binding is not a universal
+math-library equivalence claim. Evidence-only or GUI changes do not falsely
+invalidate identical algorithms.
 Near-duplicate detection is separate from numeric archive admission and human
 artistic selection. Ordinary .amr recipes remain independent of archive state.
 

@@ -1,0 +1,61 @@
+{
+  "windows_artifact": 16234294499,
+  "research_artifact": 16235970438,
+  "all_files_identical": true,
+  "files": [
+    {
+      "path": "case.txt",
+      "identical": true,
+      "sha256": "9652b236fb25a3a4e40984f07607017e5f49f09d934683cf1113c7db20c712d5"
+    },
+    {
+      "path": "native-22.aml",
+      "identical": true,
+      "sha256": "b749a3c35f713e25e3a87669a3224c15135ca2f5d5039bbaace97729783aa020"
+    },
+    {
+      "path": "native-22.amr",
+      "identical": true,
+      "sha256": "5687285c907d766993216abea618533461404b1578a02fdd41727f0ef2c0db40"
+    },
+    {
+      "path": "native-22.json",
+      "identical": true,
+      "sha256": "0540d2e498809e62b7e5f23db735867adffb613b8a94b2a0391e6a272da1bca9"
+    },
+    {
+      "path": "parent.amr",
+      "identical": true,
+      "sha256": "da2f9ed0f52d32acc9dbdaf9c6035e1e6890e02ceae8f9385dd9ad07424988d4"
+    }
+  ],
+  "schema": "artminer.strict-profile-native-arithmetic-proof.v1",
+  "source_commit": "27faf442ddb81ef51cceae6f77c2a4792235e76d",
+  "ci_run_id": 48198982624,
+  "algorithm_source": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "floating_contract": "separate-multiply-add-v1",
+  "code_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "native_observation": {
+    "schema": "artminer.parameter-mutation-native-observation.v1",
+    "source_identity": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+    "index": 22,
+    "parent_fingerprint": "9bd3a72c22adcd0da1921106a0b169d8",
+    "operator_version": 1,
+    "operation_seed": "17452683708703465810",
+    "strength": 0.18,
+    "node": "source",
+    "parameter": "offset_x",
+    "expected_value": 101051.739491523,
+    "observed_value": 101051.739491523,
+    "native_child_fingerprint": "176a28dc6e3e2307a922af758a1dd186",
+    "matches_expected": true
+  },
+  "identical_observed_files": {
+    "native-22.amr": "amr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.96001668799999995\nparam \"palette\" \"a1\" f64 1\nparam \"palette\" \"b0\" f64 0.075120350000000002\nparam \"palette\" \"b1\" f64 0.78608166599999996\nparam \"palette\" \"g0\" f64 0\nparam \"palette\" \"g1\" f64 0.88873736299999995\nparam \"palette\" \"r0\" f64 0.056880741999999998\nparam \"palette\" \"r1\" f64 0.87816034499999995\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"iterations\" i64 7\nparam \"recurrence\" \"offset_x\" f64 0.65629122600000001\nparam \"recurrence\" \"offset_y\" f64 0.78635771899999996\nparam \"recurrence\" \"rotation\" f64 0.28523552600000002\nparam \"recurrence\" \"scale\" f64 1.987392745\nparam \"recurrence\" \"sharpness\" f64 24.860207155000001\nparam \"recurrence\" \"source_coupling\" f64 0\nparam \"recurrence\" \"texture\" f64 0.098503130999999994\nparam \"recurrence\" \"trap\" enum \"cross\"\nparam \"recurrence\" \"trap_radius\" f64 0.39730491800000001\nparam \"recurrence\" \"zoom\" f64 3.1095820550000002\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 4.8519951170000004\nparam \"source\" \"offset_x\" f64 101051.739491523\nparam \"source\" \"offset_y\" f64 -41787.005877121999\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"9bd3a72c22adcd0da1921106a0b169d8\"\nmeta \"artminer.mutation.seed\" \"17452683708703465810\"\nmeta \"artminer.mutation.strength\" \"0.17999999999999999\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"8\"\nmeta \"discovery.manifest\" \"bc9776e3c86cbb31\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.operation\" \"parameters\"\nmeta \"discovery.source\" \"b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87\"\nmeta \"discovery.title\" \"Nested civic voids\"\n",
+    "native-22.aml": "aml 1\nkind parameter\nchild 176a28dc6e3e2307a922af758a1dd186\nparent_a 9bd3a72c22adcd0da1921106a0b169d8\noperator 1\nseed 17452683708703465810\nstrength 0.17999999999999999\nlocks -\n",
+    "case.txt": "ARTMINER_MUTATION_SCALAR_CASE_1\nsource dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197\nindex 22\nparent \"parent.amr\"\nparent_fingerprint 9bd3a72c22adcd0da1921106a0b169d8\noperator 1\nseed 17452683708703465810\nstrength 0.17999999999999999\nparameter \"source\" \"offset_x\" 101051.739491523\n",
+    "native-22.json": "{\n  \"schema\": \"artminer.parameter-mutation-native-observation.v1\",\n  \"source_identity\": \"dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197\",\n  \"index\": 22,\n  \"parent_fingerprint\": \"9bd3a72c22adcd0da1921106a0b169d8\",\n  \"operator_version\": 1,\n  \"operation_seed\": \"17452683708703465810\",\n  \"strength\": 0.17999999999999999,\n  \"node\": \"source\",\n  \"parameter\": \"offset_x\",\n  \"expected_value\": 101051.739491523,\n  \"observed_value\": 101051.739491523,\n  \"native_child_fingerprint\": \"176a28dc6e3e2307a922af758a1dd186\",\n  \"matches_expected\": true\n}\n",
+    "parent.amr": "amr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.95426364200000002\nparam \"palette\" \"a1\" f64 1\nparam \"palette\" \"b0\" f64 0.12749572300000001\nparam \"palette\" \"b1\" f64 0.858082079\nparam \"palette\" \"g0\" f64 0\nparam \"palette\" \"g1\" f64 0.96861496800000002\nparam \"palette\" \"r0\" f64 0\nparam \"palette\" \"r1\" f64 0.84404687099999998\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"iterations\" i64 8\nparam \"recurrence\" \"offset_x\" f64 0.73643742199999995\nparam \"recurrence\" \"offset_y\" f64 0.82781276800000003\nparam \"recurrence\" \"rotation\" f64 0.23915600000000001\nparam \"recurrence\" \"scale\" f64 2.0143726599999998\nparam \"recurrence\" \"sharpness\" f64 35.085387656000002\nparam \"recurrence\" \"source_coupling\" f64 0.017833091999999998\nparam \"recurrence\" \"texture\" f64 0.011141008000000001\nparam \"recurrence\" \"trap\" enum \"cross\"\nparam \"recurrence\" \"trap_radius\" f64 0.33268825600000002\nparam \"recurrence\" \"zoom\" f64 2.719701981\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.2841690749999999\nparam \"source\" \"offset_x\" f64 -42403.939347713997\nparam \"source\" \"offset_y\" f64 -58122.647255659002\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"e4e9c2e67a1f045fcdb261d2b1f6b65a\"\nmeta \"artminer.mutation.seed\" \"12810469407110901141\"\nmeta \"artminer.mutation.strength\" \"0.17999999999999999\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"8\"\nmeta \"discovery.manifest\" \"bc9776e3c86cbb31\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.operation\" \"parameters\"\nmeta \"discovery.source\" \"b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87\"\nmeta \"discovery.title\" \"Nested civic voids\"\n"
+  },
+  "qualification": "Both unmodified strict-profile executables produced these byte-identical files. The original fixture expected only the documented separate-operation scalar value, not a newly chosen full child fingerprint. The native child identity is an observation. Operator version 1 and accepted Windows arithmetic remain unchanged."
+}
