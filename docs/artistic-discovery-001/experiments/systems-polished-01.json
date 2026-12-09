@@ -1,0 +1,90 @@
+{
+  "format": "artminer-system-studies-1",
+  "name": "systems-polished-01",
+  "dimension": 1024,
+  "canonical_observation": "stored recipe ticks",
+  "owner_artistic_admission": false,
+  "purpose": "Inspect four strongest original seed systems at1024 and a bounded version of the selected integrated-flow branch.",
+  "specimens": [
+    {
+      "id": "filament-delta",
+      "base": "filament-delta",
+      "reason": "Selected from actual636 seed contact; full-resolution inspection pending",
+      "recipe": "# Filament delta\n# A connected growing network becomes the deposited source for independent curl transport.\namr 1\nevaluator 1\nseed 1107\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"network\" \"core.discovery.colonization\" 1\nparam \"network\" \"tick\" i64 80\nparam \"network\" \"attractors\" i64 384\nparam \"network\" \"max_nodes\" i64 640\nparam \"network\" \"roots\" i64 4\nparam \"network\" \"center_x\" f64 0.5\nparam \"network\" \"center_y\" f64 0.5\nparam \"network\" \"root_radius\" f64 0.12\nparam \"network\" \"step_size\" f64 0.014\nparam \"network\" \"influence\" f64 0.55\nparam \"network\" \"kill_radius\" f64 0.024\nparam \"network\" \"source_bias\" f64 0.9\nparam \"network\" \"inertia\" f64 0.25\nparam \"network\" \"tropism\" f64 0.0\nparam \"network\" \"thickness\" f64 0.0013\nparam \"network\" \"taper\" f64 0.65\nparam \"network\" \"bed\" f64 0.0\nnode \"potential\" \"core.noise.fbm\" 1\nparam \"potential\" \"basis\" enum \"gradient\"\nparam \"potential\" \"frequency\" f64 2.0\nparam \"potential\" \"octaves\" i64 3\nparam \"potential\" \"lacunarity\" f64 2.0\nparam \"potential\" \"gain\" f64 0.5\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 20\nparam \"transport\" \"step_size\" f64 0.008\nparam \"transport\" \"curl\" f64 -0.7\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.99\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"maximum\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.03\nparam \"palette\" \"b0\" f64 0.065\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.9\nparam \"palette\" \"g1\" f64 0.91\nparam \"palette\" \"b1\" f64 0.75\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"network\" \"source\"\nedge \"network\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Filament delta\"\nmeta \"discovery.mechanism\" \"A connected growing network becomes the deposited source for independent curl transport.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "861aaeb1009d52293d3b44a0dde5e94c",
+      "expected_pixels": "b8e86cfd35e2e52f",
+      "observed_render_ms": 4153.526589,
+      "review": {
+        "decision": "select",
+        "reason": "Folded ribbed filaments remain coherent and materially distinct at1024; preserve as a polished candidate."
+      }
+    },
+    {
+      "id": "woven-currents",
+      "base": "woven-currents",
+      "reason": "Selected from actual636 seed contact; full-resolution inspection pending",
+      "recipe": "# Woven currents\n# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\namr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.12\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 36.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"frequency\" f64 4.0\nparam \"potential\" \"distance_scale\" f64 1.25\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 32\nparam \"transport\" \"step_size\" f64 0.007\nparam \"transport\" \"curl\" f64 1.1\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.985\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"maximum\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.025\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.04\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.94\nparam \"palette\" \"g1\" f64 0.5\nparam \"palette\" \"b1\" f64 0.28\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Woven currents\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "484b834fd44ecfd74a2c16ac72969b8c",
+      "expected_pixels": "9b16d349ab9318aa",
+      "observed_render_ms": 8139.034043,
+      "review": {
+        "decision": "select",
+        "reason": "Coherent amber sculptural weave with recognizable cavity hierarchy; high-frequency interior remains a limitation."
+      }
+    },
+    {
+      "id": "crystalline-recursion",
+      "base": "crystalline-recursion",
+      "reason": "Selected from actual636 seed contact; full-resolution inspection pending",
+      "recipe": "# Mineral clocks\n# Kaleidoscopic recurrence with source-coupled cross traps and non-orthogonal rotation.\namr 1\nevaluator 1\nseed 1102\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"frequency\" f64 5.0\nparam \"source\" \"distance_scale\" f64 1.25\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 12\nparam \"recurrence\" \"zoom\" f64 3.8\nparam \"recurrence\" \"scale\" f64 1.76\nparam \"recurrence\" \"rotation\" f64 0.41\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.12\nparam \"recurrence\" \"trap_radius\" f64 0.3\nparam \"recurrence\" \"sharpness\" f64 32.0\nparam \"recurrence\" \"texture\" f64 0.08\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"cross\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.035\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.08\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.98\nparam \"palette\" \"g1\" f64 0.74\nparam \"palette\" \"b1\" f64 0.32\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Mineral clocks\"\nmeta \"discovery.mechanism\" \"Kaleidoscopic recurrence with source-coupled cross traps and non-orthogonal rotation.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "619258d2a0217f2d9317a1c43a2da40e",
+      "expected_pixels": "cd678c7500065fa5",
+      "observed_render_ms": 3443.236091,
+      "review": {
+        "decision": "reserve",
+        "reason": "Strong macro-cross structure and halo, but interior stippling reduces hierarchy; refine before final admission."
+      }
+    },
+    {
+      "id": "orbital-ecology",
+      "base": "orbital-ecology",
+      "reason": "Selected from actual636 seed contact; full-resolution inspection pending",
+      "recipe": "# Orbital ecology\n# Ring-trap hierarchy steered by a low-frequency multiscale field.\namr 1\nevaluator 1\nseed 1103\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.fbm\" 1\nparam \"source\" \"basis\" enum \"gradient\"\nparam \"source\" \"frequency\" f64 2.0\nparam \"source\" \"octaves\" i64 5\nparam \"source\" \"lacunarity\" f64 2.0\nparam \"source\" \"gain\" f64 0.5\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 10\nparam \"recurrence\" \"zoom\" f64 3.3\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.31\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.5\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 28.0\nparam \"recurrence\" \"texture\" f64 0.12\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"trap\" enum \"ring\"\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Orbital ecology\"\nmeta \"discovery.mechanism\" \"Ring-trap hierarchy steered by a low-frequency multiscale field.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "9bce873b0bf56154402ccd5556cfdc41",
+      "expected_pixels": "4746522fe75d68cd",
+      "observed_render_ms": 1466.944355,
+      "review": {
+        "decision": "select",
+        "reason": "Nested lobes and lens-like structures resolve clearly at1024; strongest original recurrence candidate."
+      }
+    },
+    {
+      "id": "flow-integrated-bounded",
+      "base": "flow-integrated from systems-study-01",
+      "changes": {
+        "transport": {
+          "steps": 42,
+          "step_size": 0.010285714285714283,
+          "decay": 0.9942877580242802
+        }
+      },
+      "reason": "Keep total nominal trace distance and final weight while respecting1024 per-operator work budget; this is a newly rendered recipe, not an identity claim.",
+      "recipe": "# Study flow-integrated: Continuous integrated woven flow\n# Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\namr 1\nevaluator 1\nseed 1106\nrender 512 512 \"reference\"\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 4.0\nparam \"source\" \"offset_x\" f64 0.0\nparam \"source\" \"offset_y\" f64 0.0\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"iterations\" i64 9\nparam \"recurrence\" \"zoom\" f64 3.6\nparam \"recurrence\" \"scale\" f64 1.8\nparam \"recurrence\" \"rotation\" f64 0.12\nparam \"recurrence\" \"offset_x\" f64 0.85\nparam \"recurrence\" \"offset_y\" f64 0.55\nparam \"recurrence\" \"source_coupling\" f64 0.28\nparam \"recurrence\" \"trap_radius\" f64 0.42\nparam \"recurrence\" \"sharpness\" f64 36.0\nparam \"recurrence\" \"texture\" f64 0.0\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"trap\" enum \"box\"\nnode \"potential\" \"core.noise.worley\" 1\nparam \"potential\" \"frequency\" f64 4.0\nparam \"potential\" \"distance_scale\" f64 1.25\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 42\nparam \"transport\" \"step_size\" f64 0.010285714285714283\nparam \"transport\" \"curl\" f64 1.1\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.9942877580242802\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.025\nparam \"palette\" \"g0\" f64 0.012\nparam \"palette\" \"b0\" f64 0.04\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.94\nparam \"palette\" \"g1\" f64 0.5\nparam \"palette\" \"b1\" f64 0.28\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"source\" \"value\" \"recurrence\" \"source\"\nedge \"recurrence\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"Woven currents\"\nmeta \"discovery.mechanism\" \"Recursive architectural seed transported along an independent cellular potential with midpoint trajectories and maximum deposition.\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "3f08b5dd526183b71b2d56a2b1293cae",
+      "expected_pixels": "e9b9d51b151a8dc7",
+      "observed_render_ms": 12089.622673,
+      "review": {
+        "decision": "develop",
+        "reason": "Clear cavities and broad lamellar surfaces, but midtones remain too dark for final selection."
+      }
+    }
+  ],
+  "evidence": {
+    "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+    "executable_sha256": "304f1adce0e6994beeeeffcd8f6ded7ba049b9c4c89dab98807ac307453fd541",
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "render_count": 5,
+    "unique_canonical_pixel_identities": 5,
+    "timing_context": "Shared host CPU running hosted Release artifact; timings are not isolated and are not physical GPU/native UI measurements. Every1024 image inspected directly."
+  }
+}

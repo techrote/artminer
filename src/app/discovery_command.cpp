@@ -181,8 +181,41 @@ void save_specimen(const quarry::DiscoveryManifest& manifest, const quarry::Disc
     auto staged = destination; staged += ".staging";
     if (!std::filesystem::create_directory(staged)) { throw std::runtime_error("specimen staging path already exists"); }
     try {
-        const auto selected = checked(quarry::replay_discovery_candidate(manifest, snapshot, index));
+        auto selected = checked(quarry::replay_discovery_candidate(manifest, snapshot, index));
+        const auto& sampling = manifest.config;
+        const bool stored = sampling.animation.frame_count == 1U && sampling.animation.first_tick == 0U;
+        const auto metadata = [&](const std::string& key, const std::string& value) {
+            selected.metadata.erase(std::remove_if(selected.metadata.begin(), selected.metadata.end(),
+                [&](const auto& entry) { return entry.key == key; }), selected.metadata.end());
+            selected.metadata.push_back({key, value});
+        };
+        metadata("discovery.sample_mode", stored ? "stored" : "explicit-ticks");
+        metadata("discovery.sample_first_tick", std::to_string(sampling.animation.first_tick));
+        metadata("discovery.sample_frame_count", std::to_string(sampling.animation.frame_count));
+        metadata("discovery.sample_tick_stride", std::to_string(sampling.animation.tick_stride));
+        metadata("discovery.sample_width", std::to_string(sampling.render_width));
+        metadata("discovery.sample_height", std::to_string(sampling.render_height));
+        metadata("discovery.sample_pixel_fingerprint", snapshot.candidates[index].pixel_fingerprint);
+        if (core::semantic_fingerprint(selected) != snapshot.candidates[index].recipe_fingerprint) {
+            throw std::runtime_error("sampling annotation changed the canonical recipe identity");
+        }
         write_text(staged / "specimen.amr", core::serialize_recipe_canonical(selected));
+        auto sampled = selected;
+        sampled.render.width = sampling.render_width; sampled.render.height = sampling.render_height;
+        write_text(staged / "sampled.amr", core::serialize_recipe_canonical(sampled));
+        std::string reproduction = "Recorded sampled observation (sampled.amr uses the campaign dimensions):\n";
+        if (stored) { reproduction += "ArtMiner.exe render sampled.amr sampled.png\n"; }
+        else {
+            for (core::u32 i = 0U; i < sampling.animation.frame_count; ++i) {
+                const auto tick = sampling.animation.first_tick + static_cast<core::u64>(i) * sampling.animation.tick_stride;
+                reproduction += "ArtMiner.exe render-tick sampled.amr " + std::to_string(tick)
+                    + " frame-" + std::to_string(tick) + ".png\n";
+            }
+        }
+        write_text(staged / "REPRODUCE.txt", reproduction
+            + "\nThe ordered sampled RGBA8 frames have identity " + snapshot.candidates[index].pixel_fingerprint
+            + ". specimen.amr preserves the original full output settings and stored observation.\n"
+              "Explicit sampled ticks do not silently alter that recipe's temporal parameters.\n");
         write_text(staged / "campaign.amd", quarry::serialize_discovery_manifest(manifest));
         std::filesystem::create_directory(staged / "ancestry");
         std::set<core::u32> ancestors; std::vector<core::u32> queue{index};
@@ -303,12 +336,13 @@ int run_discovery_command(const std::span<const std::string> args) {
             if (end > snapshot.candidates.size()) { throw std::runtime_error("replay index outside committed prefix"); }
             for (std::size_t i = start; i < end; ++i) {
                 const auto& candidate = snapshot.candidates[i];
-                if (all && candidate.recipe_fingerprint.empty()) {
+                if (all && (candidate.recipe_fingerprint.empty()
+                    || (candidate.operation != "founder" && candidate.lineage_record.empty()))) {
                     std::cout << "rejected " << i << ' ' << candidate.disposition << '\n'; continue;
                 }
                 const auto recipe = checked(quarry::replay_discovery_candidate(manifest, snapshot, static_cast<core::u32>(i)));
                 if (pixels) { verify_pixels(manifest, candidate, recipe); }
-                std::cout << "replayed " << i << ' ' << core::semantic_fingerprint(recipe) << (pixels ? " sampled-pixels-verified" : "") << '\n';
+                std::cout << "replayed " << i << ' ' << core::semantic_fingerprint(recipe) << (pixels ? (candidate.rendered ? " sampled-pixels-verified" : " no-recorded-render") : "") << '\n';
             }
             return 0;
         }

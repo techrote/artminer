@@ -374,7 +374,8 @@ if(WIN32)
     target_link_libraries(ArtMinerDiscoveryStudioNativeTests PRIVATE
         artminer_core artminer_nodes artminer_quarry artminer_platform_windows artminer_export_windows
         user32 gdi32 comdlg32 comctl32)
-    target_compile_definitions(ArtMinerDiscoveryStudioNativeTests PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_compile_definitions(ArtMinerDiscoveryStudioNativeTests PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX
+        ARTMINER_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     artminer_apply_warnings(ArtMinerDiscoveryStudioNativeTests)
     add_test(NAME artminer.discovery-studio-native COMMAND ArtMinerDiscoveryStudioNativeTests)
     set_tests_properties(artminer.discovery-studio-native PROPERTIES TIMEOUT 180)

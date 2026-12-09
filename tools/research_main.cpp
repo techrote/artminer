@@ -54,7 +54,14 @@ void write_image(const std::filesystem::path& path, const nodes::Image& image) {
     } else {
         file << "P6\n" << image.width << ' ' << image.height << "\n255\n";
         for (std::size_t i = 0U; i < image.rgba.size(); i += 4U) {
-            file.write(reinterpret_cast<const char*>(image.rgba.data() + i), 3);
+            // PPM is a black-background display derivative. Raw RGBA retains
+            // every canonical byte, including straight alpha and hidden colour.
+            const core::u32 alpha = image.rgba[i + 3U];
+            const unsigned char rgb[3] = {
+                static_cast<unsigned char>((static_cast<core::u32>(image.rgba[i]) * alpha + 127U) / 255U),
+                static_cast<unsigned char>((static_cast<core::u32>(image.rgba[i + 1U]) * alpha + 127U) / 255U),
+                static_cast<unsigned char>((static_cast<core::u32>(image.rgba[i + 2U]) * alpha + 127U) / 255U)};
+            file.write(reinterpret_cast<const char*>(rgb), 3);
         }
     }
     if (!file) { throw std::runtime_error("cannot finish research image"); }

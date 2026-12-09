@@ -25,6 +25,7 @@
 #include "core/specimen_browser.hpp"
 #include "core/version.hpp"
 #include "app/discovery_window.hpp"
+#include "app/discovery_preview.hpp"
 #include "app/preview_recipe.hpp"
 #include "gpu/d3d11_preview.hpp"
 #include "nodes/static_evaluator.hpp"
@@ -164,13 +165,7 @@ private:
             } else {
                 completed->visual.width = image.width;
                 completed->visual.height = image.height;
-                completed->visual.bgra.resize(image.rgba.size());
-                for (std::size_t offset = 0U; offset + 3U < image.rgba.size(); offset += 4U) {
-                    completed->visual.bgra[offset + 0U] = image.rgba[offset + 2U];
-                    completed->visual.bgra[offset + 1U] = image.rgba[offset + 1U];
-                    completed->visual.bgra[offset + 2U] = image.rgba[offset + 0U];
-                    completed->visual.bgra[offset + 3U] = image.rgba[offset + 3U];
-                }
+                completed->visual.bgra = composite_preview_bgra(image);
                 completed->visual.ready = true;
             }
 
@@ -385,7 +380,7 @@ void update_status(AppState& state) {
     if (state.status_window == nullptr) {
         return;
     }
-    std::wstring text = state.status_base;
+    std::wstring text = L"Display on black | " + state.status_base;
     if (state.preview.initialized()) {
         const auto diagnostics = state.preview.diagnostics();
         text += L" | device ";
@@ -573,7 +568,16 @@ void open_discovery(AppState& state) {
                     state.favourites.emplace(favourite.fingerprint, std::move(favourite));
                 }
             }
-            adopt_recipe(state, std::move(recipe), L"Promoted from Discovery Studio");
+            std::wstring reason = L"Promoted from Discovery Studio";
+            std::string sample_mode, first_tick;
+            for (const auto& entry : recipe.metadata) {
+                if (entry.key == "discovery.sample_mode") sample_mode = entry.value;
+                if (entry.key == "discovery.sample_first_tick") first_tick = entry.value;
+            }
+            if (sample_mode == "explicit-ticks") {
+                reason += L" | showing stored recipe observation; selected sample starts at tick " + widen_utf8(first_tick);
+            }
+            adopt_recipe(state, std::move(recipe), reason);
         });
     if (state.discovery_window == nullptr) {
         state.status_base = L"Discovery Studio could not create its native window.";

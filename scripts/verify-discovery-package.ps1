@@ -6,7 +6,8 @@ $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path ".").Path
 $zip = (Resolve-Path $Archive).Path
 $expected = (& git rev-parse HEAD).Trim()
-$base = Join-Path $env:RUNNER_TEMP ("ArtMiner-extract-發現-Δ-" + [Guid]::NewGuid().ToString("N"))
+$unicodeTag = ([string][char]0x767C) + ([string][char]0x73FE) + "-" + ([string][char]0x0394)
+$base = Join-Path $env:RUNNER_TEMP ("ArtMiner-extract-" + $unicodeTag + "-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $base | Out-Null
 Expand-Archive -LiteralPath $zip -DestinationPath $base
 $package = Join-Path $base "ArtMiner-Discovery-001-win-x64"

@@ -44,6 +44,9 @@ struct DiscoveryPreviewStats final {
     core::u64 stale_discarded{0U};
 };
 
+// Opaque black display copy only; source RGBA bytes and canonical hashes remain unchanged.
+[[nodiscard]] std::vector<core::u8> composite_preview_bgra(const nodes::Image& image);
+
 // Presentation only: immutable recipes go through the canonical evaluator.
 // Navigation replaces pending work, and old-page completions are discarded.
 // Cache state is disposable and bounded by bytes and entry count.

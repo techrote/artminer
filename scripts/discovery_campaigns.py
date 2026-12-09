@@ -42,9 +42,10 @@ def presentation(exe,campaign,directory,selection):
     if items:
         data=contact_sheet(items,directory/('contact-'+selection+'.png'),columns=8)
         write_json(directory/('contact-'+selection+'.json'),items)
-        print('ARTMINER_IMAGE_BEGIN '+directory.name,flush=True)
-        print('ARTMINER_IMAGE_DATA '+base64.b64encode(data).decode('ascii'),flush=True)
-        print('ARTMINER_IMAGE_END '+directory.name,flush=True)
+        if directory.name.endswith('-20261208-archive'):
+            print('ARTMINER_IMAGE_BEGIN '+directory.name,flush=True)
+            print('ARTMINER_IMAGE_DATA '+base64.b64encode(data).decode('ascii'),flush=True)
+            print('ARTMINER_IMAGE_END '+directory.name,flush=True)
         print('CAMPAIGN_CONTACT_ORDER '+directory.name+' '+json.dumps([i['candidate_index'] for i in items]),flush=True)
     return result
 

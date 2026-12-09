@@ -40,6 +40,29 @@ jobs:
         if: always() && steps.researchbuild.outcome == 'success'
         id: campaigns
         run: python3 scripts/discovery_campaigns.py --exe build-research/ArtMinerResearch --output build-research/campaigns --presentation all
+      - name: Develop constrained alternatives and verify actual crash recovery
+        if: always() && steps.campaigns.outcome == 'success'
+        run: python3 scripts/discovery_followup.py --exe build-research/ArtMinerResearch --campaigns build-research/campaigns --output build-research/constrained-followup
+      - name: Independently audit every matched receipt
+        if: always() && steps.campaigns.outcome == 'success'
+        run: python3 scripts/review_discovery_campaigns.py build-research/campaigns build-research/independent-review
+      - name: Replay and inspect focused system development studies
+        if: always() && steps.researchbuild.outcome == 'success'
+        run: |
+          for study in systems-study-01 systems-study-02 systems-study-03 systems-polished-01 systems-temporal-01; do
+            python3 scripts/discovery_system_studies.py --exe build-research/ArtMinerResearch --manifest docs/artistic-discovery-001/experiments/$study.json --output build-research/$study --verify
+          done
+      - name: Publish focused system development evidence
+        if: always() && steps.researchbuild.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtMiner-discovery-system-development
+          path: |
+            build-research/systems-*
+            build-research/independent-review
+            build-research/constrained-followup
+          if-no-files-found: error
+          retention-days: 30
       - name: Measure descriptor extraction separately from rendering
         if: always() && steps.researchbuild.outcome == 'success'
         run: |
@@ -92,7 +115,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ArtMiner-discovery-native-studio
-          path: build/discovery-studio-native.bmp
+          path: build/discovery-studio-*.bmp
           if-no-files-found: warn
           retention-days: 7
       - name: Representative release benchmark
@@ -148,3 +171,33 @@ jobs:
       - name: Test Debug
         run: ctest --test-dir build -C Debug --output-on-failure
 
+
+  windows-independent-campaign-replay:
+    needs: [canonical-core-research, windows-build-test]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download exact-source portable evaluator
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-Discovery-001-win-x64
+          path: verification-portable
+      - name: Download canonical research campaign checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          name: ArtMiner-discovery-matched-campaigns
+          path: verification-campaigns
+      - name: Replay every research candidate with the Windows CPU evaluator
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -LiteralPath verification-portable/ArtMiner-Discovery-001-win-x64.zip -DestinationPath verification-portable/extracted
+          $exe = (Resolve-Path verification-portable/extracted/ArtMiner-Discovery-001-win-x64/ArtMiner.exe).Path
+          $manifests = @(Get-ChildItem verification-campaigns -Recurse -Filter campaign.amd)
+          if ($manifests.Count -ne 36) { throw 'Expected all36 predeclared campaign manifests' }
+          foreach ($manifest in $manifests) {
+            Write-Output ('VERIFY_CAMPAIGN ' + $manifest.Directory.Name)
+            & $exe discovery replay $manifest.FullName all --pixels
+            if ($LASTEXITCODE -ne 0) { throw ('Independent Windows replay failed: ' + $manifest.FullName) }
+          }
+          Write-Output 'Verified3456 candidate sampled pixel identities and descriptor vectors across Linux research and Windows canonical CPU evaluators.'

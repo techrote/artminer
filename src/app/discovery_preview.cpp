@@ -20,6 +20,21 @@ void size_thumbnail(core::Recipe& recipe, const core::u32 maximum) {
 }
 }  // namespace
 
+std::vector<core::u8> composite_preview_bgra(const nodes::Image& image) {
+    std::vector<core::u8> result(image.rgba.size(), 0U);
+    for (std::size_t offset = 0U; offset + 3U < image.rgba.size(); offset += 4U) {
+        const core::u32 alpha = image.rgba[offset + 3U];
+        const auto on_black = [alpha](const core::u8 channel) {
+            return static_cast<core::u8>((static_cast<core::u32>(channel) * alpha + 127U) / 255U);
+        };
+        result[offset] = on_black(image.rgba[offset + 2U]);
+        result[offset + 1U] = on_black(image.rgba[offset + 1U]);
+        result[offset + 2U] = on_black(image.rgba[offset]);
+        result[offset + 3U] = 255U;
+    }
+    return result;
+}
+
 DiscoveryPreviewPool::DiscoveryPreviewPool(const std::size_t workers,
     const std::size_t cache_bytes, const std::size_t cache_entries)
     : cache_byte_limit_((std::min)(cache_bytes, std::size_t{64U * 1024U * 1024U})),

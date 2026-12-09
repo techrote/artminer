@@ -42,6 +42,32 @@ The two Pareto objectives are exposed measurements, both maximized in this
 initial UI. They do not establish artistic worth. Human curation and numerical
 archive admission remain distinct.
 
+## Observation receipts in standalone recipes
+
+Save .amr, Favourite and Edit selected add observation metadata while preserving
+the candidate's semantic recipe fingerprint. The shared receipt keys are
+`discovery.sample_mode` (`stored` or `explicit-ticks`),
+`discovery.sample_first_tick`, `discovery.sample_frame_count`,
+`discovery.sample_tick_stride`, `discovery.sample_width`,
+`discovery.sample_height`, and `discovery.sample_pixel_fingerprint`. All values
+are strings. The specimen details show the actual manifest sampling context even
+when visible controls have been changed for a later search.
+
+A promoted recipe retains its stored observation parameters. For an explicit
+tick campaign, the ordinary browser states that it is showing the stored recipe
+observation and identifies the campaign's first sampled tick. The selected tick
+is never silently baked into graph parameters. Reproduce a selected observation
+at the recipe's full recorded output dimensions with, for example:
+
+```text
+ArtMiner.exe render-tick selected.amr 64 selected-tick64.png
+```
+
+Use the receipt's actual first tick in place of 64. Stored mode uses the ordinary
+`ArtMiner.exe render selected.amr selected.png` command. The search pixel
+fingerprint belongs to its recorded sampled dimensions and complete frame
+schedule; it is not a full-resolution single-frame fingerprint.
+
 ## Temporal sampling and presentation
 
 Tick, Frames and Stride are explicit search sampling controls. A one-frame
@@ -59,7 +85,11 @@ Archive tiles are rendered canonically at the exact sampled dimensions. The
 large selected view and parent views are canonical CPU previews at 320- and
 128-pixel maximum side lengths respectively. These display samples are not
 claimed to have the same pixel fingerprint as the search sample or full-size
-export. No GPU approximation is used as discovery evidence.
+export. Native images are explicitly displayed over black. GDI thumbnails
+composite straight RGBA into an opaque display copy, and the D3D11 window copy
+shader composites at presentation. Cached canonical RGBA bytes, fingerprints,
+offscreen evaluator results and exported alpha remain unchanged. No GPU
+approximation is used as discovery evidence.
 
 After promotion, the ordinary browser caps unsupported-GPU CPU displays at a
 384-pixel maximum side length. Its title and status explicitly identify the CPU
@@ -105,18 +135,29 @@ produce an error; the UI does not guess a replacement identity.
 The portable discovery-preview regression executable checks canonical pixel
 equality, one/four-worker equivalence, cache deletion and eviction, distinct
 still/tick cache keys, replaced-page rejection, cancellation and input limits.
+A four-pixel alpha fixture verifies transparent, half-alpha, opaque and faint
+pixels on black without modifying canonical image bytes or fingerprints.
 It also verifies that bounding a browser CPU display preserves the complete
 original serialized recipe and changes only temporary output dimensions.
 
 The Windows native studio regression executable opens the actual modeless
 window and operates its visible controls. It exercises search, Unicode workspace
 persistence, full-recipe promotion, favourites, PNG export, cancellation/resume,
+standalone observation receipts in stored and explicit-tick modes, unchanged
+semantic identity after annotation,
 campaign history and shutdown while a third campaign is active. That close test
 waits for real committed work, checks prompt message dispatch, and reopens the
 valid incomplete checkpoint after the window drains its workers. It also checks that every visible control fits a
 1024 by 768 window, matching the smaller desktop encountered on the CI runner. It attempts a PrintWindow BMP capture for visual
 review and explicitly reports when runner capture is unavailable. This is a
 native interaction test, not a physical-GPU or 60 Hz performance qualification.
+
+A second, isolated native interaction loads the actual source-matched
+woven-currents example, searches eight 64-pixel specimens with one worker,
+promotes a graph retaining the new discovery operators, persists a favourite
+and verifies its standalone observation receipt. It captures
+`discovery-studio-woven.bmp` for direct review of new-system artwork in the
+ordinary studio controls. The original radial-fixture regression remains intact.
 
 Physical desktop readability, long authoring sessions and owner artistic
 acceptance remain separate evaluation gates.

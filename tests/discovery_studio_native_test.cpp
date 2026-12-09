@@ -12,8 +12,13 @@
 #include <thread>
 #include <vector>
 #include "app/discovery_window.hpp"
+#include "core/local_text.hpp"
 #include "platform/windows/browser_store.hpp"
 #include "quarry/discovery.hpp"
+
+#ifndef ARTMINER_TEST_SOURCE_DIR
+#error ARTMINER_TEST_SOURCE_DIR must identify the checked-out source for native example qualification
+#endif
 
 namespace {
 int failures = 0;
@@ -95,6 +100,30 @@ std::vector<std::filesystem::path> manifests(const std::filesystem::path& root) 
     }
     return result;
 }
+std::string recipe_metadata_value(const artminer::core::Recipe& recipe, const std::string_view key) {
+    for (const auto& entry : recipe.metadata) if (entry.key == key) return entry.value;
+    return {};
+}
+void verify_sample_receipt(const artminer::core::Recipe& recipe, const artminer::quarry::DiscoverySnapshot& snapshot,
+    const std::string_view mode, const artminer::core::u64 first_tick, const artminer::core::u32 frame_count,
+    const artminer::core::u32 tick_stride, const artminer::core::u32 side) {
+    const auto id = recipe_metadata_value(recipe, "artminer.discovery.candidate");
+    const auto found = std::find_if(snapshot.candidates.begin(), snapshot.candidates.end(), [&](const auto& item) { return item.candidate_id == id; });
+    expect(found != snapshot.candidates.end(), "saved observation receipt identifies an actual committed specimen");
+    expect(recipe_metadata_value(recipe, "discovery.sample_mode") == mode &&
+        recipe_metadata_value(recipe, "discovery.sample_first_tick") == std::to_string(first_tick) &&
+        recipe_metadata_value(recipe, "discovery.sample_frame_count") == std::to_string(frame_count) &&
+        recipe_metadata_value(recipe, "discovery.sample_tick_stride") == std::to_string(tick_stride) &&
+        recipe_metadata_value(recipe, "discovery.sample_width") == std::to_string(side) &&
+        recipe_metadata_value(recipe, "discovery.sample_height") == std::to_string(side),
+        "standalone recipe retains exact observation mode, tick schedule and sampled dimensions");
+    if (found != snapshot.candidates.end()) {
+        expect(artminer::core::semantic_fingerprint(recipe) == found->recipe_fingerprint,
+            "sampling metadata preserves the canonical recipe identity");
+        expect(recipe_metadata_value(recipe, "discovery.sample_pixel_fingerprint") == found->pixel_fingerprint,
+            "sampling metadata records the actual campaign pixel fingerprint");
+    }
+}
 bool capture_window(const HWND window, const std::filesystem::path& path) {
     RECT bounds{}; if (!GetWindowRect(window, &bounds)) return false;
     const LONG width = bounds.right - bounds.left; const LONG height = bounds.bottom - bounds.top;
@@ -119,6 +148,60 @@ bool capture_window(const HWND window, const std::filesystem::path& path) {
     }
     if (bitmap != nullptr) DeleteObject(bitmap); if (memory != nullptr) DeleteDC(memory); if (screen != nullptr) ReleaseDC(window, screen);
     return captured;
+}
+void exercise_new_system_studio(const std::filesystem::path& root) {
+    using namespace artminer;
+    const auto source = std::filesystem::path(u8"" ARTMINER_TEST_SOURCE_DIR) / L"examples" / L"discovery" / L"woven-currents.amr";
+    const auto text = core::read_local_text_file(source);
+    expect(text.is_ok(), "source-matched woven-currents example is readable");
+    if (text.is_error()) return;
+    const auto parsed = core::parse_recipe(text.value());
+    expect(parsed.is_ok() && core::validate_recipe(parsed.value()).empty(), "actual new-system example is graph-valid");
+    if (parsed.is_error()) return;
+    const auto original = core::semantic_fingerprint(parsed.value());
+    auto workspace = platform::windows::PortableWorkspace::open(root);
+    expect(workspace.is_ok(), "new-system native workspace opens");
+    if (workspace.is_error()) return;
+    expect(workspace.value().ensure_layout().is_ok(), "new-system native workspace layout is writable");
+    std::optional<core::Recipe> adopted;
+    const HWND window = app::open_discovery_window(nullptr, workspace.value().layout(), parsed.value(), {},
+        [&](core::Recipe recipe) { adopted = std::move(recipe); });
+    expect(window != nullptr, "new-system studio opens its actual native window");
+    if (window == nullptr) return;
+    SetWindowPos(window, nullptr, 0, 0, 1024, 768, SWP_NOMOVE | SWP_NOZORDER);
+    set_edit(window, L"Budget", L"8"); set_edit(window, L"Side", L"64"); set_edit(window, L"Workers", L"1");
+    click(window, L"New search");
+    expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }),
+        "eight-specimen search of recursive-fold and curl-transport operators completes natively");
+    const auto paths = manifests(root);
+    expect(paths.size() == 1U, "new-system search records a separate manifest");
+    if (paths.size() == 1U) {
+        const auto snapshot = quarry::read_discovery_snapshot(paths.front());
+        expect(snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 8U,
+            "new-system native campaign has eight authoritative receipts");
+        click(window, L"Edit selected"); click(window, L"Favourite");
+        expect(adopted.has_value() && std::any_of(adopted->nodes.begin(), adopted->nodes.end(),
+            [](const auto& item) { return item.type_id.starts_with("core.discovery."); }),
+            "native promotion retains the new expressive operators in an editable graph");
+        if (adopted && snapshot.is_ok()) {
+            verify_sample_receipt(*adopted, snapshot.value(), "stored", 0U, 1U, 1U, 64U);
+            expect(adopted->render.width == parsed.value().render.width && adopted->render.height == parsed.value().render.height,
+                "new-system promotion preserves the recorded full output dimensions");
+        }
+        const auto favourites = platform::windows::load_favourites(workspace.value().layout().recipes);
+        expect(favourites.is_ok() && !favourites.value().empty(), "new-system favourite reopens through the ordinary store");
+        if (favourites.is_ok() && !favourites.value().empty() && snapshot.is_ok()) {
+            verify_sample_receipt(favourites.value().front().recipe, snapshot.value(), "stored", 0U, 1U, 1U, 64U);
+        }
+    }
+    expect(core::semantic_fingerprint(parsed.value()) == original, "new-system search never mutates its source example");
+    // Keep pumping while the bounded progressive selected/parent views finish.
+    // This screenshot is evidence for visual review, not a frame-rate assertion.
+    const auto paint_deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
+    (void)wait_until([&]() { return std::chrono::steady_clock::now() >= paint_deadline; }, 5);
+    std::cout << "native_woven_screenshot=" << (capture_window(window, L"discovery-studio-woven.bmp") ? "captured" : "unavailable-on-runner") << '\n';
+    SendMessageW(window, WM_CLOSE, 0U, 0);
+    expect(wait_until([&]() { return !IsWindow(window); }), "new-system window closes after bounded preview work");
 }
 }  // namespace
 
@@ -149,9 +232,23 @@ int main() {
     expect(first.is_ok() && first.value().complete && first.value().candidates.size() == 32U, "native search commits complete engine receipts");
     expect(core::semantic_fingerprint(seed_recipe) == original, "UI leaves caller recipe immutable");
     click(window, L"Edit selected"); expect(adopted.has_value() && core::validate_recipe(*adopted).empty(), "edit replays and delivers editable recipe");
+    if (adopted && first.is_ok()) verify_sample_receipt(*adopted, first.value(), "stored", 0U, 1U, 1U, 32U);
     click(window, L"Save .amr"); click(window, L"Favourite");
     const auto favourites = platform::windows::load_favourites(workspace.value().layout().recipes);
     expect(favourites.is_ok() && !favourites.value().empty(), "favourite persists through existing store");
+    if (first.is_ok() && favourites.is_ok() && !favourites.value().empty()) {
+        verify_sample_receipt(favourites.value().front().recipe, first.value(), "stored", 0U, 1U, 1U, 32U);
+    }
+    if (adopted) {
+        const auto saved_path = workspace.value().layout().recipes / L"saved" / (core::semantic_fingerprint(*adopted) + ".amr");
+        const auto saved_text = core::read_local_text_file(saved_path);
+        expect(saved_text.is_ok(), "Save .amr creates an independently readable standalone file");
+        if (saved_text.is_ok()) {
+            const auto saved_recipe = core::parse_recipe(saved_text.value());
+            expect(saved_recipe.is_ok(), "saved standalone recipe parses without archive access");
+            if (saved_recipe.is_ok() && first.is_ok()) verify_sample_receipt(saved_recipe.value(), first.value(), "stored", 0U, 1U, 1U, 32U);
+        }
+    }
     click(window, L"Export full PNG");
     expect(wait_until([&]() { return IsWindowEnabled(find(window, L"Export full PNG")) != FALSE; }), "canonical export worker completes");
     bool png_found = false;
@@ -161,6 +258,7 @@ int main() {
     (void)wait_until([&]() { return std::chrono::steady_clock::now() >= paint_deadline; }, 5);
     std::cout << "native_screenshot=" << (capture_window(window, L"discovery-studio-native.bmp") ? "captured" : "unavailable-on-runner") << '\n';
     set_edit(window, L"Seed", L"1002"); set_edit(window, L"Budget", L"256");
+    set_edit(window, L"Tick", L"3"); set_edit(window, L"Frames", L"2"); set_edit(window, L"Stride", L"2");
     click(window, L"New search"); click(window, L"Cancel");
     expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "cancel reaches durable boundary and returns controls");
     paths = manifests(root); expect(paths.size() == 2U, "new branch preserves both manifests");
@@ -172,12 +270,15 @@ int main() {
     expect(paused, "immediate native cancel preserves an incomplete resumable checkpoint");
     click(window, L"Run / resume");
     expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }), "native resume completes saved campaign");
-    bool resumed = false;
+    std::optional<quarry::DiscoverySnapshot> resumed;
     for (const auto& path : paths) {
-        const auto snapshot = quarry::read_discovery_snapshot(path);
-        if (snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 256U) resumed = true;
+        auto snapshot = quarry::read_discovery_snapshot(path);
+        if (snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 256U) resumed = std::move(snapshot).value();
     }
-    expect(resumed, "resumed campaign has complete authoritative receipts");
+    expect(resumed.has_value(), "resumed campaign has complete authoritative receipts");
+    adopted.reset(); click(window, L"Edit selected");
+    expect(adopted.has_value(), "explicit-tick campaign can promote a complete editable recipe");
+    if (adopted && resumed) verify_sample_receipt(*adopted, *resumed, "explicit-ticks", 3U, 2U, 2U, 32U);
     adopted.reset(); click(window, L"Back"); click(window, L"Edit selected"); expect(adopted.has_value(), "previous branch remains editable");
     click(window, L"Clear previews");
     set_edit(window, L"Seed", L"1003"); set_edit(window, L"Budget", L"4096"); set_edit(window, L"Side", L"128");
@@ -204,6 +305,7 @@ int main() {
         expect(snapshot.is_ok() && !snapshot.value().candidates.empty() && !snapshot.value().complete,
             "closing an active campaign preserves a valid incomplete checkpoint for resume");
     }
+    exercise_new_system_studio(root / L"new-system");
     std::filesystem::remove_all(root, error);
     if (failures != 0) { std::cerr << failures << " native studio tests failed\n"; return 1; }
     std::cout << "Native studio: controls, canonical search, Unicode checkpoint, promotion, export, cancel/resume, history and close passed\n";

@@ -1,0 +1,271 @@
+{
+  "archive": {
+    "runs": 18,
+    "renders": 1728,
+    "complete_samples": 1728,
+    "failed_candidates": 0,
+    "sum_coverage": 159,
+    "mean_coverage": 8.833333333333334,
+    "union_bins": 29,
+    "sum_unique_pixels": 1708,
+    "global_unique_pixels": 1687,
+    "near_duplicates": 27,
+    "wall_seconds": 14.397528366000003,
+    "cpu_seconds": 26.676341,
+    "max_rss_kib": 34608,
+    "mean_pairwise_descriptor_distance": 0.21956475244081328,
+    "median_nearest_descriptor_distance": 0.0605092652730856,
+    "rare_bins_reached": [
+      "0,2",
+      "0,3",
+      "1,2",
+      "2,2",
+      "3,2",
+      "3,3",
+      "4,1",
+      "4,2"
+    ],
+    "unseen_bins_reached": [
+      "1,3",
+      "1,5",
+      "2,3",
+      "2,4",
+      "2,5",
+      "4,4",
+      "5,1",
+      "5,3",
+      "5,5",
+      "6,0",
+      "6,1",
+      "6,4"
+    ]
+  },
+  "quarry_baseline": {
+    "runs": 18,
+    "renders": 1728,
+    "complete_samples": 1728,
+    "failed_candidates": 0,
+    "sum_coverage": 121,
+    "mean_coverage": 6.722222222222222,
+    "union_bins": 18,
+    "sum_unique_pixels": 1709,
+    "global_unique_pixels": 1695,
+    "near_duplicates": 24,
+    "wall_seconds": 15.56299357199998,
+    "cpu_seconds": 28.818564000000002,
+    "max_rss_kib": 34608,
+    "mean_pairwise_descriptor_distance": 0.18290660447795726,
+    "median_nearest_descriptor_distance": 0.053597276055934624,
+    "rare_bins_reached": [
+      "0,2",
+      "0,3",
+      "0,4",
+      "1,2",
+      "2,2",
+      "3,2",
+      "3,3",
+      "4,1",
+      "4,2"
+    ],
+    "unseen_bins_reached": []
+  },
+  "paired": {
+    "coverage_wins": 14,
+    "ties": 3,
+    "losses": 1,
+    "coverage_median_delta": 2.0,
+    "descriptor_distance_wins": 18,
+    "nearest_distance_wins": 18
+  },
+  "rare_bin_evidence": [
+    {
+      "coordinates": "0,2",
+      "quarry_candidates": 5,
+      "archive_candidates": 17,
+      "quarry_runs": 3,
+      "archive_runs": 9,
+      "baseline_frequency": 0.0028935185185185184,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "0,3",
+      "quarry_candidates": 1,
+      "archive_candidates": 3,
+      "quarry_runs": 1,
+      "archive_runs": 2,
+      "baseline_frequency": 0.0005787037037037037,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "0,4",
+      "quarry_candidates": 1,
+      "archive_candidates": 0,
+      "quarry_runs": 1,
+      "archive_runs": 0,
+      "baseline_frequency": 0.0005787037037037037,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "1,2",
+      "quarry_candidates": 5,
+      "archive_candidates": 4,
+      "quarry_runs": 4,
+      "archive_runs": 3,
+      "baseline_frequency": 0.0028935185185185184,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "1,3",
+      "quarry_candidates": 0,
+      "archive_candidates": 2,
+      "quarry_runs": 0,
+      "archive_runs": 2,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "1,5",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "2,2",
+      "quarry_candidates": 4,
+      "archive_candidates": 9,
+      "quarry_runs": 3,
+      "archive_runs": 4,
+      "baseline_frequency": 0.0023148148148148147,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "2,3",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "2,4",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "2,5",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "3,2",
+      "quarry_candidates": 13,
+      "archive_candidates": 12,
+      "quarry_runs": 4,
+      "archive_runs": 4,
+      "baseline_frequency": 0.007523148148148148,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "3,3",
+      "quarry_candidates": 1,
+      "archive_candidates": 4,
+      "quarry_runs": 1,
+      "archive_runs": 3,
+      "baseline_frequency": 0.0005787037037037037,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "4,1",
+      "quarry_candidates": 7,
+      "archive_candidates": 4,
+      "quarry_runs": 4,
+      "archive_runs": 3,
+      "baseline_frequency": 0.004050925925925926,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "4,2",
+      "quarry_candidates": 1,
+      "archive_candidates": 3,
+      "quarry_runs": 1,
+      "archive_runs": 3,
+      "baseline_frequency": 0.0005787037037037037,
+      "category": "baseline-rare-observed"
+    },
+    {
+      "coordinates": "4,4",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "5,1",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "5,3",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "5,5",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "6,0",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "6,1",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    },
+    {
+      "coordinates": "6,4",
+      "quarry_candidates": 0,
+      "archive_candidates": 1,
+      "quarry_runs": 0,
+      "archive_runs": 1,
+      "baseline_frequency": 0.0,
+      "category": "baseline-unseen"
+    }
+  ]
+}
