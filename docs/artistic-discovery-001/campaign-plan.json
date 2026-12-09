@@ -1,8 +1,7 @@
 {
   "version": 1,
   "status": "Predeclared before matched campaigns; experimental, no owner artistic admission",
-  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
-  "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+  "algorithm_source": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
   "founders": [
     "architectural-recursion",
     "dendritic-estuary",
@@ -35,5 +34,10 @@
   "observation": "One frame at stored recipe observation; first_tick=0 convention.",
   "comparison": "Same96 candidate observations including shared founder control, same dimension per pair. Baseline invokes actual AM010 Quarry derivation. Archive adaptive radius and parent selection are the intervention. Invalid attempts remain in evidence; actual render attempts and CPU time reported separately.",
   "presentation": "Subsequent dump/review/replay renders are separately recorded and excluded from search-budget metrics. Numeric admission is not artistic selection.",
-  "review": "Preserve all36 runs, rawcandidate receipts and checkpoints. Review contact sheets, record selected indices and reasons, preserve failures. Candidate discovery times are epoch-availability bounds, not exact per-candidate measurements."
+  "review": "Preserve all36 runs, rawcandidate receipts and checkpoints. Review contact sheets, record selected indices and reasons, preserve failures. Candidate discovery times are epoch-availability bounds, not exact per-candidate measurements.",
+  "historical_algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "founder_source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+  "floating_contract": "separate-multiply-add-v1",
+  "code_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "policy_revision": "Only arithmetic execution policy/source binding changed after cross-platform lineage failure. Frozen founder bytes, three seeds, all budgets, axes, objectives and strategy matrix remain unchanged. Original b5 cohort retained as historical FMA-host evidence, not Windows-qualified replay."
 }

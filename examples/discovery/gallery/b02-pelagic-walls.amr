@@ -1,0 +1,45 @@
+amr 1
+evaluator 1
+seed 1108
+render 512 512 "reference"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "nearest"
+node "image" "core.image.from_colour" 1
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "anisotropy" f64 0.44353337300000001
+param "membrane" "bias" f64 0.58340412399999997
+param "membrane" "boundary" enum "repeat"
+param "membrane" "contrast" f64 1.7301691859999999
+param "membrane" "damping" f64 0.64377556199999997
+param "membrane" "diffusion" f64 1.0882132879999999
+param "membrane" "drive" f64 0.18971797200000001
+param "membrane" "dt" f64 0.121767313
+param "membrane" "inhibitor_spread" f64 0.33445838100000003
+param "membrane" "lattice_size" i64 128
+param "membrane" "observe" enum "activator"
+param "membrane" "recovery" f64 0.063869828000000003
+param "membrane" "seed_noise" f64 0.065037545000000002
+param "membrane" "source_gain" f64 1.2490490000000001
+param "membrane" "tick" i64 128
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "cool"
+node "source" "core.noise.worley" 1
+param "source" "distance_scale" f64 0.90414797899999999
+param "source" "frequency" f64 13.234042877
+edge "colour" "value" "image" "source"
+edge "membrane" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "source" "value" "membrane" "source"
+output "main" "image" "value"
+meta "artminer.mutation.kind" "parameter"
+meta "artminer.mutation.operator" "1"
+meta "artminer.mutation.parent" "92417f9aa4097e9c0de7e67303bcaec7"
+meta "artminer.mutation.seed" "9445097401373901746"
+meta "artminer.mutation.strength" "0.17999999999999999"
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.index" "52"
+meta "discovery.manifest" "e49c2bba94846535"
+meta "discovery.mechanism" "Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks."
+meta "discovery.operation" "parameters"
+meta "discovery.source" "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87"
+meta "discovery.title" "Excitable islands"

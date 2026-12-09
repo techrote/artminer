@@ -1,0 +1,67 @@
+amr 1
+evaluator 1
+seed 1110
+render 512 512 "reference"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "anisotropy" f64 0.18488236
+param "membrane" "bias" f64 0.86684280499999999
+param "membrane" "boundary" enum "repeat"
+param "membrane" "contrast" f64 1.849870302
+param "membrane" "damping" f64 0.92386884599999997
+param "membrane" "diffusion" f64 1.2109083599999999
+param "membrane" "drive" f64 0.30521881899999997
+param "membrane" "dt" f64 0.12529976800000001
+param "membrane" "inhibitor_spread" f64 0.496286589
+param "membrane" "lattice_size" i64 128
+param "membrane" "observe" enum "difference"
+param "membrane" "recovery" f64 0.094698136000000002
+param "membrane" "seed_noise" f64 0.057623090000000002
+param "membrane" "source_gain" f64 1.048842786
+param "membrane" "tick" i64 80
+node "palette" "core.palette.gradient2" 1
+param "palette" "a0" f64 0.92766730100000006
+param "palette" "a1" f64 0.96324529400000003
+param "palette" "b0" f64 0.047680133999999999
+param "palette" "b1" f64 0.50378035899999996
+param "palette" "g0" f64 0.077687098999999996
+param "palette" "g1" f64 0.76306917299999999
+param "palette" "r0" f64 0
+param "palette" "r1" f64 0.98833643100000002
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "fold" enum "mirror"
+param "recurrence" "iterations" i64 10
+param "recurrence" "offset_x" f64 1.069967294
+param "recurrence" "offset_y" f64 0.41064464099999998
+param "recurrence" "rotation" f64 -0.74143004700000004
+param "recurrence" "scale" f64 1.6976705750000001
+param "recurrence" "sharpness" f64 25.01743454
+param "recurrence" "source_coupling" f64 0.051586606
+param "recurrence" "texture" f64 0.029185339000000001
+param "recurrence" "trap" enum "box"
+param "recurrence" "trap_radius" f64 0.30841332999999999
+param "recurrence" "zoom" f64 2.2681909729999998
+node "source" "core.noise.gradient" 1
+param "source" "frequency" f64 3.2527216409999999
+param "source" "offset_x" f64 10968.789185398
+param "source" "offset_y" f64 96659.538653679003
+edge "colour" "value" "image" "source"
+edge "membrane" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "recurrence" "value" "membrane" "source"
+edge "source" "value" "recurrence" "source"
+output "main" "image" "value"
+meta "artminer.mutation.kind" "parameter"
+meta "artminer.mutation.operator" "1"
+meta "artminer.mutation.parent" "ad3702a55e36b2e424f9327282678921"
+meta "artminer.mutation.seed" "6613581857418252024"
+meta "artminer.mutation.strength" "0.126"
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.index" "29"
+meta "discovery.manifest" "044c2b3d2ecc229e"
+meta "discovery.mechanism" "Architectural orbit traps condition a spatially coupled excitable membrane rather than merely recolouring the seed."
+meta "discovery.operation" "parameters"
+meta "discovery.source" "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87"
+meta "discovery.title" "Living vaults"

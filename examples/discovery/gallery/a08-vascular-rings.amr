@@ -1,0 +1,79 @@
+# Filament delta
+# A connected growing network becomes the deposited source for independent curl transport.
+amr 1
+evaluator 1
+seed 1107
+render 512 512 "reference"
+node "source" "core.noise.value" 1
+param "source" "frequency" f64 5.0
+param "source" "offset_x" f64 0.0
+param "source" "offset_y" f64 0.0
+node "network" "core.discovery.colonization" 1
+param "network" "tick" i64 80
+param "network" "attractors" i64 384
+param "network" "max_nodes" i64 640
+param "network" "roots" i64 4
+param "network" "center_x" f64 0.5
+param "network" "center_y" f64 0.5
+param "network" "root_radius" f64 0.12
+param "network" "step_size" f64 0.014
+param "network" "influence" f64 0.55
+param "network" "kill_radius" f64 0.024
+param "network" "source_bias" f64 0.9
+param "network" "inertia" f64 0.25
+param "network" "tropism" f64 0.0
+param "network" "thickness" f64 0.0013
+param "network" "taper" f64 0.65
+param "network" "bed" f64 0.0
+node "potential" "core.noise.fbm" 1
+param "potential" "basis" enum "gradient"
+param "potential" "frequency" f64 2.0
+param "potential" "octaves" i64 3
+param "potential" "lacunarity" f64 2.0
+param "potential" "gain" f64 0.5
+node "transport" "core.discovery.curl_transport" 1
+param "transport" "steps" i64 20
+param "transport" "step_size" f64 0.008
+param "transport" "curl" f64 -0.7
+param "transport" "attraction" f64 0.0
+param "transport" "decay" f64 0.99
+param "transport" "mix" f64 1.0
+param "transport" "boundary" enum "repeat"
+param "transport" "accumulation" enum "maximum"
+node "scaffold" "core.discovery.recursive_fold" 1
+param "scaffold" "iterations" i64 4
+param "scaffold" "zoom" f64 2.7
+param "scaffold" "scale" f64 1.8
+param "scaffold" "rotation" f64 0.22
+param "scaffold" "offset_x" f64 0.85
+param "scaffold" "offset_y" f64 0.55
+param "scaffold" "source_coupling" f64 1.0
+param "scaffold" "trap_radius" f64 0.42
+param "scaffold" "sharpness" f64 10.0
+param "scaffold" "texture" f64 0.4
+param "scaffold" "fold" enum "kaleidoscope"
+param "scaffold" "trap" enum "ring"
+node "palette" "core.palette.gradient2" 1
+param "palette" "r0" f64 0.015
+param "palette" "g0" f64 0.03
+param "palette" "b0" f64 0.065
+param "palette" "a0" f64 1.0
+param "palette" "r1" f64 0.9
+param "palette" "g1" f64 0.91
+param "palette" "b1" f64 0.75
+param "palette" "a1" f64 1.0
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "network" "source"
+edge "network" "value" "scaffold" "source"
+edge "scaffold" "value" "transport" "source"
+edge "potential" "value" "transport" "potential"
+edge "transport" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Vascular gyre"
+meta "discovery.mechanism" "A connected growing network becomes the deposited source for independent curl transport."
+meta "discovery.disposition" "Experimental agent selection; owner artistic admission pending"
+meta "discovery.selection" "A08 / systems-selected-01"

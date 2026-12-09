@@ -1,0 +1,1334 @@
+{
+  "format": "artminer-curated-gallery-plan-1",
+  "disposition": "Experimental / Draft / HOLD",
+  "owner_artistic_admission": false,
+  "code_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "floating_contract": "separate-multiply-add-v1",
+  "algorithm_source": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "counting_policy": "Only category=gallery counts as an individually selected work. Polished variants, temporal frames, siblings and rejected studies never inflate that count.",
+  "evidence_policy": "Origin recipes and historical lineage retain their actual source identity. Current-profile raw-byte verification is recorded separately. Old FMA archives must not be resumed by overriding source checks.",
+  "works": [
+    {
+      "id": "a01-filament-delta",
+      "title": "Filament delta",
+      "recipe_path": "examples/discovery/gallery/a01-filament-delta.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Network growth followed by maximum deposition produces branching folded fins with repeated ribs and open negative space.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "7f9b9bdb8013828b0758432267b3278e",
+        "pixel_fingerprint": "72e2601d79f7507e"
+      },
+      "ordered_parents": [
+        {
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "recipe_path": "examples/discovery/filament-delta.amr",
+          "role": "original founder",
+          "dimensions": [
+            512,
+            512
+          ],
+          "recipe_fingerprint": "7f9b9bdb8013828b0758432267b3278e"
+        }
+      ],
+      "interventions": {}
+    },
+    {
+      "id": "a02-woven-currents",
+      "title": "Woven currents",
+      "recipe_path": "examples/discovery/gallery/a02-woven-currents.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Recursive architecture is transported into one coherent amber form with cavities, layered edges and internal scaffolding.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "dc59c645eadabd99f3b1f5e77a02b79e",
+        "pixel_fingerprint": "6ae43f01aaf70147"
+      },
+      "ordered_parents": [
+        {
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "recipe_path": "examples/discovery/woven-currents.amr",
+          "role": "original founder",
+          "dimensions": [
+            512,
+            512
+          ],
+          "recipe_fingerprint": "dc59c645eadabd99f3b1f5e77a02b79e"
+        }
+      ],
+      "interventions": {}
+    },
+    {
+      "id": "a03-orbital-ecology",
+      "title": "Orbital ecology",
+      "recipe_path": "examples/discovery/gallery/a03-orbital-ecology.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Source-coupled circular recurrence produces nested lens-like lobes across several spatial scales.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "7ce745836b62882a9a3699dbae40d9c7",
+        "pixel_fingerprint": "924879f6a4ccb075"
+      },
+      "ordered_parents": [
+        {
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "recipe_path": "examples/discovery/orbital-ecology.amr",
+          "role": "original founder",
+          "dimensions": [
+            512,
+            512
+          ],
+          "recipe_fingerprint": "7ce745836b62882a9a3699dbae40d9c7"
+        }
+      ],
+      "interventions": {}
+    },
+    {
+      "id": "a04-vault-oblique-high",
+      "title": "Oblique civic recursion",
+      "recipe_path": "examples/discovery/gallery/a04-vault-oblique-high.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Low-depth, unmixed geometry exposes nested rotated civic cells and a clear boundary hierarchy.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "f98bbf0dd44a793b8c8d6d3a1ca61094",
+        "pixel_fingerprint": "db2c80082d132b59"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-02",
+          "specimen": "vault-oblique-high",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "381494f5f03f6e6bff1d4fe3e5f94324",
+          "canonical_pixels": "5ec1e9813d3e4f91"
+        }
+      ],
+      "interventions": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.75,
+          "zoom": 2.2,
+          "rotation": 0.32,
+          "trap_radius": 0.24,
+          "sharpness": 42,
+          "offset_x": 0.86,
+          "offset_y": 0.61,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 5
+        }
+      }
+    },
+    {
+      "id": "a05-vault-gentle-tiers",
+      "title": "Recursive loom",
+      "recipe_path": "examples/discovery/gallery/a05-vault-gentle-tiers.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Gentle expansion turns repeated box traps into a dense orthogonal woven structure.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "dfd6f97cf070a51fb5863a43895e5296",
+        "pixel_fingerprint": "de11333c0b7345b5"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-02",
+          "specimen": "vault-gentle-tiers",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "36cb2d11ff16b30f479b2f212f0d4aa6",
+          "canonical_pixels": "888c3794914c51fd"
+        }
+      ],
+      "interventions": {
+        "recurrence": {
+          "source_coupling": 0,
+          "texture": 0,
+          "scale": 1.33,
+          "zoom": 4,
+          "rotation": 0,
+          "trap_radius": 0.4,
+          "sharpness": 48,
+          "offset_x": 0.6,
+          "offset_y": 0.45,
+          "fold": "mirror",
+          "trap": "box",
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "id": "a06-lamellae-expanding",
+      "title": "Counter-rotating lamellae",
+      "recipe_path": "examples/discovery/gallery/a06-lamellae-expanding.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Circular recurrence combined with outward and circulating integration produces broad spiral layers across the canvas.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "2ddd9c00834141aa537d40abd4ae0161",
+        "pixel_fingerprint": "b871f64e156d52fa"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-04",
+          "specimen": "lamellae-expanding",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "1ca481f508b61302d665e0fc2fa87439",
+          "canonical_pixels": "9ac628e3f7af9e1d"
+        }
+      ],
+      "interventions": {
+        "recurrence": {
+          "iterations": 5,
+          "source_coupling": 0.05,
+          "texture": 0,
+          "sharpness": 14,
+          "zoom": 2.7,
+          "trap": "ring",
+          "fold": "kaleidoscope"
+        },
+        "transport": {
+          "steps": 40,
+          "step_size": 0.012,
+          "attraction": -0.25,
+          "curl": -1.2
+        }
+      }
+    },
+    {
+      "id": "a08-vascular-rings",
+      "title": "Vascular gyre",
+      "recipe_path": "examples/discovery/gallery/a08-vascular-rings.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "A growing network conditions circular recurrence before curl deposition, producing a compact marbled branching body.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "3ca2aa7aefbb43627994f665166307cb",
+        "pixel_fingerprint": "1b950b8014f53139"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-04",
+          "specimen": "vascular-rings",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "4dfa0d5bbb6e4f5a00ba5b48537ff6a3",
+          "canonical_pixels": "41f675a386bf6109"
+        }
+      ],
+      "interventions": {
+        "added_scaffold": {
+          "iterations": 4,
+          "source_coupling": 1,
+          "texture": 0.4,
+          "trap": "ring",
+          "sharpness": 10,
+          "fold": "kaleidoscope",
+          "zoom": 2.7
+        }
+      }
+    },
+    {
+      "id": "a09-vascular-vaults",
+      "title": "Mechanical marrow",
+      "recipe_path": "examples/discovery/gallery/a09-vascular-vaults.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Network-conditioned box recurrence and deposition form a carved mechanical aggregate with explicit internal layers.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "5dc43c7b3438bd63810b14a9d911ffd6",
+        "pixel_fingerprint": "f5024c46046e192e"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-04",
+          "specimen": "vascular-vaults",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "cad2569e34e0b2eb965cf41c0e8f56de",
+          "canonical_pixels": "f1b68dc9eb4c0986"
+        }
+      ],
+      "interventions": {
+        "added_scaffold": {
+          "iterations": 3,
+          "source_coupling": 0.7,
+          "texture": 0.3,
+          "trap": "box",
+          "sharpness": 18,
+          "fold": "mirror",
+          "zoom": 2.4,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "a10-drift-loom",
+      "title": "Drift loom",
+      "recipe_path": "examples/discovery/gallery/a10-drift-loom.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Parallel coordinate strands organize into continuous ridges and channels under a smooth circulating field.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "00a37ce093685b31860b72168265d86c",
+        "pixel_fingerprint": "115f7ff915bf62c7"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-05",
+          "specimen": "drift-loom",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "aaf3f2b7532d39a93ecf86d3f4c21704",
+          "canonical_pixels": "a7182a515b0cf611"
+        }
+      ],
+      "interventions": {
+        "transport": {
+          "steps": 36,
+          "step_size": 0.018,
+          "curl": 1.2,
+          "attraction": 0,
+          "decay": 0.995,
+          "accumulation": "average"
+        }
+      }
+    },
+    {
+      "id": "a11-radial-loom",
+      "title": "Radial confluence",
+      "recipe_path": "examples/discovery/gallery/a11-radial-loom.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Angular sectors transported through smooth flow create broad interlocking sheets with a distinct large-scale composition.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "845b129ea74f6d21a1d007f5981eac94",
+        "pixel_fingerprint": "437ce5977279444b"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-05",
+          "specimen": "radial-loom",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "956730c0ed11e719cd748af9858279ac",
+          "canonical_pixels": "6784c27bdb3db9c9"
+        }
+      ],
+      "interventions": {
+        "pattern": {
+          "turns": 5
+        },
+        "transport": {
+          "steps": 40,
+          "step_size": 0.015,
+          "curl": 1.1,
+          "decay": 0.995,
+          "accumulation": "average"
+        }
+      }
+    },
+    {
+      "id": "a12-shallow-angular",
+      "title": "Displaced civic cells",
+      "recipe_path": "examples/discovery/gallery/a12-shallow-angular.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Angular fields responding to a shallow recursive potential produce layered civic cells and broad tonal planes.",
+      "origin": "systems-selected-01",
+      "historical": {
+        "recipe_fingerprint": "7e104441ff8cec9014b4c220a24dd16b",
+        "pixel_fingerprint": "6236b1a8ded0d61d"
+      },
+      "ordered_parents": [
+        {
+          "study": "systems-study-05",
+          "specimen": "shallow-angular",
+          "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+          "dimensions": [
+            192,
+            192
+          ],
+          "recipe_fingerprint": "fcd34c8231a9a2d8b5e59154edd15fb3",
+          "canonical_pixels": "01f4b3a0edcd1931"
+        }
+      ],
+      "interventions": {
+        "pattern": {
+          "turns": 4
+        },
+        "potential": {
+          "iterations": 2,
+          "sharpness": 5,
+          "zoom": 2.4,
+          "scale": 1.6,
+          "rotation": 0.25,
+          "trap_radius": 0.35
+        },
+        "transport": {
+          "steps": 24,
+          "step_size": 0.008,
+          "curl": 1,
+          "decay": 0.99
+        }
+      }
+    },
+    {
+      "id": "b01-littoral-membranes",
+      "title": "Littoral Membranes",
+      "recipe_path": "examples/discovery/gallery/b01-littoral-membranes.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Closed luminous membranes and merged capsules form an uneven field; the 256-cell development clarifies boundaries while changing the simulated morphology.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "excitable-islands-1031-archive",
+        "index": 92
+      },
+      "historical": {
+        "recipe_fingerprint": "c18d0390e4e68be1d83e931e54e7bb90",
+        "pixel_fingerprint": "da5535699c90aa49",
+        "rgba_sha256": "eb912309b8d5094633c95c71567c36248773d21d63eaaf617239dcd7a6922380"
+      },
+      "development": {
+        "schema": "artminer.agent-development-receipt.v1",
+        "disposition": "Experimental / Draft / HOLD; agent development, no owner admission",
+        "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+        "run_id": "excitable-islands-1031-archive",
+        "candidate_index": 92,
+        "ordered_parent_identities": [
+          "396ec32770d0523160c5ca3355903c90"
+        ],
+        "parent_recipe_text": "amr 1\nevaluator 1\nseed 1108\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"anisotropy\" f64 0.43942986499999998\nparam \"membrane\" \"bias\" f64 0.76717386200000004\nparam \"membrane\" \"boundary\" enum \"clamp\"\nparam \"membrane\" \"contrast\" f64 1.2675792480000001\nparam \"membrane\" \"damping\" f64 0.78753939900000003\nparam \"membrane\" \"diffusion\" f64 1.282674825\nparam \"membrane\" \"drive\" f64 0.40319086700000001\nparam \"membrane\" \"dt\" f64 0.13039627600000001\nparam \"membrane\" \"inhibitor_spread\" f64 0.30466265300000001\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"observe\" enum \"difference\"\nparam \"membrane\" \"recovery\" f64 0.051491248000000003\nparam \"membrane\" \"seed_noise\" f64 0\nparam \"membrane\" \"source_gain\" f64 1.2742256219999999\nparam \"membrane\" \"tick\" i64 128\nnode \"palette\" \"core.palette.default\" 1\nparam \"palette\" \"preset\" enum \"cool\"\nnode \"source\" \"core.noise.worley\" 1\nparam \"source\" \"distance_scale\" f64 0.87244683899999997\nparam \"source\" \"frequency\" f64 7.7359535360000002\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"source\" \"value\" \"membrane\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"b8a111a891bffd010bfa5f3d0c9d38dc\"\nmeta \"artminer.mutation.seed\" \"3820196339632408797\"\nmeta \"artminer.mutation.strength\" \"0.126\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"92\"\nmeta \"discovery.manifest\" \"da6298d06a55f061\"\nmeta \"discovery.mechanism\" \"Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks.\"\nmeta \"discovery.operation\" \"parameters\"\nmeta \"discovery.source\" \"b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87\"\nmeta \"discovery.title\" \"Excitable islands\"\n",
+        "operation": "explicit parameter edit outside stochastic mutation operator",
+        "parameter_changes": [
+          {
+            "node": "membrane",
+            "parameter": "lattice_size",
+            "type": "i64",
+            "before": 128,
+            "after": 256
+          }
+        ],
+        "metadata_removed_to_avoid_stale_lineage": [
+          "meta \"artminer.mutation.kind\" \"parameter\"",
+          "meta \"artminer.mutation.operator\" \"1\"",
+          "meta \"artminer.mutation.parent\" \"b8a111a891bffd010bfa5f3d0c9d38dc\"",
+          "meta \"artminer.mutation.seed\" \"3820196339632408797\"",
+          "meta \"artminer.mutation.strength\" \"0.126\"",
+          "meta \"discovery.index\" \"92\"",
+          "meta \"discovery.manifest\" \"da6298d06a55f061\"",
+          "meta \"discovery.operation\" \"parameters\""
+        ],
+        "child_recipe_identity": "c18d0390e4e68be1d83e931e54e7bb90",
+        "child_pixel_identity": "da5535699c90aa49",
+        "width": 512,
+        "height": 512,
+        "rgba_sha256": "eb912309b8d5094633c95c71567c36248773d21d63eaaf617239dcd7a6922380",
+        "render_stdout": "recipe=c18d0390e4e68be1d83e931e54e7bb90 pixels=da5535699c90aa49 width=512 height=512 render_ms=314.049541\n",
+        "parent_pixel_identity": "47636e8b34a7fbd6",
+        "parent_rgba_sha256": "207730f9ab4659c0cd0816069a04b83d19718c1dfc5a0c546fe9c6f4f8f63e31",
+        "display_background": "black with alpha respected",
+        "review_status": "retained after side-by-side actual 512-pixel comparison",
+        "visual_result": "Closed luminous membranes and merged capsules form an uneven field; the 256-cell development clarifies boundaries while changing the simulated morphology.",
+        "evidence_directory": "excitable-islands-1031-archive--092--lattice256"
+      },
+      "review_qualification": "Distinct from the connected flat channel field; retain for a temporal development sequence.",
+      "sample_receipt": {
+        "index": "92",
+        "generation": "6",
+        "operation": "parameters",
+        "operation_seed": "3820196339632408797",
+        "radius": "0.126",
+        "recipe": "396ec32770d0523160c5ca3355903c90",
+        "render": "a2d9c9b285d78ff7e5e351a4609921f6",
+        "pixels": "66fcbe87e00e5c78",
+        "parent_a": "b8a111a891bffd010bfa5f3d0c9d38dc",
+        "parent_b": "",
+        "admitted": "0",
+        "duplicate_of": "",
+        "disposition": "pareto-dominated",
+        "brightness": "0.332534212",
+        "contrast": "0.25297103799999998",
+        "entropy": "0.651466553",
+        "edge_density": "0.099601823000000006",
+        "hierarchy": "0.024681071999999998",
+        "anisotropy": "0.141240633",
+        "orientation": "0.030319957000000002",
+        "symmetry": "0.87312517000000001",
+        "sparsity": "0.00075954899999999999",
+        "colour_spread": "0.482807394",
+        "colour_entropy": "0.34969560900000002",
+        "connectivity": "0.046848382000000001",
+        "repetition": "0.023677823000000001",
+        "coherence": "0.74466230700000002",
+        "motion": "0",
+        "flicker": "0"
+      }
+    },
+    {
+      "id": "b02-pelagic-walls",
+      "title": "Pelagic Walls",
+      "recipe_path": "examples/discovery/gallery/b02-pelagic-walls.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Three-value cyan channels join and divide dark voids into an irregular connected map. Its hard-edged organisation differs from the soft isolated membrane islands.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "excitable-islands-20261208-archive",
+        "index": 52
+      },
+      "historical": {
+        "recipe_fingerprint": "ffc9f7631e06d8497e3096b89c10922a",
+        "pixel_fingerprint": "e19a3739b1f9161f",
+        "rgba_sha256": "87564319ea84ece1d679609107c6886e3db8109e8d9f6a3cc02188b47cff6029"
+      },
+      "development": null,
+      "review_qualification": "Keep the explicit graphic thresholding; avoid treating a recoloured sibling as another work.",
+      "sample_receipt": {
+        "index": "52",
+        "generation": "4",
+        "operation": "parameters",
+        "operation_seed": "9445097401373901746",
+        "radius": "0.17999999999999999",
+        "recipe": "ffc9f7631e06d8497e3096b89c10922a",
+        "render": "6b002379cd65b4eb92f04d2b161ad05c",
+        "pixels": "4daa7779970aace7",
+        "parent_a": "92417f9aa4097e9c0de7e67303bcaec7",
+        "parent_b": "",
+        "admitted": "0",
+        "duplicate_of": "",
+        "disposition": "pareto-dominated",
+        "brightness": "0.203693491",
+        "contrast": "0.42256904000000001",
+        "entropy": "0.393280136",
+        "edge_density": "0.13769779800000001",
+        "hierarchy": "0.030470837000000001",
+        "anisotropy": "0.052443149000000001",
+        "orientation": "0.410249158",
+        "symmetry": "0.80097698799999995",
+        "sparsity": "0.50857204899999997",
+        "colour_spread": "0.30972392399999998",
+        "colour_entropy": "0.26218675699999999",
+        "connectivity": "0.17809364499999999",
+        "repetition": "0.030982131999999999",
+        "coherence": "0.74368807400000003",
+        "motion": "0",
+        "flicker": "0"
+      }
+    },
+    {
+      "id": "b03-perforated-transit",
+      "title": "Perforated Transit",
+      "recipe_path": "examples/discovery/gallery/b03-perforated-transit.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "A gold branching scaffold forms two porous masses and narrow bridges, balancing internal cavities against a deep dark field.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "living-vaults-20261208-archive",
+        "index": 48
+      },
+      "historical": {
+        "recipe_fingerprint": "6c32e09f1553d0a241e667f88c3cbced",
+        "pixel_fingerprint": "8ada96ab205cf6a0",
+        "rgba_sha256": "2679dafb29d226bcfad6e297e9eca5eda2c6ca0e3ae594d27803b513c5fe1eda"
+      },
+      "development": null,
+      "review_qualification": "The intersection of recursive forcing and local field dynamics provides the structure; no external image asset.",
+      "sample_receipt": {
+        "index": "48",
+        "generation": "3",
+        "operation": "parameters",
+        "operation_seed": "6603650790188136256",
+        "radius": "0.17999999999999999",
+        "recipe": "6c32e09f1553d0a241e667f88c3cbced",
+        "render": "6876a94af32ffe70a2fc75cf7a87ebeb",
+        "pixels": "c114bb235326d687",
+        "parent_a": "95690fe229bcccc29c8c0d944a7c1af5",
+        "parent_b": "",
+        "admitted": "1",
+        "duplicate_of": "",
+        "disposition": "archive-add",
+        "brightness": "0.14449720899999999",
+        "contrast": "0.48647201699999998",
+        "entropy": "0.163133943",
+        "edge_density": "0.19914860700000001",
+        "hierarchy": "0.087955346000000004",
+        "anisotropy": "0.016902008",
+        "orientation": "0.83262466999999996",
+        "symmetry": "0.84290577300000002",
+        "sparsity": "0.83224826399999996",
+        "colour_spread": "0.11679091799999999",
+        "colour_entropy": "0.108755962",
+        "connectivity": "0.075679172000000003",
+        "repetition": "0.021161249",
+        "coherence": "0.341134455",
+        "motion": "0",
+        "flicker": "0"
+      }
+    },
+    {
+      "id": "b04-diagonal-reliquary",
+      "title": "Diagonal Reliquary",
+      "recipe_path": "examples/discovery/gallery/b04-diagonal-reliquary.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Interlocking box-like orbit traps carry smaller internal chambers along a diagonal. Increasing lattice size reveals detail while retaining the broad organisation.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "living-vaults-20261208-archive",
+        "index": 29
+      },
+      "historical": {
+        "recipe_fingerprint": "9047416363c3436a8fcff237493fc3fb",
+        "pixel_fingerprint": "6c9a304de3a46265",
+        "rgba_sha256": "f53ee01e0036b8f44f5ad0b813a9f5eec3ae9dc610b4655cb73b7546fc56b688"
+      },
+      "development": {
+        "schema": "artminer.agent-development-receipt.v1",
+        "disposition": "Experimental / Draft / HOLD; agent development, no owner admission",
+        "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+        "run_id": "living-vaults-20261208-archive",
+        "candidate_index": 29,
+        "ordered_parent_identities": [
+          "448b546a0c40241e87317ac466366c0f"
+        ],
+        "parent_recipe_text": "amr 1\nevaluator 1\nseed 1110\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"membrane\" \"core.discovery.coupled_lattice\" 1\nparam \"membrane\" \"anisotropy\" f64 0.18488236\nparam \"membrane\" \"bias\" f64 0.86684280499999999\nparam \"membrane\" \"boundary\" enum \"repeat\"\nparam \"membrane\" \"contrast\" f64 1.849870302\nparam \"membrane\" \"damping\" f64 0.92386884599999997\nparam \"membrane\" \"diffusion\" f64 1.2109083599999999\nparam \"membrane\" \"drive\" f64 0.30521881899999997\nparam \"membrane\" \"dt\" f64 0.12529976800000001\nparam \"membrane\" \"inhibitor_spread\" f64 0.496286589\nparam \"membrane\" \"lattice_size\" i64 128\nparam \"membrane\" \"observe\" enum \"difference\"\nparam \"membrane\" \"recovery\" f64 0.094698136000000002\nparam \"membrane\" \"seed_noise\" f64 0.057623090000000002\nparam \"membrane\" \"source_gain\" f64 1.048842786\nparam \"membrane\" \"tick\" i64 80\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.92766730100000006\nparam \"palette\" \"a1\" f64 0.96324529400000003\nparam \"palette\" \"b0\" f64 0.047680133999999999\nparam \"palette\" \"b1\" f64 0.50378035899999996\nparam \"palette\" \"g0\" f64 0.077687098999999996\nparam \"palette\" \"g1\" f64 0.76306917299999999\nparam \"palette\" \"r0\" f64 0\nparam \"palette\" \"r1\" f64 0.98833643100000002\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"mirror\"\nparam \"recurrence\" \"iterations\" i64 10\nparam \"recurrence\" \"offset_x\" f64 1.069967294\nparam \"recurrence\" \"offset_y\" f64 0.41064464099999998\nparam \"recurrence\" \"rotation\" f64 -0.74143004700000004\nparam \"recurrence\" \"scale\" f64 1.6976705750000001\nparam \"recurrence\" \"sharpness\" f64 25.01743454\nparam \"recurrence\" \"source_coupling\" f64 0.051586606\nparam \"recurrence\" \"texture\" f64 0.029185339000000001\nparam \"recurrence\" \"trap\" enum \"box\"\nparam \"recurrence\" \"trap_radius\" f64 0.30841332999999999\nparam \"recurrence\" \"zoom\" f64 2.2681909729999998\nnode \"source\" \"core.noise.gradient\" 1\nparam \"source\" \"frequency\" f64 3.2527216409999999\nparam \"source\" \"offset_x\" f64 10968.789185398\nparam \"source\" \"offset_y\" f64 96659.538653679003\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"membrane\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"recurrence\" \"value\" \"membrane\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"ad3702a55e36b2e424f9327282678921\"\nmeta \"artminer.mutation.seed\" \"6613581857418252024\"\nmeta \"artminer.mutation.strength\" \"0.126\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"29\"\nmeta \"discovery.manifest\" \"044c2b3d2ecc229e\"\nmeta \"discovery.mechanism\" \"Architectural orbit traps condition a spatially coupled excitable membrane rather than merely recolouring the seed.\"\nmeta \"discovery.operation\" \"parameters\"\nmeta \"discovery.source\" \"b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87\"\nmeta \"discovery.title\" \"Living vaults\"\n",
+        "operation": "explicit parameter edit outside stochastic mutation operator",
+        "parameter_changes": [
+          {
+            "node": "membrane",
+            "parameter": "lattice_size",
+            "type": "i64",
+            "before": 128,
+            "after": 256
+          }
+        ],
+        "metadata_removed_to_avoid_stale_lineage": [
+          "meta \"artminer.mutation.kind\" \"parameter\"",
+          "meta \"artminer.mutation.operator\" \"1\"",
+          "meta \"artminer.mutation.parent\" \"ad3702a55e36b2e424f9327282678921\"",
+          "meta \"artminer.mutation.seed\" \"6613581857418252024\"",
+          "meta \"artminer.mutation.strength\" \"0.126\"",
+          "meta \"discovery.index\" \"29\"",
+          "meta \"discovery.manifest\" \"044c2b3d2ecc229e\"",
+          "meta \"discovery.operation\" \"parameters\""
+        ],
+        "child_recipe_identity": "9047416363c3436a8fcff237493fc3fb",
+        "child_pixel_identity": "6c9a304de3a46265",
+        "width": 512,
+        "height": 512,
+        "rgba_sha256": "f53ee01e0036b8f44f5ad0b813a9f5eec3ae9dc610b4655cb73b7546fc56b688",
+        "render_stdout": "recipe=9047416363c3436a8fcff237493fc3fb pixels=6c9a304de3a46265 width=512 height=512 render_ms=1219.428923\n",
+        "parent_pixel_identity": "080ec3049342c06d",
+        "parent_rgba_sha256": "20faad3c052454723a193c9a5175858b084604479e5b4e5e218c3abadaca6a7c",
+        "display_background": "black with alpha respected",
+        "review_status": "retained after side-by-side actual 512-pixel comparison",
+        "visual_result": "Interlocking box-like orbit traps carry smaller internal chambers along a diagonal. Increasing lattice size reveals detail while retaining the broad organisation.",
+        "evidence_directory": "living-vaults-20261208-archive--029--lattice256"
+      },
+      "review_qualification": "Lower contrast and remaining softness are deliberate review points, not hidden by sharpening or post-processing.",
+      "sample_receipt": {
+        "index": "29",
+        "generation": "2",
+        "operation": "parameters",
+        "operation_seed": "6613581857418252024",
+        "radius": "0.126",
+        "recipe": "448b546a0c40241e87317ac466366c0f",
+        "render": "ddb12a3a03f7a3acd1453f45e8869675",
+        "pixels": "a31d1fd7aaa0e561",
+        "parent_a": "ad3702a55e36b2e424f9327282678921",
+        "parent_b": "",
+        "admitted": "0",
+        "duplicate_of": "",
+        "disposition": "pareto-dominated",
+        "brightness": "0.16366166300000001",
+        "contrast": "0.18162980300000001",
+        "entropy": "0.52402566100000003",
+        "edge_density": "0.052981595999999999",
+        "hierarchy": "0.34328539800000002",
+        "anisotropy": "0.049574833999999998",
+        "orientation": "0.71796600099999996",
+        "symmetry": "0.88936546800000005",
+        "sparsity": "0.59299045100000003",
+        "colour_spread": "0.078312652999999996",
+        "colour_entropy": "0.152515701",
+        "connectivity": "0",
+        "repetition": "0.26331970900000001",
+        "coherence": "0.69228292300000005",
+        "motion": "0",
+        "flicker": "0"
+      }
+    },
+    {
+      "id": "b05-branch-grammar",
+      "title": "Branch Grammar",
+      "recipe_path": "examples/discovery/gallery/b05-branch-grammar.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "A dense cropped cyan branching network spreads through the entire frame, with polygonal turns and repeated short offshoots producing an artificial vascular alphabet.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "dendritic-estuary-7717-archive",
+        "index": 95
+      },
+      "historical": {
+        "recipe_fingerprint": "f3bb33c42eb757683a2758304f5f68bb",
+        "pixel_fingerprint": "a589d8c808602082",
+        "rgba_sha256": "f1b2a1fd91f92da2a65cc1f21dcd1faa959e360cc4a71c39468efbe337a93162"
+      },
+      "development": null,
+      "review_qualification": "One representative of the dense network family; reject nearby rooted-tree siblings.",
+      "sample_receipt": {
+        "index": "95",
+        "generation": "6",
+        "operation": "parameters",
+        "operation_seed": "8331623918043914864",
+        "radius": "0.17999999999999999",
+        "recipe": "f3bb33c42eb757683a2758304f5f68bb",
+        "render": "e4227d906cbcb486084cb43baee34b59",
+        "pixels": "7bb0335edb32e9a4",
+        "parent_a": "d9dcbf9ac37246c975973bf65e87ce84",
+        "parent_b": "",
+        "admitted": "0",
+        "duplicate_of": "",
+        "disposition": "pareto-dominated",
+        "brightness": "0.159759242",
+        "contrast": "0.40225258200000003",
+        "entropy": "0.58592874699999997",
+        "edge_density": "0.20863390100000001",
+        "hierarchy": "0.045287015999999999",
+        "anisotropy": "0.013991697000000001",
+        "orientation": "0.74388653900000001",
+        "symmetry": "0.80336839599999998",
+        "sparsity": "0.62608506900000005",
+        "colour_spread": "0.18787147700000001",
+        "colour_entropy": "0.29834494",
+        "connectivity": "0.037886340999999997",
+        "repetition": "0.088442845000000006",
+        "coherence": "0.615457174",
+        "motion": "0",
+        "flicker": "0"
+      }
+    },
+    {
+      "id": "p01-the-golden-loom",
+      "title": "The Golden Loom",
+      "recipe_path": "examples/discovery/gallery/p01-the-golden-loom.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Open sculptural mesh and gold ribs surround a dark center; retained as the parent of constrained and topology development.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 20
+      },
+      "historical": {
+        "recipe_fingerprint": "d7ef3898e6f6cc412c189b377260e09c",
+        "pixel_fingerprint": "3c758cb9f326d8a5",
+        "rgba_sha256": "722f6dc92dddc59661f2da9160ae25d2f04fa5bb7fb86f4f6cddb6f642f7ed91"
+      }
+    },
+    {
+      "id": "p02-carved-vortex",
+      "title": "Carved Vortex",
+      "recipe_path": "examples/discovery/gallery/p02-carved-vortex.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Broad carved curling lobes and fine striations read as a single warped geological object.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 35
+      },
+      "historical": {
+        "recipe_fingerprint": "c05ba0cad71b7a067cd996dc1826b9fd",
+        "pixel_fingerprint": "8949b221469cb6be",
+        "rgba_sha256": "a4a0a2db287b10e0fe14f7bb65bbfddd8497456f46834be01d2f339a59e53e59"
+      }
+    },
+    {
+      "id": "p04-four-chambers",
+      "title": "Four Chambers",
+      "recipe_path": "examples/discovery/gallery/p04-four-chambers.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Four dark cavities form a coherent multi-chamber body instead of a uniform texture.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 65
+      },
+      "historical": {
+        "recipe_fingerprint": "79ad1a3dc1765244ae42e786ca61d6d9",
+        "pixel_fingerprint": "986e6bdd6acc3933",
+        "rgba_sha256": "10178aa6f135356f35fffa9441ee309e3c4eb6e5f7db810b65d07aae7e161f4f"
+      }
+    },
+    {
+      "id": "p05-mechanical-blossom",
+      "title": "Mechanical Blossom",
+      "recipe_path": "examples/discovery/gallery/p05-mechanical-blossom.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "A compact mechanical blossom with coarse lobes and finer repeated interior structure.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 78
+      },
+      "historical": {
+        "recipe_fingerprint": "ce3db96ccd769d4c612892ebf0cd9737",
+        "pixel_fingerprint": "888a8082c6d2508d",
+        "rgba_sha256": "965c5ea9eb948003c7232046d41cff6c88815da92de10980e61329e647fc8eb4"
+      }
+    },
+    {
+      "id": "p06-binary-nucleus",
+      "title": "Binary Nucleus",
+      "recipe_path": "examples/discovery/gallery/p06-binary-nucleus.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Two opposing dark centers divide a connected woven envelope.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 80
+      },
+      "historical": {
+        "recipe_fingerprint": "0977a8bede6df889d1e4d8c9e3539450",
+        "pixel_fingerprint": "775c0bccb177cc41",
+        "rgba_sha256": "4fc20c3396c4852038fdbdac353cf01b3eddfd519763a6bd7b829f0e3cc1f9d2"
+      }
+    },
+    {
+      "id": "p07-slow-geology",
+      "title": "Slow Geology",
+      "recipe_path": "examples/discovery/gallery/p07-slow-geology.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "A continuous flowing geological surface with slow bends and fine layered rhythm.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-20261208-archive",
+        "index": 81
+      },
+      "historical": {
+        "recipe_fingerprint": "8fe9f52ef62731099b416f25b0b57000",
+        "pixel_fingerprint": "53fed10a03ae12ac",
+        "rgba_sha256": "bb13674d8821ba5eb2ec867b431b97f56b979255f89303def0bd688c80d6fbf8"
+      }
+    },
+    {
+      "id": "p08-nested-courtyards",
+      "title": "Nested Courtyards",
+      "recipe_path": "examples/discovery/gallery/p08-nested-courtyards.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Architectural nested courts combine large voids and fine repeated small chambers.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "architectural-recursion-20261208-archive",
+        "index": 18
+      },
+      "historical": {
+        "recipe_fingerprint": "05429f1b65bf2080023e0915182bb1b5",
+        "pixel_fingerprint": "06729582b10c2f05",
+        "rgba_sha256": "7d59e902fc31668bf8eb81fda3b65fe07d813493dd7832c9e5c68585b8bd9fc0"
+      }
+    },
+    {
+      "id": "p09-radial-scaffolding",
+      "title": "Radial Scaffolding",
+      "recipe_path": "examples/discovery/gallery/p09-radial-scaffolding.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Radial recursive scaffold with displaced tiers and asymmetric local detail.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "architectural-recursion-20261208-archive",
+        "index": 34
+      },
+      "historical": {
+        "recipe_fingerprint": "833a150783a341761ad3c985aecffec3",
+        "pixel_fingerprint": "41b5ba8ad9c5c761",
+        "rgba_sha256": "4dd2301859c61b2de378bc28dca5b1eb0d94bff1c616e9715e67f52b6202ed97"
+      }
+    },
+    {
+      "id": "p10-chambered-alloy",
+      "title": "Chambered Alloy",
+      "recipe_path": "examples/discovery/gallery/p10-chambered-alloy.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Chambered metallic-looking architecture with clear layered negative spaces.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "architectural-recursion-20261208-archive",
+        "index": 54
+      },
+      "historical": {
+        "recipe_fingerprint": "8fe5aad2c718e241c543285ea04e3886",
+        "pixel_fingerprint": "ec122bff71c98611",
+        "rgba_sha256": "8fc8769e2e3fb9d64a012a71ed2402179fa2c26e758fcaeab11254be1654538f"
+      }
+    },
+    {
+      "id": "q01-open-lattice-bridge",
+      "title": "Open Lattice Bridge",
+      "recipe_path": "examples/discovery/gallery/q01-open-lattice-bridge.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "An open diagonal bridge with two large hollows differs from the dense recursive fields.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-1031-quarry_baseline",
+        "index": 49,
+        "strategy": "actual AM010 Quarry baseline"
+      },
+      "historical": {
+        "recipe_fingerprint": "9f16b58fab160fbcf27128714d5dfb79",
+        "pixel_fingerprint": "e2d7ccc2ba5d82cc",
+        "rgba_sha256": "215be5fa2673fff977dcace95096940a5283c0a5f39dd30d635ee60ead5667df"
+      }
+    },
+    {
+      "id": "q02-dark-chamber-assembly",
+      "title": "Dark Chamber Assembly",
+      "recipe_path": "examples/discovery/gallery/q02-dark-chamber-assembly.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Large dark circular chambers interrupt a finely woven boundary; retained as a strong baseline discovery.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "woven-currents-7717-quarry_baseline",
+        "index": 68,
+        "strategy": "actual AM010 Quarry baseline"
+      },
+      "historical": {
+        "recipe_fingerprint": "081adf078eb108aca307117241a057c3",
+        "pixel_fingerprint": "f0b96a3b8b5ed88d",
+        "rgba_sha256": "dd94550e37e78d37935f810f0ac87e5756d5b61367ed9678f72c6e465c526f9e"
+      }
+    },
+    {
+      "id": "t01-orbital-scaffold",
+      "title": "Orbital Scaffold",
+      "recipe_path": "examples/discovery/gallery/t01-orbital-scaffold.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual full-resolution visual review; final strict-profile rendering pending",
+      "rationale": "Replacing the Worley transport potential with a signed-distance circle organises the retained recursive structure into bands around a coherent dark void.",
+      "origin": {
+        "cohort": "historical FMA research",
+        "campaign": "topology-probe-24",
+        "index": 3
+      },
+      "historical": {
+        "recipe_fingerprint": "7eb990047524314c8b805cc662b3f489",
+        "pixel_fingerprint": "9c29642d3130ea35",
+        "rgba_sha256": "01e8d8c87352d4b476bb75a532c928c6e7a071d462e2fc31a24a50a719833d83"
+      },
+      "ordered_parent_identities": [
+        "d7ef3898e6f6cc412c189b377260e09c"
+      ],
+      "lineage_record": "aml-topology 1\nchild 7eb990047524314c8b805cc662b3f489\nparent d7ef3898e6f6cc412c189b377260e09c\noperator 2\nseed 3892902263727543480\nbudget 1\nlimits 64/128/32\nlocks n/palette;n/recurrence\ntrace replace@replace/potential/core.noise.worley>core.sdf.circle\n"
+    },
+    {
+      "id": "m01-stream-relief",
+      "title": "Stream Relief",
+      "recipe_path": "examples/discovery/gallery/m01-stream-relief.amr",
+      "width": 512,
+      "height": 512,
+      "category": "gallery",
+      "review": "Retained after supervising-parent actual 512-pixel review; strict-profile verification pending",
+      "rationale": "Black and white carved optical flow with coherent directional ridges; explicit normal.x remapping is an image construction, not a claim of PBR lighting.",
+      "origin": "systems-material-polished-01",
+      "historical": {
+        "recipe_fingerprint": "923095eaeefabed674b2b6d2f6bb5fe9",
+        "pixel_fingerprint": "86952d8cd8e0f3a6"
+      }
+    },
+    {
+      "id": "a01-filament-delta-1024",
+      "title": "Filament delta — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/a01-filament-delta-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "a01-filament-delta",
+      "ordered_parent_identities": [
+        "7f9b9bdb8013828b0758432267b3278e"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "a02-woven-currents-1024",
+      "title": "Woven currents — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/a02-woven-currents-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "a02-woven-currents",
+      "ordered_parent_identities": [
+        "dc59c645eadabd99f3b1f5e77a02b79e"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "a03-orbital-ecology-1024",
+      "title": "Orbital ecology — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/a03-orbital-ecology-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "a03-orbital-ecology",
+      "ordered_parent_identities": [
+        "7ce745836b62882a9a3699dbae40d9c7"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "a04-vault-oblique-high-1024",
+      "title": "Oblique civic recursion — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/a04-vault-oblique-high-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "a04-vault-oblique-high",
+      "ordered_parent_identities": [
+        "f98bbf0dd44a793b8c8d6d3a1ca61094"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "a08-vascular-rings-1024",
+      "title": "Vascular gyre — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/a08-vascular-rings-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "a08-vascular-rings",
+      "ordered_parent_identities": [
+        "3ca2aa7aefbb43627994f665166307cb"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "b01-littoral-membranes-1024",
+      "title": "Littoral Membranes — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/b01-littoral-membranes-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "b01-littoral-membranes",
+      "ordered_parent_identities": [
+        "c18d0390e4e68be1d83e931e54e7bb90"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "p08-nested-courtyards-1024",
+      "title": "Nested Courtyards — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/p08-nested-courtyards-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "p08-nested-courtyards",
+      "ordered_parent_identities": [
+        "05429f1b65bf2080023e0915182bb1b5"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    },
+    {
+      "id": "m01-stream-relief-1024",
+      "title": "Stream Relief — 1024 edition",
+      "recipe_path": "examples/discovery/gallery/polished/m01-stream-relief-1024.amr",
+      "width": 1024,
+      "height": 1024,
+      "category": "polished",
+      "parent_work": "m01-stream-relief",
+      "ordered_parent_identities": [
+        "923095eaeefabed674b2b6d2f6bb5fe9"
+      ],
+      "intervention": {
+        "render_dimensions": {
+          "before": [
+            512,
+            512
+          ],
+          "after": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "review": "Pending actual full-resolution render and visual review; not counted as a separate gallery work"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "s01-excitable-islands",
+      "title": "Excitable islands",
+      "recipe_path": "examples/discovery/gallery/sequences/s01-excitable-islands.amr",
+      "width": 512,
+      "height": 512,
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54,
+        60,
+        66,
+        72,
+        78,
+        84,
+        90,
+        96
+      ],
+      "origin_path": "docs/artistic-discovery-001/founders/excitable-islands.amr",
+      "observation": "Explicit canonical tick observations; each frame is recomputed from deterministic state0. Later plateau observations are recorded separately, not counted as motion.",
+      "owner_artistic_admission": false
+    },
+    {
+      "id": "s02-mycelial-cartography",
+      "title": "Mycelial cartography",
+      "recipe_path": "examples/discovery/gallery/sequences/s02-mycelial-cartography.amr",
+      "width": 512,
+      "height": 512,
+      "ticks": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36
+      ],
+      "origin_path": "examples/discovery/mycelial-cartography.amr",
+      "observation": "Explicit canonical tick observations; each frame is recomputed from deterministic state0. Later plateau observations are recorded separately, not counted as motion.",
+      "owner_artistic_admission": false
+    },
+    {
+      "id": "s03-filament-delta",
+      "title": "Filament delta",
+      "recipe_path": "examples/discovery/gallery/sequences/s03-filament-delta.amr",
+      "width": 512,
+      "height": 512,
+      "ticks": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "origin_path": "examples/discovery/selected/a01-filament-delta.amr",
+      "observation": "Explicit canonical tick observations; each frame is recomputed from deterministic state0. Later plateau observations are recorded separately, not counted as motion.",
+      "owner_artistic_admission": false
+    }
+  ]
+}

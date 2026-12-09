@@ -1,0 +1,21 @@
+{
+  "schema": "artminer.parent-agent-review.v1",
+  "source_agent_ledger_commit": "21da5cd29e483a262d6bff84e8cca93ddbecba50",
+  "supervising_parent_review_context_commit": "82579917c6273bf61be74e86f092fc572a34b703",
+  "disposition": "Agent review only; owner artistic admission remains HOLD",
+  "retained_agent_selection_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rejected": [
+    {
+      "number": 6,
+      "title": "Root Compass",
+      "reason": "Too generic to earn a place in the final gallery; retain as a reviewed rejection, without padding the artwork count."
+    }
+  ],
+  "preservation": "The original six-work specialist shortlist and all rendered evidence remain as a historical record; supervising-parent selection contains five works."
+}

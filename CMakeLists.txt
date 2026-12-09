@@ -37,6 +37,7 @@ function(artminer_apply_warnings target_name)
             -Wall
             -Wextra
             -Wpedantic
+            -ffp-contract=off
             $<$<BOOL:${ARTMINER_WARNINGS_AS_ERRORS}>:-Werror>
         )
     endif()
@@ -115,7 +116,12 @@ foreach(source_file IN LISTS ARTMINER_ALGORITHM_FILES)
     string(SHA256 source_hash "${source_text}")
     string(APPEND ARTMINER_ALGORITHM_PAYLOAD "${source_file} ${source_hash}\n")
 endforeach()
-string(SHA256 ARTMINER_DISCOVERY_SOURCE_ID "${ARTMINER_ALGORITHM_PAYLOAD}")
+string(SHA256 ARTMINER_ALGORITHM_SOURCE_ID "${ARTMINER_ALGORITHM_PAYLOAD}")
+# Accepted Windows /fp:precise evaluates multiply/add separately. Some host
+# toolchains default to FMA contraction, which changes parameter rounding at
+# exact 1e-9 boundaries. Bind this execution policy as well as source text.
+string(SHA256 ARTMINER_DISCOVERY_SOURCE_ID
+    "artminer-fp-policy-1\n${ARTMINER_ALGORITHM_SOURCE_ID}\nseparate-multiply-add\n")
 target_compile_definitions(artminer_quarry PRIVATE ARTMINER_DISCOVERY_SOURCE_ID="${ARTMINER_DISCOVERY_SOURCE_ID}")
 execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     OUTPUT_VARIABLE ARTMINER_BUILD_ID OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
@@ -123,7 +129,12 @@ if(NOT ARTMINER_BUILD_ID)
     set(ARTMINER_BUILD_ID "source-archive")
 endif()
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/artminer-build-source.txt"
-    "git_head ${ARTMINER_BUILD_ID}\nalgorithm_source ${ARTMINER_DISCOVERY_SOURCE_ID}\n")
+    "git_head ${ARTMINER_BUILD_ID}\nalgorithm_source ${ARTMINER_DISCOVERY_SOURCE_ID}\ncode_source ${ARTMINER_ALGORITHM_SOURCE_ID}\nfloating_contract separate-multiply-add-v1\ncompiler ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}\n")
+
+# Source-bound arithmetic counterexample, captured on both actual platforms.
+add_executable(ArtMinerMutationProbe tools/discovery_mutation_probe.cpp)
+target_link_libraries(ArtMinerMutationProbe PRIVATE artminer_quarry)
+artminer_apply_warnings(ArtMinerMutationProbe)
 
 add_executable(ArtMinerDiscoveryCompatibilityTests tests/discovery_compatibility_test.cpp)
 target_link_libraries(ArtMinerDiscoveryCompatibilityTests PRIVATE artminer_core artminer_nodes artminer_quarry)

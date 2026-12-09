@@ -61,3 +61,9 @@ The helper was executed against two real five-candidate campaigns, one archive a
 Four copied-input adverse cases were also executed: a missing planned run, a TSV pixel-identity mismatch, a corrupted checkpoint checksum and a changed algorithm source. Each returned exit code 2 and retained explicit failed-or-missing entries. These tiny cases qualify the analysis helper and are excluded from the predeclared thirty-six-run artistic comparison.
 
 The measured artistic conclusions must come from the complete fixed campaign cohort and actual visual review. Passing this helper does not grant owner artistic admission.
+
+## Native Windows measurement compatibility
+
+The native Windows campaign runner records user/kernel CPU from GetProcessTimes on the retained launched-process handle. Its peak_rss_kib compatibility field is the observed native PeakWorkingSetSize divided by 1024; this is a Windows working-set high-water measurement and must retain its platform/method label when compared with Linux ru_maxrss evidence. Numeric field names remain compatible with this audit; they do not assert identical operating-system memory definitions.
+
+A timing record with complete_campaign_timing=false is rejected by the matched audit. Such a record measures only a resumed invocation, not the complete campaign's compute budget. Its receipts and checkpoint can still be valid; incomplete compute measurements must remain outside matched timing comparisons until the full attempt history is accounted for. Historical Linux timing records omit the marker and retain their existing full-invocation interpretation. Native stdout event times are pipe observations and may be delayed by CRT buffering; they are only upper bounds on availability.

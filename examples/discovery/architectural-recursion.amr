@@ -1,4 +1,4 @@
-# Nested civic voids
+# Oblique civic recursion
 # Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.
 amr 1
 evaluator 1
@@ -9,16 +9,16 @@ param "source" "frequency" f64 2.5
 param "source" "offset_x" f64 0.0
 param "source" "offset_y" f64 0.0
 node "recurrence" "core.discovery.recursive_fold" 1
-param "recurrence" "iterations" i64 10
-param "recurrence" "zoom" f64 3.6
-param "recurrence" "scale" f64 1.9
-param "recurrence" "rotation" f64 0.08
-param "recurrence" "offset_x" f64 0.9
-param "recurrence" "offset_y" f64 0.66
-param "recurrence" "source_coupling" f64 0.09
-param "recurrence" "trap_radius" f64 0.25
-param "recurrence" "sharpness" f64 26.0
-param "recurrence" "texture" f64 0.04
+param "recurrence" "iterations" i64 5
+param "recurrence" "zoom" f64 2.2
+param "recurrence" "scale" f64 1.75
+param "recurrence" "rotation" f64 0.32
+param "recurrence" "offset_x" f64 0.86
+param "recurrence" "offset_y" f64 0.61
+param "recurrence" "source_coupling" f64 0.0
+param "recurrence" "trap_radius" f64 0.24
+param "recurrence" "sharpness" f64 42.0
+param "recurrence" "texture" f64 0.0
 param "recurrence" "fold" enum "mirror"
 param "recurrence" "trap" enum "box"
 node "palette" "core.palette.gradient2" 1
@@ -38,6 +38,8 @@ edge "recurrence" "value" "colour" "source"
 edge "palette" "value" "colour" "palette"
 edge "colour" "value" "image" "source"
 output "main" "image" "value"
-meta "discovery.title" "Nested civic voids"
+meta "discovery.title" "Oblique civic recursion"
 meta "discovery.mechanism" "Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets."
-meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.disposition" "Experimental developed starting recipe; owner artistic admission pending"
+meta "discovery.developed_from" "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5 / examples/discovery/architectural-recursion.amr"
+meta "discovery.study" "systems-study-02 / vault-oblique-high"

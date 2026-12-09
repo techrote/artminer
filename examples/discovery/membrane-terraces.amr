@@ -1,4 +1,4 @@
-# Membrane terraces
+# Directional membrane terraces
 # Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries.
 amr 1
 evaluator 1
@@ -11,8 +11,8 @@ param "source" "octaves" i64 5
 param "source" "lacunarity" f64 2.0
 param "source" "gain" f64 0.5
 node "membrane" "core.discovery.coupled_lattice" 1
-param "membrane" "tick" i64 96
-param "membrane" "lattice_size" i64 128
+param "membrane" "tick" i64 64
+param "membrane" "lattice_size" i64 64
 param "membrane" "dt" f64 0.12
 param "membrane" "diffusion" f64 1.5
 param "membrane" "inhibitor_spread" f64 0.5
@@ -20,14 +20,14 @@ param "membrane" "recovery" f64 0.12
 param "membrane" "bias" f64 0.7
 param "membrane" "damping" f64 0.8
 param "membrane" "drive" f64 0.35
-param "membrane" "source_gain" f64 1.4
-param "membrane" "anisotropy" f64 0.0
+param "membrane" "source_gain" f64 2.0
+param "membrane" "anisotropy" f64 0.8
 param "membrane" "seed_noise" f64 0.08
-param "membrane" "contrast" f64 1.4
+param "membrane" "contrast" f64 1.7
 param "membrane" "boundary" enum "repeat"
-param "membrane" "observe" enum "difference"
+param "membrane" "observe" enum "activator"
 node "strata" "core.scalar.quantize" 1
-param "strata" "levels" i64 8
+param "strata" "levels" i64 12
 param "strata" "minimum" f64 0.0
 param "strata" "maximum" f64 1.0
 node "palette" "core.palette.default" 1
@@ -41,6 +41,8 @@ edge "strata" "value" "colour" "source"
 edge "palette" "value" "colour" "palette"
 edge "colour" "value" "image" "source"
 output "main" "image" "value"
-meta "discovery.title" "Membrane terraces"
+meta "discovery.title" "Directional membrane terraces"
 meta "discovery.mechanism" "Excitable activator/inhibitor fields evolve on an explicit lattice, then quantized levels expose their spatial phase boundaries."
-meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.disposition" "Experimental developed starting recipe; owner artistic admission pending"
+meta "discovery.developed_from" "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5 / examples/discovery/membrane-terraces.amr"
+meta "discovery.study" "systems-study-03 / terraces-anisotropic"

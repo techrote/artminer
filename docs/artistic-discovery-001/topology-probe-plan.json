@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "disposition": "Experimental / Draft / HOLD; targeted development of documented over-constraint failure",
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "renderer_git_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+  "parent_campaign": "woven-currents-20261208-archive",
+  "parent_candidate_index": 20,
+  "candidate_count": 24,
+  "seed": 424202,
+  "dimension": 128,
+  "workers": 1,
+  "families": [
+    "topology"
+  ],
+  "topology_budget": 1,
+  "generation_size": 16,
+  "structural_locks": [
+    "recurrence"
+  ],
+  "parameter_locks": [
+    "recurrence:fold",
+    "recurrence:trap",
+    "palette:a0",
+    "palette:a1",
+    "palette:r0",
+    "palette:r1",
+    "palette:g0",
+    "palette:g1",
+    "palette:b0",
+    "palette:b1"
+  ],
+  "allowed_prefixes": [],
+  "change_from_tight_followup": "Remove core.discovery.-only allowed-prefix restriction; all palette channels additionally locked. Preserve all rejected operations and require actual graph changes before claiming topology development."
+}

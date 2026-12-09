@@ -1,4 +1,4 @@
-# Self-woven organism
+# Adverse control: late self-woven organism
 # Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry.
 amr 1
 evaluator 1
@@ -63,4 +63,5 @@ edge "colour" "value" "image" "source"
 output "main" "image" "value"
 meta "discovery.title" "Self-woven organism"
 meta "discovery.mechanism" "Recovery-coupled membrane supplies ink; an independent recursive field supplies curl geometry."
-meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.disposition" "Adverse low-contrast control retained for reproducible development; not a selected artwork"
+meta "discovery.review" "Original late observation was nearly empty; studies03 and04 retain attempted improvements and rejected granular transport outcomes"

@@ -1,0 +1,755 @@
+{
+  "schema": "artminer.topology-probe-review.v1",
+  "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+  "manifest": "d92e2ff686a7e79f",
+  "plan": {
+    "version": 1,
+    "disposition": "Experimental / Draft / HOLD; targeted development of documented over-constraint failure",
+    "algorithm_source": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+    "renderer_git_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+    "parent_campaign": "woven-currents-20261208-archive",
+    "parent_candidate_index": 20,
+    "candidate_count": 24,
+    "seed": 424202,
+    "dimension": 128,
+    "workers": 1,
+    "families": [
+      "topology"
+    ],
+    "topology_budget": 1,
+    "generation_size": 16,
+    "structural_locks": [
+      "recurrence"
+    ],
+    "parameter_locks": [
+      "recurrence:fold",
+      "recurrence:trap",
+      "palette:a0",
+      "palette:a1",
+      "palette:r0",
+      "palette:r1",
+      "palette:g0",
+      "palette:g1",
+      "palette:b0",
+      "palette:b1"
+    ],
+    "allowed_prefixes": [],
+    "change_from_tight_followup": "Remove core.discovery.-only allowed-prefix restriction; all palette channels additionally locked. Preserve all rejected operations and require actual graph changes before claiming topology development."
+  },
+  "metrics": {
+    "committed": 24,
+    "budget": 24,
+    "complete": 1,
+    "founder_controls": 1,
+    "frame_attempts": 24,
+    "rendered_candidates": 24,
+    "complete_sample_frames": 24,
+    "attempts_on_unsuccessful_candidates": 0,
+    "render_rejected_candidates": 0,
+    "mutation_rejected_candidates": 0,
+    "unique_pixels": 21,
+    "exact_pixel_repeats": 3,
+    "unique_mutation_pixels": 21,
+    "near_duplicates": 6,
+    "initial_admissions": 12,
+    "rejected": 12,
+    "occupied_bins": 5,
+    "visited_bins": 5,
+    "total_bins": 64,
+    "mean_pairwise_descriptor_distance": 0.17532358650177912,
+    "median_nearest_descriptor_distance": 0.026060055089776317,
+    "occupied_coordinates": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "bin_candidate_counts": {
+      "0,0": 1,
+      "1,0": 20,
+      "2,0": 1,
+      "3,0": 1,
+      "7,7": 1
+    },
+    "disposition_counts": {
+      "archive-add": 7,
+      "archive-replace": 5,
+      "near-duplicate": 6,
+      "pareto-dominated": 6
+    },
+    "near_duplicate_rate": 0.25,
+    "coverage": 0.078125,
+    "novel_mutation_pixels": 20,
+    "observed_mutation_radius_min": 0.25,
+    "observed_mutation_radius_max": 0.25
+  },
+  "graph_checks": [
+    {
+      "index": 1,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-8811f9be229d8ca9": [
+          "core.scalar.threshold",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "tm-8811f9be229d8ca9",
+          "source"
+        ],
+        [
+          "tm-8811f9be229d8ca9",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "potential",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "disposition": "archive-add"
+    },
+    {
+      "index": 2,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-1fe511f5612942db": [
+          "core.scalar.transform.symmetry",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "tm-1fe511f5612942db",
+          "source"
+        ],
+        [
+          "tm-1fe511f5612942db",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "potential",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "disposition": "archive-add"
+    },
+    {
+      "index": 3,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.sdf.circle",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "archive-replace"
+    },
+    {
+      "index": 4,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.noise.value",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "archive-replace"
+    },
+    {
+      "index": 5,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-d31c29c276e72227": [
+          "core.scalar.transform.repeat",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "tm-d31c29c276e72227",
+          "source"
+        ],
+        [
+          "tm-d31c29c276e72227",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "potential",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "disposition": "archive-replace"
+    },
+    {
+      "index": 6,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-34a8a7928fddf3b0": [
+          "core.discovery.recursive_fold",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "tm-34a8a7928fddf3b0",
+          "source"
+        ],
+        [
+          "tm-34a8a7928fddf3b0",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "potential",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "disposition": "archive-replace"
+    },
+    {
+      "index": 7,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.noise.value",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "near-duplicate"
+    },
+    {
+      "index": 8,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-a244e76527ed4423": [
+          "core.scalar.pass",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "tm-a244e76527ed4423",
+          "source"
+        ],
+        [
+          "tm-a244e76527ed4423",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "potential",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "disposition": "near-duplicate"
+    },
+    {
+      "index": 9,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.noise.gradient",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "near-duplicate"
+    },
+    {
+      "index": 10,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "colour",
+          "source"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "transport",
+          "value",
+          "colour",
+          "source"
+        ]
+      ],
+      "disposition": "archive-add"
+    },
+    {
+      "index": 11,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.sdf.box",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "near-duplicate"
+    },
+    {
+      "index": 12,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-f675d09219556538": [
+          "core.scalar.pass",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "tm-f675d09219556538",
+          "value",
+          "colour",
+          "source"
+        ],
+        [
+          "transport",
+          "value",
+          "tm-f675d09219556538",
+          "source"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "transport",
+          "value",
+          "colour",
+          "source"
+        ]
+      ],
+      "disposition": "near-duplicate"
+    },
+    {
+      "index": 13,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.scalar.coord_y",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "pareto-dominated"
+    },
+    {
+      "index": 14,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "source": {
+          "before": [
+            "core.noise.gradient",
+            "1"
+          ],
+          "after": [
+            "core.sdf.circle",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "pareto-dominated"
+    },
+    {
+      "index": 15,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "source": {
+          "before": [
+            "core.noise.gradient",
+            "1"
+          ],
+          "after": [
+            "core.scalar.coord_y",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "near-duplicate"
+    },
+    {
+      "index": 16,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.noise.fbm",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "pareto-dominated"
+    },
+    {
+      "index": 17,
+      "parent_index": 6,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "source": {
+          "before": [
+            "core.noise.gradient",
+            "1"
+          ],
+          "after": [
+            "core.noise.fbm",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "pareto-dominated"
+    },
+    {
+      "index": 18,
+      "parent_index": 10,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "potential": {
+          "before": [
+            "core.noise.worley",
+            "1"
+          ],
+          "after": [
+            "core.scalar.angular",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "archive-add"
+    },
+    {
+      "index": 19,
+      "parent_index": 6,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "source",
+          "value",
+          "colour",
+          "source"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "transport",
+          "value",
+          "colour",
+          "source"
+        ]
+      ],
+      "disposition": "archive-add"
+    },
+    {
+      "index": 20,
+      "parent_index": 0,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-db090cc26395c1ef": [
+          "core.discovery.recursive_fold",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "potential",
+          "value",
+          "tm-db090cc26395c1ef",
+          "source"
+        ],
+        [
+          "tm-db090cc26395c1ef",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "potential",
+          "value",
+          "transport",
+          "potential"
+        ]
+      ],
+      "disposition": "archive-add"
+    },
+    {
+      "index": 21,
+      "parent_index": 6,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "source": {
+          "before": [
+            "core.noise.gradient",
+            "1"
+          ],
+          "after": [
+            "core.noise.value",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "pareto-dominated"
+    },
+    {
+      "index": 22,
+      "parent_index": 6,
+      "actual_graph_changed": true,
+      "added_nodes": {},
+      "removed_nodes": {},
+      "replaced_nodes": {
+        "source": {
+          "before": [
+            "core.noise.gradient",
+            "1"
+          ],
+          "after": [
+            "core.scalar.coord_y",
+            "1"
+          ]
+        }
+      },
+      "added_edges": [],
+      "removed_edges": [],
+      "disposition": "pareto-dominated"
+    },
+    {
+      "index": 23,
+      "parent_index": 6,
+      "actual_graph_changed": true,
+      "added_nodes": {
+        "tm-8e8e5e1524f4987e": [
+          "core.scalar.threshold",
+          "1"
+        ]
+      },
+      "removed_nodes": {},
+      "replaced_nodes": {},
+      "added_edges": [
+        [
+          "tm-8e8e5e1524f4987e",
+          "value",
+          "colour",
+          "source"
+        ],
+        [
+          "transport",
+          "value",
+          "tm-8e8e5e1524f4987e",
+          "source"
+        ]
+      ],
+      "removed_edges": [
+        [
+          "transport",
+          "value",
+          "colour",
+          "source"
+        ]
+      ],
+      "disposition": "archive-replace"
+    }
+  ],
+  "actual_changed_graphs": 23,
+  "explicit_locks_preserved": true,
+  "native_ordered_lineage_and_full_sampled_pixel_replays": 24,
+  "checkpoint_sha256": "62d31bba0adb91f983ac136fb79666a6404b3512c0a881881e318e5308f1e4f1",
+  "visual_status": "Actual alpha-correct contact and original512 output reviewed; candidate3 retained for parent visual review, candidate6 retained as mechanism study; owner HOLD",
+  "visual_rejections": [
+    {
+      "indices": [
+        10,
+        18,
+        19
+      ],
+      "reason": "Routing bypasses the protected recurrence's influence and produces visually trivial fields. Its locked node and incident edges remain unchanged; structural locks do not require the node to dominate the final output."
+    },
+    {
+      "indices": [
+        7,
+        8,
+        9,
+        11,
+        12,
+        15
+      ],
+      "reason": "Near-duplicate receipts are preserved; no extra gallery entries are claimed."
+    }
+  ],
+  "caveat": "This targeted probe changes founder count, mutation family, prefix restriction and palette locks relative to the128-candidate follow-up. It demonstrates legal topology development under the revised constraints; it is not an equal-budget causal comparison."
+}

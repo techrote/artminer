@@ -1,0 +1,40 @@
+amr 1
+evaluator 1
+seed 1108
+render 512 512 "reference"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "anisotropy" f64 0.43942986499999998
+param "membrane" "bias" f64 0.76717386200000004
+param "membrane" "boundary" enum "clamp"
+param "membrane" "contrast" f64 1.2675792480000001
+param "membrane" "damping" f64 0.78753939900000003
+param "membrane" "diffusion" f64 1.282674825
+param "membrane" "drive" f64 0.40319086700000001
+param "membrane" "dt" f64 0.13039627600000001
+param "membrane" "inhibitor_spread" f64 0.30466265300000001
+param "membrane" "lattice_size" i64 256
+param "membrane" "observe" enum "difference"
+param "membrane" "recovery" f64 0.051491248000000003
+param "membrane" "seed_noise" f64 0
+param "membrane" "source_gain" f64 1.2742256219999999
+param "membrane" "tick" i64 128
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "cool"
+node "source" "core.noise.worley" 1
+param "source" "distance_scale" f64 0.87244683899999997
+param "source" "frequency" f64 7.7359535360000002
+edge "colour" "value" "image" "source"
+edge "membrane" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "source" "value" "membrane" "source"
+output "main" "image" "value"
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.mechanism" "Two-field excitable lattice with source-conditioned forcing, recovery coupling and explicit synchronous fixed ticks."
+meta "discovery.source" "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87"
+meta "discovery.title" "Excitable islands"
+meta "development.parent" "396ec32770d0523160c5ca3355903c90"
+meta "development.kind" "documented parameter edit; not a Quarry mutation receipt"
+meta "development.change" "membrane/lattice_size i64 128 -> 256; render remains 512x512"

@@ -1,0 +1,41 @@
+# Orbital ecology
+# Ring-trap hierarchy steered by a low-frequency multiscale field.
+amr 1
+evaluator 1
+seed 1103
+render 1024 1024 "reference"
+node "source" "core.noise.fbm" 1
+param "source" "basis" enum "gradient"
+param "source" "frequency" f64 2.0
+param "source" "octaves" i64 5
+param "source" "lacunarity" f64 2.0
+param "source" "gain" f64 0.5
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "iterations" i64 10
+param "recurrence" "zoom" f64 3.3
+param "recurrence" "scale" f64 1.8
+param "recurrence" "rotation" f64 0.31
+param "recurrence" "offset_x" f64 0.85
+param "recurrence" "offset_y" f64 0.55
+param "recurrence" "source_coupling" f64 0.5
+param "recurrence" "trap_radius" f64 0.42
+param "recurrence" "sharpness" f64 28.0
+param "recurrence" "texture" f64 0.12
+param "recurrence" "fold" enum "kaleidoscope"
+param "recurrence" "trap" enum "ring"
+node "palette" "core.palette.default" 1
+param "palette" "preset" enum "cool"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "recurrence" "source"
+edge "recurrence" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "main" "image" "value"
+meta "discovery.title" "Orbital ecology"
+meta "discovery.mechanism" "Ring-trap hierarchy steered by a low-frequency multiscale field."
+meta "discovery.disposition" "Experimental agent selection; owner artistic admission pending"
+meta "discovery.selection" "A03 / systems-selected-01"
+meta "edition.parent" "7ce745836b62882a9a3699dbae40d9c7"
+meta "edition.change" "Explicit render dimensions512x512 to1024x1024; same graph parameters; independently reviewed output required"

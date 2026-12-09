@@ -1,0 +1,185 @@
+{
+  "format": "artminer-system-studies-1",
+  "name": "systems-study-05",
+  "dimension": 192,
+  "canonical_observation": "stored recipe ticks",
+  "owner_artistic_admission": false,
+  "purpose": "Resolve noisy transport in study04 by using smoother potentials or shallower recurrence, with fixed source-coordinate organization.",
+  "specimens": [
+    {
+      "id": "drift-loom",
+      "name": "drift-loom",
+      "base": "systems-study-04 coordinate source / potential interaction",
+      "changes": {
+        "transport": {
+          "steps": 36,
+          "step_size": 0.018,
+          "curl": 1.2,
+          "attraction": 0,
+          "decay": 0.995,
+          "accumulation": "average"
+        }
+      },
+      "reason": "Parallel strands transported through a smooth circulating gradient field",
+      "recipe": "# linear-civic-weave\n# Coordinate fields transported through a shallow recursive potential.\namr 1\nevaluator 1\nseed 201004\nrender 512 512 \"reference\"\nnode \"coordinate\" \"core.scalar.coord_x\" 1\nnode \"pattern\" \"core.scalar.transform.repeat\" 1\nparam \"pattern\" \"x_count\" i64 12\nparam \"pattern\" \"y_count\" i64 1\nnode \"potential\" \"core.noise.gradient\" 1\nparam \"potential\" \"frequency\" f64 2.0\nparam \"potential\" \"offset_x\" f64 0.0\nparam \"potential\" \"offset_y\" f64 0.0\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 36\nparam \"transport\" \"step_size\" f64 0.018\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.995\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.02\nparam \"palette\" \"b0\" f64 0.03\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.85\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.88\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"coordinate\" \"value\" \"pattern\" \"source\"\nedge \"pattern\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"linear-civic-weave\"\nmeta \"discovery.disposition\" \"Experimental study; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "aaf3f2b7532d39a93ecf86d3f4c21704",
+      "expected_pixels": "a7182a515b0cf611",
+      "observed_render_ms": 232.825086,
+      "review": {
+        "decision": "select",
+        "reason": "Smooth potential reveals continuous ridges, channels and coherent fibre flow."
+      }
+    },
+    {
+      "id": "drift-carved",
+      "name": "drift-carved",
+      "base": "systems-study-04 coordinate source / potential interaction",
+      "changes": {
+        "transport": {
+          "steps": 36,
+          "step_size": 0.018,
+          "curl": 1.2,
+          "attraction": 0,
+          "decay": 0.995,
+          "accumulation": "minimum"
+        }
+      },
+      "reason": "Dark strand carving along the same continuous field",
+      "recipe": "# linear-civic-weave\n# Coordinate fields transported through a shallow recursive potential.\namr 1\nevaluator 1\nseed 201004\nrender 512 512 \"reference\"\nnode \"coordinate\" \"core.scalar.coord_x\" 1\nnode \"pattern\" \"core.scalar.transform.repeat\" 1\nparam \"pattern\" \"x_count\" i64 12\nparam \"pattern\" \"y_count\" i64 1\nnode \"potential\" \"core.noise.gradient\" 1\nparam \"potential\" \"frequency\" f64 2.0\nparam \"potential\" \"offset_x\" f64 0.0\nparam \"potential\" \"offset_y\" f64 0.0\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 36\nparam \"transport\" \"step_size\" f64 0.018\nparam \"transport\" \"curl\" f64 1.2\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.995\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"minimum\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.02\nparam \"palette\" \"b0\" f64 0.03\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.85\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.88\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"coordinate\" \"value\" \"pattern\" \"source\"\nedge \"pattern\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"linear-civic-weave\"\nmeta \"discovery.disposition\" \"Experimental study; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "0ad3deab1c729eb07aeb3d4a2f7b65f9",
+      "expected_pixels": "5bb480e9a7327c41",
+      "observed_render_ms": 206.007888,
+      "review": {
+        "decision": "reject",
+        "reason": "Dark carving leaves too much near-black strip texture."
+      }
+    },
+    {
+      "id": "radial-loom",
+      "name": "radial-loom",
+      "base": "systems-study-04 coordinate source / potential interaction",
+      "changes": {
+        "pattern": {
+          "turns": 5
+        },
+        "transport": {
+          "steps": 40,
+          "step_size": 0.015,
+          "curl": 1.1,
+          "decay": 0.995,
+          "accumulation": "average"
+        }
+      },
+      "reason": "Angular sectors reorganized into broad lamellar flow",
+      "recipe": "# angular-civic-weave\n# Coordinate fields transported through a shallow recursive potential.\namr 1\nevaluator 1\nseed 201004\nrender 512 512 \"reference\"\nnode \"pattern\" \"core.scalar.angular\" 1\nparam \"pattern\" \"center_x\" f64 0.5\nparam \"pattern\" \"center_y\" f64 0.5\nparam \"pattern\" \"turns\" f64 5.0\nparam \"pattern\" \"phase\" f64 0.1\nnode \"potential\" \"core.noise.gradient\" 1\nparam \"potential\" \"frequency\" f64 2.0\nparam \"potential\" \"offset_x\" f64 0.0\nparam \"potential\" \"offset_y\" f64 0.0\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 40\nparam \"transport\" \"step_size\" f64 0.015\nparam \"transport\" \"curl\" f64 1.1\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.995\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.02\nparam \"palette\" \"b0\" f64 0.03\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.85\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.88\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"pattern\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"angular-civic-weave\"\nmeta \"discovery.disposition\" \"Experimental study; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "956730c0ed11e719cd748af9858279ac",
+      "expected_pixels": "6784c27bdb3db9c9",
+      "observed_render_ms": 379.090716,
+      "review": {
+        "decision": "select",
+        "reason": "Angular source and smooth flow create broad interlocking sheets, distinct from strand-based work."
+      }
+    },
+    {
+      "id": "stream-braid",
+      "name": "stream-braid",
+      "base": "systems-study-04 coordinate source / potential interaction",
+      "changes": {
+        "pattern": {
+          "x_count": 18
+        },
+        "transport": {
+          "steps": 40,
+          "step_size": 0.02,
+          "curl": -1.3,
+          "attraction": 0.2,
+          "decay": 0.995,
+          "accumulation": "average"
+        }
+      },
+      "reason": "Parallel strands follow several coherent flow scales",
+      "recipe": "# linear-civic-weave\n# Coordinate fields transported through a shallow recursive potential.\namr 1\nevaluator 1\nseed 201004\nrender 512 512 \"reference\"\nnode \"coordinate\" \"core.scalar.coord_x\" 1\nnode \"pattern\" \"core.scalar.transform.repeat\" 1\nparam \"pattern\" \"x_count\" i64 18\nparam \"pattern\" \"y_count\" i64 1\nnode \"potential\" \"core.noise.fbm\" 1\nparam \"potential\" \"basis\" enum \"gradient\"\nparam \"potential\" \"frequency\" f64 1.5\nparam \"potential\" \"octaves\" i64 3\nparam \"potential\" \"lacunarity\" f64 2.0\nparam \"potential\" \"gain\" f64 0.35\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 40\nparam \"transport\" \"step_size\" f64 0.02\nparam \"transport\" \"curl\" f64 -1.3\nparam \"transport\" \"attraction\" f64 0.2\nparam \"transport\" \"decay\" f64 0.995\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.02\nparam \"palette\" \"b0\" f64 0.03\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.85\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.88\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"coordinate\" \"value\" \"pattern\" \"source\"\nedge \"pattern\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"linear-civic-weave\"\nmeta \"discovery.disposition\" \"Experimental study; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "9d63ed52e9884222eefe1509e68e62e3",
+      "expected_pixels": "c875b78b9da59231",
+      "observed_render_ms": 244.820146,
+      "review": {
+        "decision": "reserve",
+        "reason": "Coherent multi-scale flow, but closely related to selected drift loom."
+      }
+    },
+    {
+      "id": "shallow-civic-strands",
+      "name": "shallow-civic-strands",
+      "base": "systems-study-04 coordinate source / potential interaction",
+      "changes": {
+        "pattern": {
+          "x_count": 6
+        },
+        "potential": {
+          "iterations": 2,
+          "sharpness": 5,
+          "zoom": 2.4,
+          "scale": 1.6,
+          "rotation": 0.25,
+          "trap_radius": 0.35
+        },
+        "transport": {
+          "steps": 24,
+          "step_size": 0.008,
+          "curl": 1,
+          "decay": 0.99
+        }
+      },
+      "reason": "Broad shallow potential cells preserve organized strand direction",
+      "recipe": "# linear-civic-weave\n# Coordinate fields transported through a shallow recursive potential.\namr 1\nevaluator 1\nseed 201004\nrender 512 512 \"reference\"\nnode \"coordinate\" \"core.scalar.coord_x\" 1\nnode \"pattern\" \"core.scalar.transform.repeat\" 1\nparam \"pattern\" \"x_count\" i64 6\nparam \"pattern\" \"y_count\" i64 1\nnode \"control\" \"core.scalar.constant\" 1\nparam \"control\" \"value\" f64 0.5\nnode \"potential\" \"core.discovery.recursive_fold\" 1\nparam \"potential\" \"iterations\" i64 2\nparam \"potential\" \"zoom\" f64 2.4\nparam \"potential\" \"scale\" f64 1.6\nparam \"potential\" \"rotation\" f64 0.25\nparam \"potential\" \"offset_x\" f64 0.86\nparam \"potential\" \"offset_y\" f64 0.61\nparam \"potential\" \"source_coupling\" f64 0.0\nparam \"potential\" \"trap_radius\" f64 0.35\nparam \"potential\" \"sharpness\" f64 5.0\nparam \"potential\" \"texture\" f64 0.0\nparam \"potential\" \"fold\" enum \"mirror\"\nparam \"potential\" \"trap\" enum \"box\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 24\nparam \"transport\" \"step_size\" f64 0.008\nparam \"transport\" \"curl\" f64 1.0\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.99\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.02\nparam \"palette\" \"b0\" f64 0.03\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.85\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.88\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"coordinate\" \"value\" \"pattern\" \"source\"\nedge \"control\" \"value\" \"potential\" \"source\"\nedge \"pattern\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"linear-civic-weave\"\nmeta \"discovery.disposition\" \"Experimental study; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "0527561dacef8392ef7a1a7bed44104d",
+      "expected_pixels": "66f37831cfbdac9b",
+      "observed_render_ms": 276.016178,
+      "review": {
+        "decision": "reserve",
+        "reason": "Shallow potential gives coherent displaced cells; choose angular sibling for a stronger broad composition."
+      }
+    },
+    {
+      "id": "shallow-angular",
+      "name": "shallow-angular",
+      "base": "systems-study-04 coordinate source / potential interaction",
+      "changes": {
+        "pattern": {
+          "turns": 4
+        },
+        "potential": {
+          "iterations": 2,
+          "sharpness": 5,
+          "zoom": 2.4,
+          "scale": 1.6,
+          "rotation": 0.25,
+          "trap_radius": 0.35
+        },
+        "transport": {
+          "steps": 24,
+          "step_size": 0.008,
+          "curl": 1,
+          "decay": 0.99
+        }
+      },
+      "reason": "Angular sectors respond to broad shallow recursive cells",
+      "recipe": "# angular-civic-weave\n# Coordinate fields transported through a shallow recursive potential.\namr 1\nevaluator 1\nseed 201004\nrender 512 512 \"reference\"\nnode \"pattern\" \"core.scalar.angular\" 1\nparam \"pattern\" \"center_x\" f64 0.5\nparam \"pattern\" \"center_y\" f64 0.5\nparam \"pattern\" \"turns\" f64 4.0\nparam \"pattern\" \"phase\" f64 0.1\nnode \"control\" \"core.scalar.constant\" 1\nparam \"control\" \"value\" f64 0.5\nnode \"potential\" \"core.discovery.recursive_fold\" 1\nparam \"potential\" \"iterations\" i64 2\nparam \"potential\" \"zoom\" f64 2.4\nparam \"potential\" \"scale\" f64 1.6\nparam \"potential\" \"rotation\" f64 0.25\nparam \"potential\" \"offset_x\" f64 0.86\nparam \"potential\" \"offset_y\" f64 0.61\nparam \"potential\" \"source_coupling\" f64 0.0\nparam \"potential\" \"trap_radius\" f64 0.35\nparam \"potential\" \"sharpness\" f64 5.0\nparam \"potential\" \"texture\" f64 0.0\nparam \"potential\" \"fold\" enum \"mirror\"\nparam \"potential\" \"trap\" enum \"box\"\nnode \"transport\" \"core.discovery.curl_transport\" 1\nparam \"transport\" \"steps\" i64 24\nparam \"transport\" \"step_size\" f64 0.008\nparam \"transport\" \"curl\" f64 1.0\nparam \"transport\" \"attraction\" f64 0.0\nparam \"transport\" \"decay\" f64 0.99\nparam \"transport\" \"mix\" f64 1.0\nparam \"transport\" \"boundary\" enum \"repeat\"\nparam \"transport\" \"accumulation\" enum \"average\"\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"r0\" f64 0.015\nparam \"palette\" \"g0\" f64 0.02\nparam \"palette\" \"b0\" f64 0.03\nparam \"palette\" \"a0\" f64 1.0\nparam \"palette\" \"r1\" f64 0.85\nparam \"palette\" \"g1\" f64 0.9\nparam \"palette\" \"b1\" f64 0.88\nparam \"palette\" \"a1\" f64 1.0\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nedge \"control\" \"value\" \"potential\" \"source\"\nedge \"pattern\" \"value\" \"transport\" \"source\"\nedge \"potential\" \"value\" \"transport\" \"potential\"\nedge \"transport\" \"value\" \"colour\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"colour\" \"value\" \"image\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"discovery.title\" \"angular-civic-weave\"\nmeta \"discovery.disposition\" \"Experimental study; no artistic admission\"\n",
+      "expected_recipe_fingerprint": "fcd34c8231a9a2d8b5e59154edd15fb3",
+      "expected_pixels": "01f4b3a0edcd1931",
+      "observed_render_ms": 148.939859,
+      "review": {
+        "decision": "select",
+        "reason": "Angular sectors and shallow recursive potential produce clear layered civic cells."
+      }
+    }
+  ],
+  "evidence": {
+    "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5",
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable_sha256": "304f1adce0e6994beeeeffcd8f6ded7ba049b9c4c89dab98807ac307453fd541",
+    "render_count": 6,
+    "unique_canonical_pixel_identities": 6,
+    "timing_context": "Shared host CPU running source636 hosted Release binary. Contact inspected directly. Timings are not isolated."
+  }
+}

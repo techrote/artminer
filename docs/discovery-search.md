@@ -84,7 +84,7 @@ Constructed fixtures test hierarchy sensitivity, quarter-turn anisotropy/hierarc
 
 ## Checkpoint, recovery and source changes
 
-The immutable manifest embeds all founder recipes, settings, source identity and catalogue identity. The source identity is the normalized algorithm-source hash supplied by CMake, independent of unrelated UI/evidence files. Catalogue identity records node IDs, semantic versions, typed ports, parameter domains/defaults/mutation hints and relations.
+The immutable manifest embeds all founder recipes, settings, source identity and catalogue identity. The source identity binds the normalized algorithm-source hash and declared separate-multiply-add floating-point contract supplied by CMake, independent of unrelated UI/evidence files. Windows retains its accepted /fp:precise build; research builds explicitly disable implicit multiply/add contraction. The earlier experimental host FMA checkpoints retain their original identity and are rejected by the revised build. Standalone recipes and all accepted Windows semantic versions remain unchanged. This policy binding is not a universal promise about every platform math library; exact cross-platform campaign replay is a separate executed qualification gate. Catalogue identity records node IDs, semantic versions, typed ports, parameter domains/defaults/mutation hints and relations.
 
 A complete epoch is written to a sibling staging file and atomically replaces `<manifest>.checkpoint`. Windows uses MoveFileExW with replacement and write-through. A cancelled or interrupted in-flight epoch never publishes a partial committed prefix. Progress callbacks occur after checkpoint publication. Cancellation commits the whole started epoch, then stops before selecting another frontier.
 
@@ -115,7 +115,7 @@ No persistent discovery thumbnail cache is required by the engine. Regeneration 
 
 The concurrency estimate includes the canonical evaluator's 32-byte-per-pixel-per-node estimate, sampled frame buffers, descriptor buffers, a 16 MiB per-worker allowance, and an explicit previous-state tick multiplier where a feedback boundary is present. It uses the configured maximum graph size when topology edits are enabled. A job exceeding it is refused with instructions to lower workers, dimensions, graph bounds or feedback ticks. This is an admission estimate, not an OS-enforced process-RSS guarantee; report measured peak memory separately. The existing evaluator limits and the new operators' work limits remain active.
 
-Allocation or thread-start failure returns an error while retaining the last complete checkpoint. Actual render attempts, unique sampled pixel identities, duplicates and rejected candidates remain countable.
+Allocation failures caught by the run/evaluator guards and thread-start failures retain the last complete checkpoint. Comprehensive out-of-memory containment is not qualified: the worker copies its sampled recipe before entering the evaluator try block, so an allocation failure there can terminate the process. Recovery uses the last committed complete epoch, as with other process interruption. Actual render attempts, unique sampled pixel identities, duplicates and rejected candidates remain countable.
 
 ## Matched baseline and experimental interpretation
 
