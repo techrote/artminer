@@ -93,7 +93,7 @@ The twelve editable recipes under `examples/discovery/` are starting systems for
 
 | Recipe | Main interaction |
 | --- | --- |
-| architectural-recursion.amr | Mirror fold + source-conditioned box orbit traps |
+| architectural-recursion.amr | Shallow oblique mirror fold + clear box orbit-trap hierarchy |
 | crystalline-recursion.amr | Kaleidoscopic hierarchy + cellular source + cross traps |
 | orbital-ecology.amr | Ring hierarchy + multiscale coupling |
 | dendritic-estuary.amr | Density-conditioned network + directional growth |
@@ -103,13 +103,15 @@ The twelve editable recipes under `examples/discovery/` are starting systems for
 | excitable-islands.amr | Cellular forcing + anisotropic membrane |
 | membrane-terraces.amr | Coupled dynamics + quantized phase boundaries |
 | living-vaults.amr | Recursive geometry conditioning an evolving membrane |
-| self-woven-organism.amr | Coupled membrane transported through recursive flow |
+| self-woven-organism.amr | Adverse low-contrast control: coupled membrane transported through recursive flow |
 | underground-atlas.amr | Architectural recurrence conditioning network sites |
 
-Temporal seeds contain meaningful stored ticks. Sampling tick zero shows reset states; choose a deliberate observation such as 64, 96 or 128. Tick and lattice size are not silently changed by parameter mutation; artists can edit them explicitly.
+Temporal seeds carry explicit stored observations. Excitable islands now uses the visually developed tick64 branch; the membrane and civic starters use reviewed earlier/directional observations. The original636 founders remain embedded in the experiment and campaign evidence. Direct fixed-tick sampling at zero reconstructs reset states; the studio's one-frame tick-zero convention instead requests the stored observation and is labelled visibly. Tick and lattice size are not silently changed by parameter mutation; artists can edit them explicitly.
 
 ## Qualification
 
 `tests/discovery_systems_test.cpp` covers deterministic replay after serialization and storage-order changes, seed sensitivity, exact transport identities, reset/nonmonotonic observations, cache eviction, common material/export tick behavior, mutation locks, every declared single-parameter boundary, unsupported versions, malformed fields, graph types/cycles, one-cell rasters and resource rejection. Existing growth/motion goldens remain intact.
 
-The local executor reset and later went offline before this implementation's build completed. No local pass, visual selection or native performance result is inferred from source inspection. Exact-source Windows CI, actual rendered selections and owner acceptance are recorded separately in the integrated mission evidence.
+The first integrated source eaa7886258faad7fe9368c3cd677890764066fec passed all34 Windows Debug and Release tests in [CIrun48186351162](https://github.com/techrote/artminer/actions/runs/48186351162). Source63695a874ed6b6c926d0f4d11e32edde6cb4d9a5 passed the nine applicable research/core tests in [CIrun48187628804](https://github.com/techrote/artminer/actions/runs/48187628804), and its actual Release evaluator produced the recorded studies. These are named historical checkpoints; the integrated mission report records the final exact-source gates.
+
+[Systems curation and development](artistic-discovery-001/SYSTEMS-CURATION.md) links the editable selected works, actual raw study receipts, temporal plateaus, material compatibility observations, rejected mechanisms and concrete native lock/excavation workflows. No physical-GPU performance or owner artistic admission is inferred from these CPU renders.

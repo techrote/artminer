@@ -45,7 +45,10 @@
           "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5"
         }
       ],
-      "recipe_path": "examples/discovery/selected/a01-filament-delta.amr"
+      "recipe_path": "examples/discovery/selected/a01-filament-delta.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a02-woven-currents",
@@ -85,7 +88,10 @@
           "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5"
         }
       ],
-      "recipe_path": "examples/discovery/selected/a02-woven-currents.amr"
+      "recipe_path": "examples/discovery/selected/a02-woven-currents.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a03-orbital-ecology",
@@ -125,7 +131,10 @@
           "source_commit": "63695a874ed6b6c926d0f4d11e32edde6cb4d9a5"
         }
       ],
-      "recipe_path": "examples/discovery/selected/a03-orbital-ecology.amr"
+      "recipe_path": "examples/discovery/selected/a03-orbital-ecology.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a04-vault-oblique-high",
@@ -172,7 +181,10 @@
         "owner_admitted": false,
         "reason": "Low-depth, unmixed geometry exposes nested rotated civic cells and a clear boundary hierarchy."
       },
-      "recipe_path": "examples/discovery/selected/a04-vault-oblique-high.amr"
+      "recipe_path": "examples/discovery/selected/a04-vault-oblique-high.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a05-vault-gentle-tiers",
@@ -219,7 +231,10 @@
         "owner_admitted": false,
         "reason": "Gentle expansion turns repeated box traps into a dense orthogonal woven structure."
       },
-      "recipe_path": "examples/discovery/selected/a05-vault-gentle-tiers.amr"
+      "recipe_path": "examples/discovery/selected/a05-vault-gentle-tiers.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a06-lamellae-expanding",
@@ -267,7 +282,10 @@
         "owner_admitted": false,
         "reason": "Circular recurrence combined with outward and circulating integration produces broad spiral layers across the canvas."
       },
-      "recipe_path": "examples/discovery/selected/a06-lamellae-expanding.amr"
+      "recipe_path": "examples/discovery/selected/a06-lamellae-expanding.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a07-lamellae-convergent",
@@ -309,11 +327,15 @@
       "width": 512,
       "height": 512,
       "review": {
-        "decision": "provisional-agent-selection",
+        "decision": "development-failure",
         "owner_admitted": false,
-        "reason": "Convergent transport draws a recursive scaffold into a faceted folded shell."
+        "reason": "Large opaque facets overwhelm the structure; preserve as a development failure."
       },
-      "recipe_path": "examples/discovery/selected/a07-lamellae-convergent.amr"
+      "recipe_path": "examples/discovery/selected/a07-lamellae-convergent.amr",
+      "supervising_review": {
+        "status": "rejected",
+        "reason": "Large opaque facets overwhelm the structure; preserve as a development failure."
+      }
     },
     {
       "id": "a08-vascular-rings",
@@ -355,7 +377,10 @@
         "owner_admitted": false,
         "reason": "A growing network conditions circular recurrence before curl deposition, producing a compact marbled branching body."
       },
-      "recipe_path": "examples/discovery/selected/a08-vascular-rings.amr"
+      "recipe_path": "examples/discovery/selected/a08-vascular-rings.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a09-vascular-vaults",
@@ -398,7 +423,10 @@
         "owner_admitted": false,
         "reason": "Network-conditioned box recurrence and deposition form a carved mechanical aggregate with explicit internal layers."
       },
-      "recipe_path": "examples/discovery/selected/a09-vascular-vaults.amr"
+      "recipe_path": "examples/discovery/selected/a09-vascular-vaults.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a10-drift-loom",
@@ -439,7 +467,10 @@
         "owner_admitted": false,
         "reason": "Parallel coordinate strands organize into continuous ridges and channels under a smooth circulating field."
       },
-      "recipe_path": "examples/discovery/selected/a10-drift-loom.amr"
+      "recipe_path": "examples/discovery/selected/a10-drift-loom.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a11-radial-loom",
@@ -482,7 +513,10 @@
         "owner_admitted": false,
         "reason": "Angular sectors transported through smooth flow create broad interlocking sheets with a distinct large-scale composition."
       },
-      "recipe_path": "examples/discovery/selected/a11-radial-loom.amr"
+      "recipe_path": "examples/discovery/selected/a11-radial-loom.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     },
     {
       "id": "a12-shallow-angular",
@@ -532,7 +566,10 @@
         "owner_admitted": false,
         "reason": "Angular fields responding to a shallow recursive potential produce layered civic cells and broad tonal planes."
       },
-      "recipe_path": "examples/discovery/selected/a12-shallow-angular.amr"
+      "recipe_path": "examples/discovery/selected/a12-shallow-angular.amr",
+      "supervising_review": {
+        "status": "retained-or-under-final-review"
+      }
     }
   ],
   "evidence": {
@@ -541,8 +578,17 @@
     "executable_sha256": "304f1adce0e6994beeeeffcd8f6ded7ba049b9c4c89dab98807ac307453fd541",
     "render_count": 12,
     "unique_canonical_pixel_identities": 12,
-    "timing_context": "Shared host CPU using hosted Release artifact. All twelve final512 outputs and their bounded192 presentation contact inspected; selected founder works also inspected at1024. Timing values are not isolated and are not GPU/UI performance.",
+    "timing_context": "Shared host CPU using hosted Release artifact. The twelve512 outputs were reviewed together on the bounded192 presentation contact; founder works01/02/03 were separately inspected at1024, and A08 separately at512. Timings are not isolated and are not GPU/UI performance.",
     "independent_replay": "The1024 filament founder was re-executed in a separate process and exactly reproduced b8e86cfd35e2e52f. Supervising parent performs final independent selection/replay."
   },
-  "counting_policy": "These are twelve structurally distinct provisional works. Related depth/palette variants, failed saturation and repeated temporal endpoints are retained in experiment ledgers and excluded from this selection."
+  "counting_policy": "These are twelve structurally distinct provisional works. Related depth/palette variants, failed saturation and repeated temporal endpoints are retained in experiment ledgers and excluded from this selection.",
+  "supervising_review": {
+    "status": "Independent contact review completed; no owner artistic admission",
+    "rejected": [
+      "a07-lamellae-convergent"
+    ],
+    "reason": "Large opaque facets overwhelm the structure; preserve as a development failure.",
+    "notes": "A02 remains useful as a clear seed-system example. A08 was separately inspected at512 by specialist A and is available for parent review."
+  },
+  "provisional_retained_count": 11
 }

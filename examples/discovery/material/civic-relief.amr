@@ -1,0 +1,89 @@
+# Living vaults
+# Architectural orbit traps condition a spatially coupled excitable membrane rather than merely recolouring the seed.
+amr 1
+evaluator 1
+seed 1110
+render 512 512 "reference"
+node "source" "core.noise.gradient" 1
+param "source" "frequency" f64 3.0
+param "source" "offset_x" f64 0.0
+param "source" "offset_y" f64 0.0
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "iterations" i64 4
+param "recurrence" "zoom" f64 2.2
+param "recurrence" "scale" f64 1.75
+param "recurrence" "rotation" f64 0.16
+param "recurrence" "offset_x" f64 0.86
+param "recurrence" "offset_y" f64 0.61
+param "recurrence" "source_coupling" f64 0.0
+param "recurrence" "trap_radius" f64 0.24
+param "recurrence" "sharpness" f64 18.0
+param "recurrence" "texture" f64 0.0
+param "recurrence" "fold" enum "mirror"
+param "recurrence" "trap" enum "box"
+node "membrane" "core.discovery.coupled_lattice" 1
+param "membrane" "tick" i64 32
+param "membrane" "lattice_size" i64 128
+param "membrane" "dt" f64 0.12
+param "membrane" "diffusion" f64 0.6
+param "membrane" "inhibitor_spread" f64 0.35
+param "membrane" "recovery" f64 0.1
+param "membrane" "bias" f64 0.7
+param "membrane" "damping" f64 0.8
+param "membrane" "drive" f64 0.23
+param "membrane" "source_gain" f64 2.0
+param "membrane" "anisotropy" f64 0.0
+param "membrane" "seed_noise" f64 0.03
+param "membrane" "contrast" f64 0.9
+param "membrane" "boundary" enum "repeat"
+param "membrane" "observe" enum "difference"
+node "palette" "core.palette.gradient2" 1
+param "palette" "r0" f64 0.025
+param "palette" "g0" f64 0.03
+param "palette" "b0" f64 0.09
+param "palette" "a0" f64 1.0
+param "palette" "r1" f64 0.91
+param "palette" "g1" f64 0.76
+param "palette" "b1" f64 0.5
+param "palette" "a1" f64 1.0
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+edge "source" "value" "recurrence" "source"
+edge "recurrence" "value" "membrane" "source"
+edge "membrane" "value" "colour" "source"
+edge "palette" "value" "colour" "palette"
+edge "colour" "value" "image" "source"
+output "albedo" "image" "value"
+meta "discovery.title" "Civic relief"
+meta "discovery.mechanism" "Architectural orbit traps condition a spatially coupled excitable membrane rather than merely recolouring the seed."
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+node "material-height" "core.material.height_from_image" 1
+param "material-height" "channel" enum "luminance"
+param "material-height" "minimum" f64 0.0
+param "material-height" "maximum" f64 1.0
+param "material-height" "invert" enum "no"
+node "material-height-image" "core.material.height_image" 1
+node "material-normal" "core.material.normal_from_height" 1
+param "material-normal" "filter" enum "sobel"
+param "material-normal" "edge" enum "clamp"
+param "material-normal" "strength" f64 3.0
+param "material-normal" "texel_scale" f64 0.04
+param "material-normal" "handedness" enum "right"
+param "material-normal" "convention" enum "opengl"
+edge "image" "value" "material-height" "source"
+edge "material-height" "height" "material-height-image" "height"
+edge "material-height" "height" "material-normal" "height"
+output "height" "material-height-image" "value"
+output "normal" "material-normal" "value"
+node "directional-height" "core.material.height_from_image" 1
+param "directional-height" "channel" enum "r"
+param "directional-height" "minimum" f64 0.1
+param "directional-height" "maximum" f64 0.9
+param "directional-height" "invert" enum "no"
+node "directional-image" "core.material.height_image" 1
+edge "material-normal" "value" "directional-height" "source"
+edge "directional-height" "height" "directional-image" "height"
+output "main" "directional-image" "value"
+meta "discovery.material_observation" "Sobel normal x component remapped as directional relief; not a complete lighting model"
+meta "discovery.material_classification" "reject-gallery"
