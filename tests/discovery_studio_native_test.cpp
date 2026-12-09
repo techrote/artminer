@@ -16,6 +16,10 @@
 #include "platform/windows/browser_store.hpp"
 #include "quarry/discovery.hpp"
 
+#ifndef ARTMINER_TEST_SOURCE_DIR
+#error ARTMINER_TEST_SOURCE_DIR must identify the checked-out source for native example qualification
+#endif
+
 namespace {
 int failures = 0;
 void expect(const bool value, const std::string_view message) {
@@ -145,6 +149,60 @@ bool capture_window(const HWND window, const std::filesystem::path& path) {
     if (bitmap != nullptr) DeleteObject(bitmap); if (memory != nullptr) DeleteDC(memory); if (screen != nullptr) ReleaseDC(window, screen);
     return captured;
 }
+void exercise_new_system_studio(const std::filesystem::path& root) {
+    using namespace artminer;
+    const auto source = std::filesystem::path(u8"" ARTMINER_TEST_SOURCE_DIR) / L"examples" / L"discovery" / L"woven-currents.amr";
+    const auto text = core::read_local_text_file(source);
+    expect(text.is_ok(), "source-matched woven-currents example is readable");
+    if (text.is_error()) return;
+    const auto parsed = core::parse_recipe(text.value());
+    expect(parsed.is_ok() && core::validate_recipe(parsed.value()).empty(), "actual new-system example is graph-valid");
+    if (parsed.is_error()) return;
+    const auto original = core::semantic_fingerprint(parsed.value());
+    auto workspace = platform::windows::PortableWorkspace::open(root);
+    expect(workspace.is_ok(), "new-system native workspace opens");
+    if (workspace.is_error()) return;
+    expect(workspace.value().ensure_layout().is_ok(), "new-system native workspace layout is writable");
+    std::optional<core::Recipe> adopted;
+    const HWND window = app::open_discovery_window(nullptr, workspace.value().layout(), parsed.value(), {},
+        [&](core::Recipe recipe) { adopted = std::move(recipe); });
+    expect(window != nullptr, "new-system studio opens its actual native window");
+    if (window == nullptr) return;
+    SetWindowPos(window, nullptr, 0, 0, 1024, 768, SWP_NOMOVE | SWP_NOZORDER);
+    set_edit(window, L"Budget", L"8"); set_edit(window, L"Side", L"64"); set_edit(window, L"Workers", L"1");
+    click(window, L"New search");
+    expect(wait_until([&]() { return IsWindowEnabled(find(window, L"New search")) != FALSE; }),
+        "eight-specimen search of recursive-fold and curl-transport operators completes natively");
+    const auto paths = manifests(root);
+    expect(paths.size() == 1U, "new-system search records a separate manifest");
+    if (paths.size() == 1U) {
+        const auto snapshot = quarry::read_discovery_snapshot(paths.front());
+        expect(snapshot.is_ok() && snapshot.value().complete && snapshot.value().candidates.size() == 8U,
+            "new-system native campaign has eight authoritative receipts");
+        click(window, L"Edit selected"); click(window, L"Favourite");
+        expect(adopted.has_value() && std::any_of(adopted->nodes.begin(), adopted->nodes.end(),
+            [](const auto& item) { return item.type_id.starts_with("core.discovery."); }),
+            "native promotion retains the new expressive operators in an editable graph");
+        if (adopted && snapshot.is_ok()) {
+            verify_sample_receipt(*adopted, snapshot.value(), "stored", 0U, 1U, 1U, 64U);
+            expect(adopted->render.width == parsed.value().render.width && adopted->render.height == parsed.value().render.height,
+                "new-system promotion preserves the recorded full output dimensions");
+        }
+        const auto favourites = platform::windows::load_favourites(workspace.value().layout().recipes);
+        expect(favourites.is_ok() && !favourites.value().empty(), "new-system favourite reopens through the ordinary store");
+        if (favourites.is_ok() && !favourites.value().empty() && snapshot.is_ok()) {
+            verify_sample_receipt(favourites.value().front().recipe, snapshot.value(), "stored", 0U, 1U, 1U, 64U);
+        }
+    }
+    expect(core::semantic_fingerprint(parsed.value()) == original, "new-system search never mutates its source example");
+    // Keep pumping while the bounded progressive selected/parent views finish.
+    // This screenshot is evidence for visual review, not a frame-rate assertion.
+    const auto paint_deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
+    (void)wait_until([&]() { return std::chrono::steady_clock::now() >= paint_deadline; }, 5);
+    std::cout << "native_woven_screenshot=" << (capture_window(window, L"discovery-studio-woven.bmp") ? "captured" : "unavailable-on-runner") << '\n';
+    SendMessageW(window, WM_CLOSE, 0U, 0);
+    expect(wait_until([&]() { return !IsWindow(window); }), "new-system window closes after bounded preview work");
+}
 }  // namespace
 
 int main() {
@@ -247,6 +305,7 @@ int main() {
         expect(snapshot.is_ok() && !snapshot.value().candidates.empty() && !snapshot.value().complete,
             "closing an active campaign preserves a valid incomplete checkpoint for resume");
     }
+    exercise_new_system_studio(root / L"new-system");
     std::filesystem::remove_all(root, error);
     if (failures != 0) { std::cerr << failures << " native studio tests failed\n"; return 1; }
     std::cout << "Native studio: controls, canonical search, Unicode checkpoint, promotion, export, cancel/resume, history and close passed\n";

@@ -101,6 +101,17 @@ void cache_bounds_and_identity() {
     expect(pool.submit(a).is_ok(), "ordinary still admitted"); const auto still = wait(pool);
     expect(!still.empty() && !zero.empty() && still.front().key != zero.front().key, "still and explicit tick zero have separate identity");
 }
+void alpha_presentation_preserves_canonical_pixels() {
+    artminer::nodes::Image source; source.width = 4U; source.height = 1U;
+    source.rgba = {255U, 80U, 20U, 0U, 200U, 100U, 50U, 128U, 12U, 34U, 56U, 255U, 255U, 255U, 255U, 1U};
+    const auto original = source.rgba;
+    const auto fingerprint = artminer::nodes::image_fingerprint(source);
+    const std::vector<artminer::core::u8> expected{0U, 0U, 0U, 255U, 25U, 50U, 100U, 255U, 56U, 34U, 12U, 255U, 1U, 1U, 1U, 255U};
+    expect(artminer::app::composite_preview_bgra(source) == expected,
+        "black display handles transparent, half-alpha, opaque and faint pixels with BGRA channel order");
+    expect(source.rgba == original && artminer::nodes::image_fingerprint(source) == fingerprint,
+        "display compositing preserves cached canonical RGBA bytes and fingerprint");
+}
 void browser_display_preserves_recipe() {
     auto full = recipe(); full.render.width = 2048U; full.render.height = 1536U;
     const auto recorded = artminer::core::serialize_recipe_canonical(full);
@@ -129,7 +140,7 @@ void input_limits() {
 }
 }  // namespace
 int main() {
-    canonical_and_worker_equivalence(); stale_generation_and_shutdown(); cache_bounds_and_identity(); browser_display_preserves_recipe(); input_limits();
+    canonical_and_worker_equivalence(); stale_generation_and_shutdown(); cache_bounds_and_identity(); alpha_presentation_preserves_canonical_pixels(); browser_display_preserves_recipe(); input_limits();
     if (failures != 0) { std::cerr << failures << " discovery preview tests failed\n"; return 1; }
     std::cout << "Discovery preview worker: canonical pixels, worker equivalence, eviction, stale pages and cancellation passed\n";
     return 0;

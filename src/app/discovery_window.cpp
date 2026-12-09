@@ -712,11 +712,8 @@ void poll(State& state) {
         if (result.generation != state.preview_generation || result.slot >= state.visuals.size()) continue;
         auto& visual = state.visuals[result.slot]; visual.error = widen(result.error);
         if (result.image) {
-            visual.width = result.image->width; visual.height = result.image->height; visual.bgra.resize(result.image->rgba.size());
-            for (std::size_t offset = 0U; offset + 3U < visual.bgra.size(); offset += 4U) {
-                visual.bgra[offset] = result.image->rgba[offset + 2U]; visual.bgra[offset + 1U] = result.image->rgba[offset + 1U];
-                visual.bgra[offset + 2U] = result.image->rgba[offset]; visual.bgra[offset + 3U] = result.image->rgba[offset + 3U];
-            }
+            visual.width = result.image->width; visual.height = result.image->height;
+            visual.bgra = composite_preview_bgra(*result.image);
         }
         const int id = result.slot < kPageSize ? tile_first + static_cast<int>(result.slot) : (result.slot == kSelectedSlot ? preview_selected : (result.slot == kParentASlot ? preview_parent_a : preview_parent_b));
         InvalidateRect(control(state, id), nullptr, FALSE);
@@ -798,7 +795,7 @@ void create_controls(State& state) {
     (void)make_control(state, lock_summary, L"STATIC", L"", SS_LEFTNOWORDWRAP, 920, 145, 255, 22);
     (void)make_control(state, status, L"STATIC", state.last_status.c_str(), SS_LEFTNOWORDWRAP, 8, 177, 1160, 22);
     (void)make_control(state, progress_bar, PROGRESS_CLASSW, L"", 0U, 8, 203, 1160, 10);
-    label(state, L"1 frame + tick 0 = stored recipe observation; otherwise explicit ticks.", 8, 214, 1160);
+    label(state, L"1 frame + tick 0 = stored recipe observation; otherwise explicit ticks. Images displayed on black.", 8, 214, 1160);
     for (std::size_t slot = 0U; slot < kPageSize; ++slot) {
         (void)make_control(state, tile_first + static_cast<int>(slot), L"BUTTON", L"", BS_OWNERDRAW | BS_NOTIFY | WS_TABSTOP, 8, kGridTop, 100, 100);
     }

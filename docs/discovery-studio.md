@@ -85,7 +85,11 @@ Archive tiles are rendered canonically at the exact sampled dimensions. The
 large selected view and parent views are canonical CPU previews at 320- and
 128-pixel maximum side lengths respectively. These display samples are not
 claimed to have the same pixel fingerprint as the search sample or full-size
-export. No GPU approximation is used as discovery evidence.
+export. Native images are explicitly displayed over black. GDI thumbnails
+composite straight RGBA into an opaque display copy, and the D3D11 window copy
+shader composites at presentation. Cached canonical RGBA bytes, fingerprints,
+offscreen evaluator results and exported alpha remain unchanged. No GPU
+approximation is used as discovery evidence.
 
 After promotion, the ordinary browser caps unsupported-GPU CPU displays at a
 384-pixel maximum side length. Its title and status explicitly identify the CPU
@@ -131,6 +135,8 @@ produce an error; the UI does not guess a replacement identity.
 The portable discovery-preview regression executable checks canonical pixel
 equality, one/four-worker equivalence, cache deletion and eviction, distinct
 still/tick cache keys, replaced-page rejection, cancellation and input limits.
+A four-pixel alpha fixture verifies transparent, half-alpha, opaque and faint
+pixels on black without modifying canonical image bytes or fingerprints.
 It also verifies that bounding a browser CPU display preserves the complete
 original serialized recipe and changes only temporary output dimensions.
 
@@ -145,6 +151,13 @@ valid incomplete checkpoint after the window drains its workers. It also checks 
 1024 by 768 window, matching the smaller desktop encountered on the CI runner. It attempts a PrintWindow BMP capture for visual
 review and explicitly reports when runner capture is unavailable. This is a
 native interaction test, not a physical-GPU or 60 Hz performance qualification.
+
+A second, isolated native interaction loads the actual source-matched
+woven-currents example, searches eight 64-pixel specimens with one worker,
+promotes a graph retaining the new discovery operators, persists a favourite
+and verifies its standalone observation receipt. It captures
+`discovery-studio-woven.bmp` for direct review of new-system artwork in the
+ordinary studio controls. The original radial-fixture regression remains intact.
 
 Physical desktop readability, long authoring sessions and owner artistic
 acceptance remain separate evaluation gates.
