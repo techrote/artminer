@@ -3,6 +3,35 @@ param(
     [string]$Report = "build/portable-extraction-evidence.json"
 )
 $ErrorActionPreference = "Stop"
+Add-Type -TypeDefinition @"
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+public static class ArtMinerLaunchWindow {
+    public delegate bool WindowCallback(IntPtr window, IntPtr state);
+    [DllImport("user32.dll")] public static extern bool EnumWindows(WindowCallback callback, IntPtr state);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr window, StringBuilder text, int count);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr window, StringBuilder text, int count);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr window, uint message, IntPtr wparam, IntPtr lparam);
+    [DllImport("kernel32.dll", SetLastError=true)] public static extern bool GetExitCodeProcess(IntPtr process, out uint code);
+    public static IntPtr Find(int processId) {
+        IntPtr found=IntPtr.Zero;
+        EnumWindows((window,state) => {
+            uint pid; GetWindowThreadProcessId(window,out pid);
+            if (pid==(uint)processId) {
+                var name=new StringBuilder(256);GetClassName(window,name,name.Capacity);
+                if (name.ToString()=="ArtMinerSpecimenBrowserWindow") { found=window;return false; }
+            }
+            return true;
+        },IntPtr.Zero);
+        return found;
+    }
+    public static string Title(IntPtr window) {
+        var text=new StringBuilder(1024);GetWindowText(window,text,text.Capacity);return text.ToString();
+    }
+}
+"@
 $repo = (Resolve-Path ".").Path
 $zip = (Resolve-Path $Archive).Path
 $expected = (& git rev-parse HEAD).Trim()
@@ -48,24 +77,33 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Extracted temporal export failed" }
     & $env:ComSpec /d /c (Join-Path $package "000PLAY.bat")
     if ($LASTEXITCODE -ne 0) { throw "Launcher failed" }
-    $deadline = [DateTime]::UtcNow.AddSeconds(20)
+    $deadline = [DateTime]::UtcNow.AddSeconds(30)
     $launched = $null
+    $browserWindow = [IntPtr]::Zero
     do {
         $launched = Get-Process -Name ArtMiner -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | Select-Object -First 1
-        if ($launched) { $launched.Refresh(); if ($launched.MainWindowHandle -ne 0) { break } }
+        if ($launched) {
+            $processHandle = $launched.Handle
+            $browserWindow = [ArtMinerLaunchWindow]::Find($launched.Id)
+            if ($browserWindow -ne [IntPtr]::Zero) { break }
+        }
         Start-Sleep -Milliseconds 100
     } while ([DateTime]::UtcNow -lt $deadline)
-    if (!$launched -or $launched.MainWindowHandle -eq 0) { throw "Launcher did not create an ordinary native application window" }
-    $windowTitle = $launched.MainWindowTitle
-    $null = $launched.CloseMainWindow()
+    if (!$launched -or $browserWindow -eq [IntPtr]::Zero) { throw "Launcher did not create ArtMinerSpecimenBrowserWindow" }
+    $windowTitle = [ArtMinerLaunchWindow]::Title($browserWindow)
+    Write-Output ("LAUNCH_WINDOW class=ArtMinerSpecimenBrowserWindow title=" + $windowTitle + " pid=" + $launched.Id + " hwnd=" + $browserWindow)
+    if (![ArtMinerLaunchWindow]::PostMessage($browserWindow,0x0010,[IntPtr]::Zero,[IntPtr]::Zero)) { throw "Could not close native browser window" }
     if (!$launched.WaitForExit(10000)) { Stop-Process -Id $launched.Id; throw "Launched application did not close normally" }
-    if ($launched.ExitCode -ne 0) { throw "Launched application exited with error" }
+    [uint32]$nativeExitCode = 0
+    if (![ArtMinerLaunchWindow]::GetExitCodeProcess($processHandle,[ref]$nativeExitCode)) { throw "Could not read retained process exit code" }
+    Write-Output ("LAUNCH_EXIT code=" + $nativeExitCode)
+    if ($nativeExitCode -ne 0) { throw ("Launched application exited with code " + $nativeExitCode) }
 } finally { Pop-Location }
 $evidence = [ordered]@{
     source_commit=$expected; archive_sha256=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
     extracted_path=$package; working_directory=$elsewhere; unicode_path=$true
     workspace_output=$workspace.Trim(); executable_version=$version.Trim(); recipe_count=$recipeCount
-    launcher_window_title=$windowTitle; launcher_closed_normally=$true
+    launcher_window_title=$windowTitle; launcher_window_class="ArtMinerSpecimenBrowserWindow"; launcher_exit_code=$nativeExitCode; launcher_closed_normally=$true
     canonical_still_render=$true; temporal_frames=3; inventory=$inventory
     limitation="Hosted Windows native startup and controls; no physical GPU, display calibration or owner artistic admission."
 }
