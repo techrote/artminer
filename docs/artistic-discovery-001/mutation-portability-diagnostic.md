@@ -28,3 +28,13 @@ Exit status 0 means all supplied parameter cases matched, 1 means at least one d
 ## Local qualification
 
 The extractor exported all 95 parameter cases from the actual failed checkpoint and retained its exact manifest identity bc9776e3c86cbb31 and source token b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87. The C++ file was checked with GCC C++20 strict warnings and syntax-only compilation. Cross-platform results are recorded separately after execution.
+
+## Confirmed Linux contraction counterexample
+
+The actual af722 Linux executable (artifact 16233256232, SHA256 d3aca3d466501a738defb21178c92512b860f5cbcc79271d1d2c15a78a1fa138) contains vfmadd213sd at address 0x12584c in core::mutate_recipe_parameters. It fuses the last multiplication of the linear delta with addition of the current parameter. The independently downloaded executable replayed all 96 candidates of the failed campaign on Linux.
+
+For candidate 22, source.offset_x starts at -42403.939347714 and has span 2000000, strength 0.18 and PCG draw 3858976562. The coefficient after signed_unit * 0.5 * strength is exactly hexadecimal 0x1.25cc174851eb8p-4. Separate multiplication and addition yield 101051.7394915225, whose scaled value is exactly 101051739491522.5 and rounds to 101051.739491523. Explicit fma yields 101051.73949152249, whose scaled value is 101051739491522.48 and rounds to the recorded 101051.739491522. Candidate 78 supplies a second concrete instance with the same mechanism.
+
+The tiny standalone tools/discovery_mutation_scalar_probe.cpp forces separate operations through a volatile intermediate and compares them with explicit std::fma. GCC 14.2.0 at -O3 reproduces both differences. The complete input recipes, AML records, instruction excerpt and exact decimal/hexadecimal output are recorded in mutation-portability-linux-counterexample.json. The Windows first-difference probe is still pending; its outcome must be recorded before attributing the complete gate failure to this mechanism.
+
+Compiler arithmetic policy is therefore part of reproducibility evidence. Equal source digests alone do not establish cross-toolchain mutation equivalence. The accepted Windows operator arithmetic and strict archive validation remain unchanged.
