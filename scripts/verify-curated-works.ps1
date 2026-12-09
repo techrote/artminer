@@ -323,4 +323,3 @@ try {
     $report.active_item = $script:ActiveItem
     Write-JsonFile $reportPath $report
 }
-
