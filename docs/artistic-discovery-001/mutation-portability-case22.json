@@ -1,0 +1,26 @@
+{
+  "schema": "artminer.parameter-mutation-scalar-case.v1",
+  "execution_source_identity": "dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197",
+  "arithmetic_policy": "separate-multiply-add-v1",
+  "case_index": 22,
+  "parent_fingerprint": "9bd3a72c22adcd0da1921106a0b169d8",
+  "operator_version": 1,
+  "operation_seed": "17452683708703465810",
+  "strength": 0.18,
+  "expected_parameter": {
+    "node": "source",
+    "name": "offset_x",
+    "value": 101051.739491523
+  },
+  "native_child_fingerprint": null,
+  "parent_recipe": "amr 1\nevaluator 1\nseed 1101\nrender 512 512 \"reference\"\nnode \"colour\" \"core.colour.from_palette\" 1\nparam \"colour\" \"mode\" enum \"linear\"\nnode \"image\" \"core.image.from_colour\" 1\nnode \"palette\" \"core.palette.gradient2\" 1\nparam \"palette\" \"a0\" f64 0.95426364200000002\nparam \"palette\" \"a1\" f64 1\nparam \"palette\" \"b0\" f64 0.12749572300000001\nparam \"palette\" \"b1\" f64 0.858082079\nparam \"palette\" \"g0\" f64 0\nparam \"palette\" \"g1\" f64 0.96861496800000002\nparam \"palette\" \"r0\" f64 0\nparam \"palette\" \"r1\" f64 0.84404687099999998\nnode \"recurrence\" \"core.discovery.recursive_fold\" 1\nparam \"recurrence\" \"fold\" enum \"kaleidoscope\"\nparam \"recurrence\" \"iterations\" i64 8\nparam \"recurrence\" \"offset_x\" f64 0.73643742199999995\nparam \"recurrence\" \"offset_y\" f64 0.82781276800000003\nparam \"recurrence\" \"rotation\" f64 0.23915600000000001\nparam \"recurrence\" \"scale\" f64 2.0143726599999998\nparam \"recurrence\" \"sharpness\" f64 35.085387656000002\nparam \"recurrence\" \"source_coupling\" f64 0.017833091999999998\nparam \"recurrence\" \"texture\" f64 0.011141008000000001\nparam \"recurrence\" \"trap\" enum \"cross\"\nparam \"recurrence\" \"trap_radius\" f64 0.33268825600000002\nparam \"recurrence\" \"zoom\" f64 2.719701981\nnode \"source\" \"core.noise.value\" 1\nparam \"source\" \"frequency\" f64 2.2841690749999999\nparam \"source\" \"offset_x\" f64 -42403.939347713997\nparam \"source\" \"offset_y\" f64 -58122.647255659002\nedge \"colour\" \"value\" \"image\" \"source\"\nedge \"palette\" \"value\" \"colour\" \"palette\"\nedge \"recurrence\" \"value\" \"colour\" \"source\"\nedge \"source\" \"value\" \"recurrence\" \"source\"\noutput \"main\" \"image\" \"value\"\nmeta \"artminer.mutation.kind\" \"parameter\"\nmeta \"artminer.mutation.operator\" \"1\"\nmeta \"artminer.mutation.parent\" \"e4e9c2e67a1f045fcdb261d2b1f6b65a\"\nmeta \"artminer.mutation.seed\" \"12810469407110901141\"\nmeta \"artminer.mutation.strength\" \"0.17999999999999999\"\nmeta \"discovery.disposition\" \"Experimental starting recipe; no artistic admission\"\nmeta \"discovery.index\" \"8\"\nmeta \"discovery.manifest\" \"bc9776e3c86cbb31\"\nmeta \"discovery.mechanism\" \"Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets.\"\nmeta \"discovery.operation\" \"parameters\"\nmeta \"discovery.source\" \"b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87\"\nmeta \"discovery.title\" \"Nested civic voids\"\n",
+  "reference_evidence": {
+    "historical_manifest": "bc9776e3c86cbb31",
+    "historical_parent_index": 8,
+    "historical_source_identity": "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87",
+    "historical_fma_child_fingerprint": "5d0f791ed5921637697263928fe8da0e",
+    "historical_fma_value": 101051.739491522,
+    "receipt": "docs/artistic-discovery-001/mutation-portability-linux-counterexample.json"
+  },
+  "contract": "The scalar expected value is fixed by the accepted separate-operation policy. Preserve any failure as evidence. The full native child identity is recorded by the probe, not guessed or substituted. This fixture is a new core-mutation invocation on an unchanged valid recipe; it does not import or relabel the historical discovery checkpoint."
+}

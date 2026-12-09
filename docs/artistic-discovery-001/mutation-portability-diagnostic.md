@@ -38,3 +38,18 @@ For candidate 22, source.offset_x starts at -42403.939347714 and has span 200000
 The tiny standalone tools/discovery_mutation_scalar_probe.cpp forces separate operations through a volatile intermediate and compares them with explicit std::fma. GCC 14.2.0 at -O3 reproduces both differences. The complete input recipes, AML records, instruction excerpt and exact decimal/hexadecimal output are recorded in mutation-portability-linux-counterexample.json. The Windows first-difference probe is still pending; its outcome must be recorded before attributing the complete gate failure to this mechanism.
 
 Compiler arithmetic policy is therefore part of reproducibility evidence. Equal source digests alone do not establish cross-toolchain mutation equivalence. The accepted Windows operator arithmetic and strict archive validation remain unchanged.
+
+## Source-bound candidate22 regression and native observation
+
+The existing discovery_search_test now embeds the exact historical parent8, verifies parent semantic fingerprint 9bd3a72c22adcd0da1921106a0b169d8, and invokes parameter mutation operator1 with seed17452683708703465810 and strength0.18. It requires source.offset_x to equal 101051.739491523 exactly. It leaves every pre-existing expected value, operator version and engine algorithm unchanged. A failure remains evidence and is not grounds to edit the expected value.
+
+The equivalent machine-readable input is mutation-portability-case22.json. Its execution source is explicitly dc1b67f7cb581567a6d64b06d7a5173cad3d527827795bf57db311e5cbe1d197 under separate-multiply-add-v1. Its parent recipe is unchanged historical input, with original provenance preserved. It does not import the old checkpoint or relabel its source identity.
+
+```text
+python scripts/prepare_discovery_mutation_case.py docs/artistic-discovery-001/mutation-portability-case22.json scalar-diagnostic
+ArtMinerMutationProbe --scalar-case scalar-diagnostic/case.txt
+```
+
+The probe strictly requires the case's execution-source identity to match its compiled libraries. It writes native-22.amr, native-22.aml and native-22.json, preserving the actually observed full child identity and exact scalar result. The complete native child fingerprint is deliberately not prefilled in the case. Exit0 requires the fixed expected scalar; exit1 preserves a mismatch, and exit2 indicates malformed input or another diagnostic error. Prior observations are never overwritten.
+
+For the old-package fresh-directory campaign experiment, scripts/compare_discovery_checkpoints.py accepts two byte-identical manifests with equal complete candidate counts. It independently checks both text/checksum schemas, reports the first changed candidate and fields, and preserves both full child recipes, AML records and immediate parent recipes. This remains a forensic comparison. It does not bypass native archive validation.

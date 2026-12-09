@@ -10,6 +10,7 @@
 #include <iostream>
 #include <limits>
 #include <locale>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -99,10 +100,81 @@ void scalar_trace(const core::Recipe& parent, const core::LineageRecord& record,
     number("candidate", candidate); number("scaled", candidate * 1000000000.0);
     number("rounded", std::round(candidate * 1000000000.0) / 1000000000.0);
 }
+int scalar_case(const std::filesystem::path& path) {
+    std::ifstream input(path); input.imbue(std::locale::classic());
+    std::string magic, source, parent_name, parent_fingerprint, node_id, parameter;
+    core::u32 index = 0U, version = 0U; core::u64 seed = 0U;
+    double strength = 0.0, expected = 0.0;
+    const auto label = [&](const std::string_view wanted) {
+        std::string token;
+        if (!(input >> token) || token != wanted) { throw std::runtime_error("malformed scalar case field"); }
+    };
+    if (!(input >> magic) || magic != "ARTMINER_MUTATION_SCALAR_CASE_1") { throw std::runtime_error("malformed scalar case"); }
+    label("source"); input >> source;
+    label("index"); input >> index;
+    label("parent"); input >> std::quoted(parent_name);
+    label("parent_fingerprint"); input >> parent_fingerprint;
+    label("operator"); input >> version;
+    label("seed"); input >> seed;
+    label("strength"); input >> strength;
+    label("parameter"); input >> std::quoted(node_id) >> std::quoted(parameter) >> expected;
+    if (!input || !std::isfinite(strength) || !std::isfinite(expected)) { throw std::runtime_error("invalid scalar case numeric input"); }
+    input >> std::ws;
+    if (!input.eof()) { throw std::runtime_error("trailing scalar case input"); }
+    if (source != quarry::discovery_source_identity()) { throw std::runtime_error("scalar case uses another canonical source"); }
+    const auto parent = read_recipe(path.parent_path() / parent_name);
+    if (core::semantic_fingerprint(parent) != parent_fingerprint) { throw std::runtime_error("scalar case parent identity mismatch"); }
+    auto child = core::mutate_recipe_parameters(parent, seed, version, strength, {});
+    if (child.is_error()) { throw std::runtime_error(child.error().message); }
+    const auto record = core::make_parameter_mutation_lineage_record(child.value(), parent, seed, version, strength, {});
+    bool found = false; double observed = 0.0;
+    for (const auto& node : child.value().nodes) {
+        if (node.id != node_id) { continue; }
+        for (const auto& assignment : node.parameters) {
+            if (assignment.name != parameter) { continue; }
+            const auto* real = std::get_if<double>(&assignment.value);
+            if (real == nullptr) { throw std::runtime_error("scalar case target is not a real parameter"); }
+            observed = *real; found = true;
+        }
+    }
+    if (!found) { throw std::runtime_error("scalar case target parameter is absent"); }
+    const auto prefix = path.parent_path() / ("native-" + std::to_string(index));
+    const auto write = [&](const std::string_view extension, const std::string& data) {
+        auto output_path = prefix; output_path += extension;
+        if (std::filesystem::exists(output_path)) { throw std::runtime_error("refusing to overwrite prior native scalar observation"); }
+        std::ofstream output(output_path, std::ios::binary);
+        output << data;
+        if (!output) { throw std::runtime_error("cannot preserve native scalar observation"); }
+    };
+    write(".amr", core::serialize_recipe_canonical(child.value()));
+    write(".aml", core::serialize_lineage_record(record));
+    std::ostringstream report; report.imbue(std::locale::classic()); report << std::setprecision(17);
+    report << "{\n  \"schema\": \"artminer.parameter-mutation-native-observation.v1\",\n"
+           << "  \"source_identity\": " << std::quoted(source) << ",\n"
+           << "  \"index\": " << index << ",\n"
+           << "  \"parent_fingerprint\": " << std::quoted(parent_fingerprint) << ",\n"
+           << "  \"operator_version\": " << version << ",\n"
+           << "  \"operation_seed\": " << std::quoted(std::to_string(seed)) << ",\n"
+           << "  \"strength\": " << strength << ",\n"
+           << "  \"node\": " << std::quoted(node_id) << ",\n"
+           << "  \"parameter\": " << std::quoted(parameter) << ",\n"
+           << "  \"expected_value\": " << expected << ",\n"
+           << "  \"observed_value\": " << observed << ",\n"
+           << "  \"native_child_fingerprint\": " << std::quoted(core::semantic_fingerprint(child.value())) << ",\n"
+           << "  \"matches_expected\": " << (observed == expected ? "true" : "false") << "\n}\n";
+    write(".json", report.str());
+    std::cout << "SCALAR_CASE " << index << " parent=" << parent_fingerprint
+              << " native_child=" << core::semantic_fingerprint(child.value())
+              << " matches_expected=" << (observed == expected ? 1 : 0) << '\n';
+    number("expected", expected); number("observed", observed);
+    scalar_trace(parent, record, node_id, parameter);
+    return observed == expected ? 0 : 1;
+}
 }
 int main(const int argc, char* argv[]) {
     try {
-        if (argc != 2) { throw std::runtime_error("usage: ArtMinerMutationProbe <cases.txt>"); }
+        if (argc == 3 && std::string_view(argv[1]) == "--scalar-case") { return scalar_case(std::filesystem::path(argv[2])); }
+        if (argc != 2) { throw std::runtime_error("usage: ArtMinerMutationProbe <cases.txt> | --scalar-case <case.txt>"); }
         const std::filesystem::path path(argv[1]);
         std::ifstream input(path); input.imbue(std::locale::classic());
         std::string magic, source; std::size_t count = 0U;

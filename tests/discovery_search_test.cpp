@@ -83,6 +83,88 @@ nodes::Image grey(const std::size_t size, const int mode) {
     }
     return image;
 }
+void parameter_mutation_portability_regression() {
+    // Historical candidate22 parent8. This guards the accepted separate
+    // multiplication/addition policy without changing operator1 or old goldens.
+    // A failure is a portability finding; do not replace the expected value.
+    auto parent = core::parse_recipe(R"AMR(amr 1
+evaluator 1
+seed 1101
+render 512 512 "reference"
+node "colour" "core.colour.from_palette" 1
+param "colour" "mode" enum "linear"
+node "image" "core.image.from_colour" 1
+node "palette" "core.palette.gradient2" 1
+param "palette" "a0" f64 0.95426364200000002
+param "palette" "a1" f64 1
+param "palette" "b0" f64 0.12749572300000001
+param "palette" "b1" f64 0.858082079
+param "palette" "g0" f64 0
+param "palette" "g1" f64 0.96861496800000002
+param "palette" "r0" f64 0
+param "palette" "r1" f64 0.84404687099999998
+node "recurrence" "core.discovery.recursive_fold" 1
+param "recurrence" "fold" enum "kaleidoscope"
+param "recurrence" "iterations" i64 8
+param "recurrence" "offset_x" f64 0.73643742199999995
+param "recurrence" "offset_y" f64 0.82781276800000003
+param "recurrence" "rotation" f64 0.23915600000000001
+param "recurrence" "scale" f64 2.0143726599999998
+param "recurrence" "sharpness" f64 35.085387656000002
+param "recurrence" "source_coupling" f64 0.017833091999999998
+param "recurrence" "texture" f64 0.011141008000000001
+param "recurrence" "trap" enum "cross"
+param "recurrence" "trap_radius" f64 0.33268825600000002
+param "recurrence" "zoom" f64 2.719701981
+node "source" "core.noise.value" 1
+param "source" "frequency" f64 2.2841690749999999
+param "source" "offset_x" f64 -42403.939347713997
+param "source" "offset_y" f64 -58122.647255659002
+edge "colour" "value" "image" "source"
+edge "palette" "value" "colour" "palette"
+edge "recurrence" "value" "colour" "source"
+edge "source" "value" "recurrence" "source"
+output "main" "image" "value"
+meta "artminer.mutation.kind" "parameter"
+meta "artminer.mutation.operator" "1"
+meta "artminer.mutation.parent" "e4e9c2e67a1f045fcdb261d2b1f6b65a"
+meta "artminer.mutation.seed" "12810469407110901141"
+meta "artminer.mutation.strength" "0.17999999999999999"
+meta "discovery.disposition" "Experimental starting recipe; no artistic admission"
+meta "discovery.index" "8"
+meta "discovery.manifest" "bc9776e3c86cbb31"
+meta "discovery.mechanism" "Mirror-fold recurrence observed through a box-distance orbit trap; source modulates successive offsets."
+meta "discovery.operation" "parameters"
+meta "discovery.source" "b5b337769f2a1809acfd3b02e395fb9d26cbba0338d32d3d073311320058ef87"
+meta "discovery.title" "Nested civic voids"
+)AMR");
+    expect(parent.is_ok(), "candidate22 parent8 parses");
+    if (parent.is_error()) { return; }
+    expect(core::validate_recipe(parent.value()).empty(), "candidate22 parent8 validates");
+    expect(core::semantic_fingerprint(parent.value()) == "9bd3a72c22adcd0da1921106a0b169d8",
+           "candidate22 exact original parent identity");
+    auto child = core::mutate_recipe_parameters(parent.value(), 17452683708703465810ULL,
+        1U, 0.18, {});
+    expect(child.is_ok(), "candidate22 accepted mutation operator1 replays");
+    if (child.is_error()) { return; }
+    bool found = false;
+    for (const auto& node : child.value().nodes) {
+        if (node.id != "source") { continue; }
+        for (const auto& assignment : node.parameters) {
+            if (assignment.name != "offset_x") { continue; }
+            const auto* observed = std::get_if<double>(&assignment.value);
+            expect(observed != nullptr, "candidate22 offset retains real type");
+            if (observed != nullptr) {
+                found = true;
+                expect(*observed == 101051.739491523,
+                       "candidate22 offset_x preserves separate multiply/add before stable_round");
+            }
+        }
+    }
+    expect(found, "candidate22 offset_x exists");
+    std::cout << "candidate22_observed_child " << core::semantic_fingerprint(child.value()) << '\n';
+}
+
 void descriptor_fixtures() {
     auto checker = quarry::compute_discovery_descriptors({grey(16U, 0)});
     auto coarse = quarry::compute_discovery_descriptors({grey(16U, 1)});
@@ -344,7 +426,7 @@ output main wave value
 int main() {
     const auto root = std::filesystem::temp_directory_path() / std::filesystem::path(u8"artminer-discovery-étude-λ");
     std::error_code ignored; std::filesystem::remove_all(root, ignored); std::filesystem::create_directories(root);
-    descriptor_fixtures(); manifest_contracts(); search_replay(root); locks_baseline_and_failures(root); temporal_recovery(root);
+    parameter_mutation_portability_regression(); descriptor_fixtures(); manifest_contracts(); search_replay(root); locks_baseline_and_failures(root); temporal_recovery(root);
     std::filesystem::remove_all(root, ignored);
     if (failures != 0) { std::cerr << failures << " discovery test(s) failed\n"; return 1; }
     std::cout << "ArtMiner discovery search and descriptor tests passed\n"; return 0;
