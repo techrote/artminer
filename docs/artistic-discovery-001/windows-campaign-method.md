@@ -15,7 +15,7 @@ python scripts/review_discovery_campaigns.py native-windows-campaigns native-win
 
 The runner requires the package's adjacent SOURCE.txt and matches its algorithm-source hash to the predeclared plan. It records the entire source identity, executable SHA-256, frozen founder hashes, plan hash and observer environment before creating campaigns. It does not use discovery-dump, a research-only command.
 
-Every planned run invokes native discovery create, run and receipts. A separate process then executes discovery replay campaign.amd all --pixels. The runner requires all planned candidate replay lines, their order, and the native sampled-pixel verification marker or explicit no-recorded-render status. Native replay also checks reconstructed recipes, ordered lineage, descriptors and checkpoint semantics. Search failures remain in runs.json and the helper returns failure after retaining the complete declared cohort.
+Every planned run invokes native discovery create, run and receipts. A separate process then executes discovery replay campaign.amd all --pixels. The runner requires all planned candidate replay lines, their order, and the native sampled-pixel verification marker or explicit no-recorded-render status. Verified sampled candidates and unrendered candidate receipts are counted separately and joined to the receipt export; a rejected render is never claimed as pixel-verified. Native replay also checks reconstructed recipes, ordered lineage, descriptors and checkpoint semantics. Search failures remain in runs.json and the helper returns failure after retaining the complete declared cohort.
 
 The resulting directory has the same plan.json, founders, runs.json, per-run campaign.amd/checkpoint, receipts.tsv, run.log and run.timing.json layout consumed by the independent metrics helper. Every invocation also retains its original binary stdout/stderr log and timing receipt under attempts. Receipt exports have separate immutable copies. Presentation and selected gallery export are separate operations.
 
@@ -37,7 +37,7 @@ The native evaluator remains responsible for complete-epoch checkpoints and its 
 
 The --resume option requires the identical executable, package source identity, frozen founder bytes and plan. Completed campaign and checkpoint hashes must still match. Every resumed run exports fresh receipts and repeats native all-candidate pixel replay; a completed generation may reuse its prior measurement. Observer sessions and every attempt are preserved.
 
-A continuation of an incomplete generation records only that invocation's CPU and wall time in the ordinary run timing file. Earlier attempts remain available separately, and fresh_generation_measurement is false. Such a continuation must not be presented as a fresh full-budget timing comparison. A process killed with the Python observer may lack a final CPU receipt; no measurement is invented.
+A continuation of an incomplete generation records only that invocation's CPU and wall time in the ordinary run timing file. Earlier attempts remain available separately, fresh_generation_measurement is false, and the run timing receipt carries complete_campaign_timing=false. The independent metrics helper rejects that receipt for matched full-campaign timing comparisons. Such a continuation must not be presented as a fresh full-budget timing comparison. A process killed with the Python observer may lack a final CPU receipt; no measurement is invented.
 
 ## Qualification boundary
 

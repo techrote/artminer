@@ -273,19 +273,23 @@ def summary_complete(result, count):
     return f"committed {count}/{count}" in lines and "complete 1" in lines
 
 
-def verify_replay(result, count):
-    rows = []
+def replay_counts(result, count):
+    rows, verified, unrendered = [], 0, 0
     for event in result.get("events", []):
         text = event["text"]
         if text.startswith("replayed "):
             fields = text.split()
             if len(fields) != 4 or fields[3] not in ("sampled-pixels-verified", "no-recorded-render"):
-                return False
+                return None
             try:
                 rows.append(int(fields[1]))
             except ValueError:
-                return False
-    return rows == list(range(count))
+                return None
+            verified += fields[3] == "sampled-pixels-verified"
+            unrendered += fields[3] == "no-recorded-render"
+    if rows != list(range(count)):
+        return None
+    return {"verified_sampled_candidates": verified, "unrendered_candidate_receipts": unrendered}
 
 
 def publish_record(output, records, record):
@@ -297,7 +301,9 @@ def publish_record(output, records, record):
         run_exit=run.get("exit_code"), wall_seconds=run.get("wall_seconds"),
         user_seconds=run.get("user_seconds"), system_seconds=run.get("system_seconds"),
         peak_working_set_bytes=run.get("peak_working_set_bytes"),
-        native_pixel_replay=record.get("native_pixel_replay", False),
+        native_recorded_pixel_replay=record.get("native_recorded_pixel_replay_complete", False),
+        verified_sampled_candidates=record.get("verified_sampled_candidates"),
+        unrendered_candidate_receipts=record.get("unrendered_candidate_receipts"),
         error=record.get("error"),
     )
     print("WINDOWS_CAMPAIGN_RUN " + json.dumps(summary, sort_keys=True), flush=True)
@@ -355,7 +361,8 @@ def main(argv=None):
         "python": platform.python_version(), "python_pointer_bits": ctypes.sizeof(ctypes.c_void_p) * 8,
         "executable_sha256": exe_hash, "build_source": source,
         "source_txt_sha256": hashlib.sha256(source_bytes).hexdigest(),
-        "plan_sha256": sha256(plan_path), "founder_sha256": founder_hashes,
+        "plan_sha256": sha256(output / "plan.json"), "plan_source_sha256": sha256(plan_path),
+        "founder_sha256": founder_hashes,
         "measurement_method": MEASUREMENT_METHOD,
         "canonical_scope": "Native Windows package; Linux research campaigns are separate retained evidence.",
         "note": "No physical GPU, display calibration, owner artistic admission or interactive throughput claim.",
@@ -382,7 +389,8 @@ def main(argv=None):
                 record = {
                     "id": identity, "founder": founder, "seed": seed, "strategy": strategy,
                     "directory": str(directory), "status": "failed", "observer_session": session_number,
-                    "canonical_platform": "Windows native CPU", "native_pixel_replay": False,
+                    "canonical_platform": "Windows native CPU",
+                    "native_lineage_replay_complete": False, "native_recorded_pixel_replay_complete": False,
                 }
                 try:
                     previous = old_records.get(identity, {})
@@ -413,6 +421,8 @@ def main(argv=None):
                                                  directory, "run", counters, args.timeout)
                         record["generation_reused"] = False
                         record["fresh_generation_measurement"] = not continuing and record["run"]["attempt"] == 1
+                    record["run"]["complete_campaign_timing"] = record["fresh_generation_measurement"]
+                    write_json(directory / "run.timing.json", record["run"])
                     require(stage_ok(record["run"]), "Native campaign execution failed.")
                     require(record["run"]["measurement_complete"], "Windows process measurement was incomplete.")
                     require(summary_complete(record["run"], plan["candidate_count"]),
@@ -432,19 +442,26 @@ def main(argv=None):
                                                  directory, "receipts", counters, args.timeout)
                     require(stage_ok(record["receipts"]), "Native receipt export failed.")
                     with receipts.open(encoding="utf-8", newline="") as stream:
-                        require(len(list(csv.DictReader(stream, delimiter="\t"))) == plan["candidate_count"],
+                        receipt_rows = list(csv.DictReader(stream, delimiter="\t"))
+                        require(len(receipt_rows) == plan["candidate_count"],
                                 "Native receipt count differs from the frozen budget.")
+                    recorded_sampled_candidates = sum(bool(row["pixels"]) for row in receipt_rows)
                     shutil.copyfile(receipts, directory / "receipts.tsv")
                     record["receipts_sha256"] = sha256(receipts)
 
                     # Always rerun a separate native process, including on --resume.
                     record["replay"] = measured([str(exe), "discovery", "replay", str(campaign), "all", "--pixels"],
                                                directory, "replay", counters, args.timeout)
-                    require(stage_ok(record["replay"]) and verify_replay(record["replay"], plan["candidate_count"]),
+                    counts = replay_counts(record["replay"], plan["candidate_count"])
+                    require(stage_ok(record["replay"]) and counts is not None,
                             "Independent native lineage/pixel/descriptor replay failed or omitted candidates.")
+                    require(counts["verified_sampled_candidates"] == recorded_sampled_candidates,
+                            "Replay verified-pixel count differs from rendered receipt count.")
+                    record.update(counts)
                     require(record["checkpoint_sha256"] == sha256(checkpoint),
                             "Read-only receipt/replay changed the checkpoint.")
-                    record["native_pixel_replay"] = True
+                    record["native_lineage_replay_complete"] = True
+                    record["native_recorded_pixel_replay_complete"] = True
                     record["status"] = "complete"
                 except (OSError, ValueError, KeyError, TypeError) as error:
                     record["error"] = str(error)
@@ -455,7 +472,10 @@ def main(argv=None):
     require(not failures, "Native campaigns incomplete; preserved evidence identifies: " + ", ".join(failures))
     print("WINDOWS_CAMPAIGNS_COMPLETE " + json.dumps({
         "runs": len(records), "candidate_receipts": len(records) * plan["candidate_count"],
-        "native_replay_all_pixels": True, "algorithm_source": plan["algorithm_source"],
+        "native_lineage_replayed": len(records) * plan["candidate_count"],
+        "verified_sampled_candidates": sum(item["verified_sampled_candidates"] for item in records),
+        "unrendered_candidate_receipts": sum(item["unrendered_candidate_receipts"] for item in records),
+        "native_recorded_pixel_replay_complete": True, "algorithm_source": plan["algorithm_source"],
         "executable_sha256": exe_hash, "output": str(output),
     }, sort_keys=True), flush=True)
     return 0
