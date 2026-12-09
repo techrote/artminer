@@ -148,6 +148,15 @@ class Gallery:
             self.sources[relative] = {"recipe_path": relative, "sha256": sha256(raw),
                                       "recipe_fingerprint": fingerprint, "width": dimensions[0], "height": dimensions[1]}
         result = self.sources[relative]
+        historical = item.get("historical")
+        if historical is not None:
+            if not isinstance(historical, dict):
+                raise ValueError(f"{relative}: historical provenance must be an object")
+            if "recipe_fingerprint" in historical:
+                expected = required_text(historical, "recipe_fingerprint")
+                if result["recipe_fingerprint"] != expected:
+                    raise ValueError(f"{relative}: historical recipe fingerprint {expected} differs from "
+                                     f"validated source {result['recipe_fingerprint']}")
         if [width, height] != [result["width"], result["height"]]:
             raise ValueError(f"{relative}: requested {width}x{height}, but source stores "
                              f"{result['width']}x{result['height']}; supply an explicit resolution variant .amr")
@@ -254,6 +263,17 @@ class Gallery:
         self.checkpoint()
         try:
             plan = json.loads(self.manifest_path.read_text(encoding="utf-8-sig"))
+            sidecars = [self.executable.parent / "artminer-build-source.txt", self.executable.parent / "SOURCE.txt"]
+            sidecar = next((path for path in sidecars if path.is_file()), None)
+            if sidecar is None:
+                raise ValueError("Canonical renderer source sidecar is required")
+            build_source = dict(line.split(" ", 1) for line in sidecar.read_text(encoding="utf-8-sig").splitlines())
+            for key in ("algorithm_source", "floating_contract", "code_source"):
+                if key in plan and build_source.get(key) != plan[key]:
+                    raise ValueError(f"Renderer {key} does not match the gallery plan")
+            self.report["build_source"] = build_source
+            self.report["build_source_sha256"] = sha256(sidecar.read_bytes())
+            shutil.copy2(sidecar, self.output / "SOURCE.txt")
             works, sequences = plan.get("works", []), plan.get("sequences", [])
             if not isinstance(works, list) or not isinstance(sequences, list) or not (works or sequences):
                 raise ValueError("Manifest must contain nonempty works and/or sequences arrays")
