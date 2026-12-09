@@ -63,18 +63,39 @@ def validate_config(actual, spec, plan):
     require(len(actual["founders"]) == 1, "Focused campaign must have exactly one declared founder.")
 
 
-def replay_counts(result, count):
-    indices, verified, unrendered = [], 0, 0
+def replay_counts(result, rows):
+    indices, verified, unrendered, rejected, replayed = [], 0, 0, 0, 0
     for event in result["events"]:
-        if event["text"].startswith("replayed "):
-            parts = event["text"].split()
+        text = event["text"]
+        if text.startswith("replayed "):
+            parts = text.split()
             require(len(parts) == 4 and parts[3] in ("sampled-pixels-verified", "no-recorded-render"),
                     "Unexpected native replay record.")
-            indices.append(int(parts[1]))
-            verified += parts[3] == "sampled-pixels-verified"
-            unrendered += parts[3] == "no-recorded-render"
-    require(indices == list(range(count)), "Independent replay omitted or reordered candidate receipts.")
-    return {"verified_sampled_candidates": verified, "unrendered_candidate_receipts": unrendered}
+            index = int(parts[1])
+            require(0 <= index < len(rows), "Replay index outside checkpoint.")
+            row = rows[index]
+            require(parts[2] == row["recipe"], "Replay recipe identity differs from checkpoint.")
+            sampled = parts[3] == "sampled-pixels-verified"
+            require(sampled == bool(row["rendered"]), "Replay pixel marker differs from checkpoint render status.")
+            indices.append(index)
+            verified += sampled
+            unrendered += not sampled
+            replayed += 1
+        elif text.startswith("rejected "):
+            parts = text.split(" ", 2)
+            require(len(parts) == 3, "Malformed rejected-mutation replay record.")
+            index = int(parts[1])
+            require(0 <= index < len(rows), "Rejected replay index outside checkpoint.")
+            row = rows[index]
+            require(not row["rendered"] and row["disposition"].startswith("mutation-rejected:")
+                    and parts[2] == row["disposition"],
+                    "Native rejected-mutation record differs from checkpoint disposition.")
+            indices.append(index)
+            unrendered += 1
+            rejected += 1
+    require(indices == list(range(len(rows))), "Independent replay omitted or reordered candidate receipts.")
+    return {"verified_sampled_candidates": verified, "unrendered_candidate_receipts": unrendered,
+            "mutation_rejection_receipts": rejected, "replayed_recipe_receipts": replayed}
 
 
 def prepare_founder(root, campaigns, directory, spec, plan):
@@ -160,7 +181,7 @@ def run_one(exe, root, campaigns, output, spec, plan):
         check_tsv(receipts, rows)
         checkpoint_hash = digest(directory / "campaign.amd.checkpoint")
         replay = run([exe, "discovery", "replay", str(campaign), "all", "--pixels"], "independent-replay")
-        counts = replay_counts(replay, spec["candidate_count"])
+        counts = replay_counts(replay, rows)
         require(counts["verified_sampled_candidates"] == metrics["rendered_candidates"],
                 "Verified sample count differs from rendered candidate receipts.")
         record.update(counts)
